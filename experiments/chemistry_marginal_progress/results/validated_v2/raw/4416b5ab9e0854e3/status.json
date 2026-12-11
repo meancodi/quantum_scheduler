@@ -1,0 +1,66 @@
+{
+  "key": "4416b5ab9e0854e3",
+  "task": {
+    "operation": "solve",
+    "name": "h10_sto",
+    "split": "held_out",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h10_sto",
+    "seed": 19,
+    "shots": 100000,
+    "batch": 100,
+    "threads": 2,
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\4416b5ab9e0854e3\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 2.1098336000000018,
+  "aggregate_peak_rss_bytes": 236122112,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\4416b5ab9e0854e3",
+  "exit_code": 0,
+  "measurement": {
+    "energy": -5.215752912591764,
+    "classical_seconds": 0.036707900000237714,
+    "cpu_seconds": 0.0625,
+    "processor_seconds": 0.07341580000047543,
+    "utilization_percent": 170.2630768842545,
+    "shots": 100000,
+    "unique": 1297,
+    "invalid": 0,
+    "duplicate_ratio": 0.98703,
+    "selected": 100,
+    "determinant_dimension": 1225,
+    "coverage": 0.020423910304862687,
+    "unseen_mass": 0.00664,
+    "entropy": 1.8793004536711164,
+    "represented_mass": 0.94518,
+    "occupations": [
+      [
+        0.9836715547638227,
+        0.9788799952538374,
+        0.9698820025694035,
+        0.9514191061576365,
+        0.9004434856655834,
+        0.10419442033302045,
+        0.05011042024786533,
+        0.028764411999215995,
+        0.01889801866306891,
+        0.013736584346546279
+      ],
+      [
+        0.9839123006056465,
+        0.9789339326515122,
+        0.9699610542584872,
+        0.950933830088101,
+        0.9005502522099821,
+        0.10430793484826063,
+        0.04962787988615311,
+        0.028840353182235094,
+        0.018954798172296825,
+        0.013977664097325712
+      ]
+    ],
+    "convergence": null,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Addon solve_sci does not expose PySCF convergence flag; no positive claim made"
+  }
+}

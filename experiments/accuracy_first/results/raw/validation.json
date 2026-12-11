@@ -1,0 +1,38 @@
+[
+  {
+    "molecule": "H2",
+    "basis": "sto-3g",
+    "orbitals": 2,
+    "electrons": [
+      1,
+      1
+    ],
+    "valid_space": 4,
+    "shots": 10000,
+    "unique": 2,
+    "energy": -1.1372838344885023,
+    "reference_evaluation_only": -1.1372838344885023,
+    "error_hartree": 0.0,
+    "classical_seconds": 0.009132300000146643,
+    "rss_endpoint_bytes": 221806592,
+    "sampling": "CCSD-amplitude UCJ, fixed-particle-sector ffsim simulation"
+  },
+  {
+    "molecule": "H2",
+    "basis": "6-31g",
+    "orbitals": 4,
+    "electrons": [
+      1,
+      1
+    ],
+    "valid_space": 16,
+    "shots": 10000,
+    "unique": 5,
+    "energy": -1.1465140771210103,
+    "reference_evaluation_only": -1.1516725449612382,
+    "error_hartree": 0.005158467840227887,
+    "classical_seconds": 0.013522000000193657,
+    "rss_endpoint_bytes": 226902016,
+    "sampling": "CCSD-amplitude UCJ, fixed-particle-sector ffsim simulation"
+  }
+]

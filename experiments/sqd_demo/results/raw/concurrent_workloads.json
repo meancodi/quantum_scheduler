@@ -1,0 +1,73 @@
+{
+  "isolated": [
+    {
+      "job": "H2_0.74A",
+      "sampling_seconds": 0.0027261999966867734,
+      "shots": 1000,
+      "unique": 16,
+      "duplicates": 984,
+      "batch_size": 100,
+      "determinant_dimension": 16,
+      "energy": -1.1372838344885023,
+      "seconds": 0.004538100001809653,
+      "converged": true,
+      "wall_seconds": 0.004781699997693067,
+      "cpu_seconds": 0.0,
+      "peak_rss_bytes": 285057024,
+      "cpu_utilization_percent": 0.0
+    },
+    {
+      "job": "H2_1.40A",
+      "sampling_seconds": 0.002235700001619989,
+      "shots": 1000,
+      "unique": 16,
+      "duplicates": 984,
+      "batch_size": 100,
+      "determinant_dimension": 16,
+      "energy": -1.0154682492882452,
+      "seconds": 0.004295200000342447,
+      "converged": true,
+      "wall_seconds": 0.004520400001638336,
+      "cpu_seconds": 0.0,
+      "peak_rss_bytes": 286924800,
+      "cpu_utilization_percent": 0.0
+    }
+  ],
+  "concurrent": [
+    {
+      "job": "H2_0.74A",
+      "sampling_seconds": 0.002659400000993628,
+      "shots": 1000,
+      "unique": 16,
+      "duplicates": 984,
+      "batch_size": 100,
+      "determinant_dimension": 16,
+      "energy": -1.1372838344885023,
+      "seconds": 0.010252200001559686,
+      "converged": true,
+      "wall_seconds": 0.010653800000000047,
+      "cpu_seconds": 0.015625,
+      "peak_rss_bytes": 290865152,
+      "cpu_utilization_percent": 146.661285175242,
+      "concurrent_wall_seconds": 0.2059508000020287
+    },
+    {
+      "job": "H2_1.40A",
+      "sampling_seconds": 0.00534910000351374,
+      "shots": 1000,
+      "unique": 16,
+      "duplicates": 984,
+      "batch_size": 100,
+      "determinant_dimension": 16,
+      "energy": -1.0154682492882452,
+      "seconds": 0.00801780000256258,
+      "converged": true,
+      "wall_seconds": 0.008389300000999356,
+      "cpu_seconds": 0.0,
+      "peak_rss_bytes": 290865152,
+      "cpu_utilization_percent": 0.0,
+      "concurrent_wall_seconds": 0.2059508000020287
+    }
+  ],
+  "concurrent_wall_seconds": 0.2059508000020287
+}

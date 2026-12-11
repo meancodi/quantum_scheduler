@@ -1,0 +1,43 @@
+{
+  "energy": -4.303669624535654,
+  "classical_seconds": 0.02257950000011988,
+  "cpu_seconds": 0.015625,
+  "processor_seconds": 0.04515900000023976,
+  "utilization_percent": 69.19993799648816,
+  "shots": 10000,
+  "unique": 148,
+  "invalid": 0,
+  "duplicate_ratio": 0.9852,
+  "selected": 148,
+  "determinant_dimension": 1476,
+  "coverage": 0.030204081632653063,
+  "unseen_mass": 0.0055,
+  "entropy": 0.8538022417055271,
+  "represented_mass": 1.0,
+  "occupations": [
+    [
+      0.9892406560930497,
+      0.9836445693875242,
+      0.9701645540639189,
+      0.9300062117573391,
+      0.07468588857800577,
+      0.029284768155352612,
+      0.014625428571532588,
+      0.00834792339327866
+    ],
+    [
+      0.989330703637947,
+      0.983485091732217,
+      0.9699785183262235,
+      0.9298702393142085,
+      0.07444942291409631,
+      0.02954047215662802,
+      0.014554020659675915,
+      0.008791531259004835
+    ]
+  ],
+  "convergence": null,
+  "residual": null,
+  "recovered": 0,
+  "convergence_note": "Addon solve_sci does not expose PySCF convergence flag; no positive claim made"
+}

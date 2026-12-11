@@ -1,0 +1,57 @@
+{
+  "key": "6d5cd23607e812cb",
+  "task": {
+    "operation": "solve",
+    "name": "h2_631",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h2_631",
+    "seed": 7,
+    "shots": 100000,
+    "batch": 10000,
+    "threads": 2,
+    "audit": "convergence_v1",
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\6d5cd23607e812cb\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 2.227103100000022,
+  "aggregate_peak_rss_bytes": 283975680,
+  "incremental_peak_rss_bytes": 199008256,
+  "memory_limit_bytes": 8589934592,
+  "worker_source_sha256": "00fda17ed4baa549a4a33c9e77d5cf119c77ec7dbc84db85f6510aba9d4d140c",
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\6d5cd23607e812cb",
+  "exit_code": 0,
+  "measurement": {
+    "energy": -1.1516725449612404,
+    "classical_seconds": 0.011331499999869266,
+    "cpu_seconds": 0.015625,
+    "processor_seconds": 0.02266299999973853,
+    "utilization_percent": 137.88995278807104,
+    "shots": 100000,
+    "unique": 7,
+    "invalid": 0,
+    "duplicate_ratio": 0.99993,
+    "selected": 7,
+    "determinant_dimension": 16,
+    "coverage": 0.4375,
+    "unseen_mass": 0.0,
+    "entropy": 0.09658840142847507,
+    "represented_mass": 1.0,
+    "occupations": [
+      [
+        0.9856185300348896,
+        0.007906333465022283,
+        0.0025869755940043705,
+        0.0038881609060836143
+      ],
+      [
+        0.9856185300348896,
+        0.007906333465022283,
+        0.0025869755940043705,
+        0.0038881609060836143
+      ]
+    ],
+    "convergence": true,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Captured PySCF kernel convergence; earlier measurements may have null"
+  }
+}

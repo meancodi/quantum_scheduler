@@ -1,0 +1,43 @@
+{
+  "energy": -4.300567330044882,
+  "classical_seconds": 0.04376100000081351,
+  "cpu_seconds": 0.03125,
+  "processor_seconds": 0.08752200000162702,
+  "utilization_percent": 71.41061675788731,
+  "shots": 100000,
+  "unique": 309,
+  "invalid": 0,
+  "duplicate_ratio": 0.99691,
+  "selected": 100,
+  "determinant_dimension": 676,
+  "coverage": 0.06306122448979593,
+  "unseen_mass": 0.00114,
+  "entropy": 0.8361706192305907,
+  "represented_mass": 0.9942,
+  "occupations": [
+    [
+      0.9899544600846985,
+      0.9844482152513557,
+      0.971288509195752,
+      0.9328348208872289,
+      0.07177613780695692,
+      0.027903637113267633,
+      0.013692462153457065,
+      0.008101757507286578
+    ],
+    [
+      0.9899054830139686,
+      0.984272366755257,
+      0.9714786576746001,
+      0.9327674898568061,
+      0.07154104739548099,
+      0.028340709183137885,
+      0.013754359845202672,
+      0.007939886275549429
+    ]
+  ],
+  "convergence": true,
+  "residual": null,
+  "recovered": 0,
+  "convergence_note": "Captured PySCF kernel convergence; earlier measurements may have null"
+}

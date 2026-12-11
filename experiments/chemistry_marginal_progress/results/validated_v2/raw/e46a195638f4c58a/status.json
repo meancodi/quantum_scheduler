@@ -1,0 +1,64 @@
+{
+  "key": "e46a195638f4c58a",
+  "task": {
+    "operation": "prepare",
+    "name": "h14_1m",
+    "split": "accuracy_followup",
+    "geometry": "H 0 0 0.0; H 0 0 1.0; H 0 0 2.0; H 0 0 3.0; H 0 0 4.0; H 0 0 5.0; H 0 0 6.0; H 0 0 7.0; H 0 0 8.0; H 0 0 9.0; H 0 0 10.0; H 0 0 11.0; H 0 0 12.0; H 0 0 13.0",
+    "basis": "sto-3g",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h14_1m",
+    "threads": 4,
+    "memory_bytes": 8589934592,
+    "shots": 1000000,
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\e46a195638f4c58a\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 146.5313968999999,
+  "aggregate_peak_rss_bytes": 1021661184,
+  "incremental_peak_rss_bytes": 989253632,
+  "memory_limit_bytes": 8589934592,
+  "worker_source_sha256": "e25baf7f9e66ec1c6ee173886166a4bdf04eb999af179aba078b01e815de0720",
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\e46a195638f4c58a",
+  "exit_code": 0,
+  "measurement": {
+    "norb": 14,
+    "nelec": [
+      7,
+      7
+    ],
+    "qubits": 28,
+    "valid_space": 11778624,
+    "statevector_bytes": 188457984,
+    "estimated_working_bytes": 2044534784,
+    "preparation_seconds": 145.04331820000016,
+    "sampling": [
+      {
+        "seed": 7,
+        "seconds": 2.30784549999953,
+        "shots": 1000000
+      },
+      {
+        "seed": 11,
+        "seconds": 2.4044543999998496,
+        "shots": 1000000
+      },
+      {
+        "seed": 19,
+        "seconds": 2.4081192000003284,
+        "shots": 1000000
+      },
+      {
+        "seed": 23,
+        "seconds": 2.3856611000001067,
+        "shots": 1000000
+      },
+      {
+        "seed": 31,
+        "seconds": 2.332171600000038,
+        "shots": 1000000
+      }
+    ],
+    "basis": "sto-3g",
+    "geometry": "H 0 0 0.0; H 0 0 1.0; H 0 0 2.0; H 0 0 3.0; H 0 0 4.0; H 0 0 5.0; H 0 0 6.0; H 0 0 7.0; H 0 0 8.0; H 0 0 9.0; H 0 0 10.0; H 0 0 11.0; H 0 0 12.0; H 0 0 13.0"
+  }
+}

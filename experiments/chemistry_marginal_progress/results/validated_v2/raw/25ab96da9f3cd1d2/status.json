@@ -1,0 +1,66 @@
+{
+  "key": "25ab96da9f3cd1d2",
+  "task": {
+    "operation": "solve",
+    "name": "h8_sto",
+    "split": "tuning",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h8_sto",
+    "seed": 19,
+    "shots": 100000,
+    "batch": 500,
+    "threads": 2,
+    "audit": "convergence_v1",
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\25ab96da9f3cd1d2\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 1.6129924000001665,
+  "aggregate_peak_rss_bytes": 286507008,
+  "incremental_peak_rss_bytes": 201482240,
+  "memory_limit_bytes": 8589934592,
+  "worker_source_sha256": "00fda17ed4baa549a4a33c9e77d5cf119c77ec7dbc84db85f6510aba9d4d140c",
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\25ab96da9f3cd1d2",
+  "exit_code": 0,
+  "measurement": {
+    "energy": -4.30704804381499,
+    "classical_seconds": 0.020491300000230694,
+    "cpu_seconds": 0.015625,
+    "processor_seconds": 0.04098260000046139,
+    "utilization_percent": 76.25187274513618,
+    "shots": 100000,
+    "unique": 309,
+    "invalid": 0,
+    "duplicate_ratio": 0.99691,
+    "selected": 309,
+    "determinant_dimension": 3363,
+    "coverage": 0.06306122448979593,
+    "unseen_mass": 0.00114,
+    "entropy": 0.8361706192305907,
+    "represented_mass": 1.0,
+    "occupations": [
+      [
+        0.9883025547420947,
+        0.9824182728615533,
+        0.9681927002797232,
+        0.9266254296258479,
+        0.07792384762081371,
+        0.031425637132717316,
+        0.015601166630333611,
+        0.009510391106919536
+      ],
+      [
+        0.988200414540619,
+        0.9823846841620605,
+        0.9681534112929403,
+        0.9267424522437633,
+        0.07799536307459347,
+        0.0314733452349352,
+        0.015613007145416226,
+        0.009437322305674465
+      ]
+    ],
+    "convergence": true,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Captured PySCF kernel convergence; earlier measurements may have null"
+  }
+}

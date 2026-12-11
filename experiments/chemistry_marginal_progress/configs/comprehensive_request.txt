@@ -1,0 +1,936 @@
+# SQD Resource Scheduler — Comprehensive Implementation and Experimental Improvements
+
+Continue working on the existing repository at `D:/quantum_scheduler`.
+
+The current implementation of chemistry-informed marginal progress scheduling is a useful prototype, but it does not yet establish a scientifically valid improvement over existing scheduling approaches.
+
+The proposed scheduler reduces modeled makespan and requested quantum shots by approximately 46% compared with FIFO, but produces a higher maximum energy error. Furthermore, the current workloads are too small to meaningfully evaluate classical processor scaling, memory pressure, and resource contention.
+
+Your task is to substantially improve the experimental framework and scheduling algorithm, execute the experiments, analyze the results, and document the findings.
+
+Do not merely implement changes and report that they work. Establish their correctness and usefulness through actual experiments.
+
+## 1. Preserve existing work
+
+- Inspect the entire existing repository, including the shared SQD implementation, molecular preparation, quantum sampling, scheduling strategies, experiment runners, raw results, and plotting scripts.
+- Understand the existing implementation before making modifications.
+- Preserve all previous experimental results for comparison.
+- Create a separate experiment directory for this improved experimental framework.
+- Reuse existing components wherever they are correct.
+- Do not unnecessarily duplicate code.
+- Maintain reproducible configurations, random seeds, dependencies, and execution instructions.
+
+## 2. Enforce substantially larger molecular workloads
+
+The current workloads are:
+
+- H₂ equilibrium
+- Stretched H₂
+- LiH
+- BeH₂
+- H₂O
+- N₂
+
+Most calculations currently finish within milliseconds, and maximum observed memory consumption is approximately 227.5 MiB. These workloads are insufficient for studying classical resource scheduling.
+
+Retain the smaller molecules as correctness and regression tests, but introduce substantially larger workloads.
+
+Investigate:
+
+- Larger active spaces for existing molecules.
+- Larger basis sets, including 6-31G and cc-pVDZ where feasible.
+- Molecules such as NH₃, CH₄, CO, CO₂, C₂H₂, C₂H₄, and larger hydrogen chains.
+- Different molecular geometries, including stretched bonds and strongly correlated cases.
+- Different numbers of active electrons and active orbitals.
+- Larger classical determinant subspaces.
+
+For every workload, document:
+
+- Molecular geometry.
+- Basis set.
+- Total and active electrons.
+- Total and active orbitals.
+- Number of qubits.
+- Theoretical valid configuration-space size.
+- Number of sampled unique configurations.
+- Actual classical determinant-space dimension.
+- Quantum simulation memory requirements.
+- Classical solver execution time.
+- Peak and incremental memory consumption.
+
+Do not assume that increasing molecular size automatically increases computational difficulty. Verify difficulty using measured execution time, determinant-space dimension, memory consumption, and convergence behavior.
+
+### Workload difficulty tiers
+
+Construct at least three workload tiers:
+
+1. Small: correctness verification and inexpensive experiments.
+2. Medium: meaningful classical computation and measurable resource scaling.
+3. Large: substantial classical computation, memory pressure, and resource contention.
+
+Target medium classical solver calls lasting approximately 0.1–2 seconds and large solver calls lasting approximately 2–30 seconds or longer, where feasible.
+
+These are experimental targets, not fabricated requirements. If the hardware cannot support them, identify the actual maximum feasible workload and explain the limiting factor.
+
+Do not artificially increase execution time using sleep statements, repeated unrelated calculations, or unnecessary operations.
+
+## 3. Respect hardware limitations while increasing scale
+
+Inspect the available machine resources:
+
+- Physical CPU cores.
+- Logical processors.
+- CPU architecture and heterogeneous cores, if applicable.
+- Available RAM.
+- Available GPU and GPU memory, if applicable.
+- Operating system.
+- Installed numerical libraries and their threading backends.
+
+Use a configurable memory safeguard, initially 8 GiB, or a lower safe limit if the available system memory requires it.
+
+Implement:
+
+- Pre-execution memory estimates.
+- Adaptive workload sizing.
+- Runtime memory monitoring.
+- Safe process termination when memory limits are exceeded.
+- Per-experiment timeouts.
+- Checkpointing.
+- Resume functionality.
+- Incremental result storage.
+
+Avoid uncontrolled statevector simulation growth.
+
+If larger molecular circuits cannot be simulated using the existing method, investigate scientifically defensible alternatives such as matrix product state simulation, active-space reduction, or reuse of pre-generated molecular sample pools.
+
+Any alternative must be clearly documented, validated on smaller workloads, and distinguished from actual quantum hardware execution.
+
+Do not replace physically meaningful molecular samples with arbitrary random bitstrings merely to increase workload size.
+
+Do not silently fall back to small workloads when larger experiments fail. Record failures and their causes.
+
+## 4. Validate the underlying SQD implementation
+
+Before improving the scheduler, establish that the shared SQD execution path is scientifically correct.
+
+Inspect:
+
+- Molecular Hamiltonian construction.
+- Active-space selection.
+- Nuclear repulsion and frozen-core energy contributions.
+- Quantum circuit preparation.
+- Circuit ansatz and its relationship to the molecular Hamiltonian.
+- Quantum sample generation.
+- Bitstring ordering.
+- Alpha and beta electron counts.
+- Particle-number conservation.
+- Configuration recovery.
+- Configuration subsampling.
+- Orbital occupation updates.
+- Classical Hamiltonian projection.
+- Eigensolver convergence.
+- Energy calculation.
+- Integer overflow and bitstring representation.
+
+In particular, verify that the quantum circuit is genuinely related to the molecule being studied, rather than being a generic circuit that depends only on the number of qubits.
+
+Use the official Qiskit SQD workflow as a correctness reference:
+
+https://github.com/Qiskit/qiskit-addon-sqd
+
+https://quantum.cloud.ibm.com/docs/en/tutorials/sample-based-quantum-diagonalization
+
+For larger-scale implementation ideas, inspect:
+
+https://github.com/Qiskit/qiskit-addon-sqd-hpc
+
+Compare small-workload energies against independently computed reference energies using an appropriate method, preferably exact FCI within the same active space where feasible.
+
+Ensure that reference energies and SQD energies use the same Hamiltonian, active space, and energy conventions.
+
+If exact reference calculations become infeasible for larger workloads, use an independently justified high-quality reference and clearly state its limitations.
+
+Do not describe approximate reference energies as exact.
+
+Reference energies must remain completely inaccessible to scheduling decisions, progress prediction, and runtime termination.
+
+## 5. Perform comprehensive standalone SQD characterization
+
+Do not immediately start tuning the proposed scheduling heuristic.
+
+First, establish the actual relationships between quantum sampling, classical subspace size, scientific accuracy, and computational cost.
+
+### Experiment A: Quantum shot scaling
+
+Vary the cumulative number of quantum shots across a broad range, for example:
+
+- 100
+- 250
+- 500
+- 1,000
+- 2,000
+- 5,000
+- 10,000
+- 25,000
+- 50,000
+- 100,000
+
+Extend or reduce the range based on actual workload behavior and available resources.
+
+Measure:
+
+- Total unique configurations.
+- Unique valid configurations.
+- Invalid configurations.
+- Duplicate ratio.
+- Configuration coverage.
+- Marginal discovery rate.
+- Sampling entropy.
+- Estimated unseen probability mass.
+- Recovered configurations.
+- Best achieved energy.
+- Energy error.
+- Sampling and postprocessing time.
+
+Determine where additional shots stop producing meaningful scientific improvements.
+
+Investigate whether configuration discovery saturation actually corresponds to energy convergence.
+
+### Experiment B: Classical batch-size scaling
+
+Hold the available sample pool fixed and vary classical batch size, for example:
+
+- 25
+- 50
+- 100
+- 250
+- 500
+- 1,000
+- 2,000
+- 5,000
+- 10,000
+
+Extend further where feasible.
+
+Measure:
+
+- Requested batch size.
+- Actual number of configurations selected.
+- Actual determinant-space dimension.
+- Solver execution time.
+- Peak and incremental memory consumption.
+- CPU time.
+- Energy estimate.
+- Energy error.
+- Eigensolver convergence.
+- Orbital occupation convergence.
+
+Distinguish requested batch size from actual determinant-space dimension. They are not necessarily equivalent.
+
+Investigate whether increasing the batch size improves energy even when no new quantum samples are requested.
+
+### Experiment C: Classical processor scaling
+
+Hold the molecular workload, sample pool, and classical subspace fixed.
+
+Vary processor or thread allocations across feasible values, such as:
+
+- 1
+- 2
+- 4
+- 6
+- 8
+- 12
+- 16
+
+Do not exceed the available hardware capacity.
+
+Measure:
+
+- Wall-clock execution time.
+- CPU time.
+- Processor-seconds.
+- Speedup.
+- Parallel efficiency.
+- Memory consumption.
+- Actual thread utilization.
+- Diminishing returns.
+
+Calculate:
+
+Speedup(p) = T(1) / T(p)
+
+Parallel efficiency(p) = Speedup(p) / p
+
+Allocated processor-seconds = p × T(p)
+
+Verify whether the underlying SQD solver actually benefits from additional threads.
+
+Do not assume that configuring a numerical library's thread limit guarantees that all allocated processors are utilized.
+
+### Experiment D: Joint scaling
+
+Investigate interactions between:
+
+- Quantum shot count.
+- Classical batch size.
+- Actual determinant dimension.
+- Processor allocation.
+- Molecular complexity.
+- Memory consumption.
+- Energy accuracy.
+
+Use an efficient experimental design rather than an unnecessarily expensive full Cartesian product.
+
+Generate empirical performance and progress models from these measurements.
+
+### Experiment E: Concurrent classical execution
+
+Execute multiple substantial classical SQD calculations simultaneously.
+
+Investigate:
+
+- Two, three, four, or more concurrent jobs where feasible.
+- Different combinations of small, medium, and large workloads.
+- Different processor allocations.
+- CPU oversubscription.
+- Memory contention.
+- Execution slowdown.
+- Aggregate throughput.
+- Per-job latency.
+
+Use isolated worker processes where appropriate.
+
+Avoid relying on overlapping threadpoolctl contexts in multiple Python threads, since numerical-library thread limits may affect the entire process.
+
+Measure actual concurrent resource consumption and compare it with isolated execution.
+
+The previous two-H₂ concurrency experiment is insufficient.
+
+## 6. Enforce higher scientific accuracy
+
+The primary research objective is not to minimize shots or execution time at the expense of scientific accuracy.
+
+The objective is to reduce resource consumption and completion time while achieving comparable or better scientific accuracy.
+
+Use the following evaluation thresholds where scientifically appropriate:
+
+- 1.6 mHa: approximately chemical accuracy.
+- 5 mHa.
+- 10 mHa.
+- 25 mHa.
+- 50 mHa.
+
+For every strategy and workload, report:
+
+- Final energy.
+- Best energy achieved.
+- Absolute energy error.
+- Whether each accuracy threshold was reached.
+- First time each threshold was reached.
+- Quantum shots consumed before reaching the threshold.
+- Processor-seconds consumed before reaching the threshold.
+- Memory consumption.
+- Number of iterations required.
+
+Treat jobs that never reach an accuracy threshold as unsuccessful or censored observations, not as zero-cost successes.
+
+Do not calculate accuracy-matched averages only over successful jobs without also reporting success rates and excluded workloads.
+
+Perform three complementary evaluations:
+
+1. Equal accuracy: compare the resources required to achieve the same accuracy.
+2. Equal resource budget: compare accuracy under identical resource limits.
+3. Accuracy-cost Pareto analysis: identify nondominated trade-offs between scientific accuracy and computational cost.
+
+Ensure the proposed scheduler does not obtain an apparent advantage merely by stopping earlier with worse energies.
+
+## 7. Correct scientific progress measurement
+
+The current implementation rewards the absolute magnitude of energy changes.
+
+This incorrectly treats energy deterioration as scientific improvement.
+
+For comparable variational ground-state energy estimates, maintain:
+
+E_best(t) = minimum valid energy achieved through iteration t.
+
+Define observed energy improvement as:
+
+ΔE(t) = max(0, E_best(t−1) − E_new(t))
+
+Do not reward worsening energy estimates.
+
+Handle failed or unconverged solver calls separately.
+
+Also correct configuration-progress measurement.
+
+Do not divide raw unique configurations, including invalid configurations, by the theoretical valid configuration-space size.
+
+Distinguish:
+
+- Newly discovered raw configurations.
+- Newly discovered valid configurations.
+- Recovered configurations.
+- Configurations actually included in the classical subspace.
+- Actual determinant-space dimension.
+- Configuration probability mass represented in the subspace.
+
+Investigate whether each indicator predicts future energy improvement.
+
+Possible progress indicators include:
+
+- Marginal valid configuration discovery.
+- Estimated unseen probability mass.
+- Newly covered sampling probability mass.
+- Best-so-far energy improvement.
+- Energy improvement trend.
+- Orbital occupation convergence.
+- Eigensolver residual.
+- Classical subspace expansion.
+- Energy variance or other scientifically justified uncertainty indicators, where available.
+
+Do not assume that every indicator is useful. Evaluate predictive usefulness experimentally.
+
+## 8. Redesign and validate the utility function
+
+The current utility combines normalized configuration progress and normalized energy improvement with equal weights.
+
+Dimensional consistency alone does not establish that this is a scientifically meaningful utility.
+
+Investigate alternative normalization methods.
+
+In particular, avoid relying exclusively on the magnitude of total molecular energy, since this can make identical chemically meaningful improvements appear different across molecules.
+
+Consider:
+
+- Fixed energy scales in Hartree.
+- Chemically meaningful energy scales.
+- Historical observed energy-improvement scales.
+- Workload-specific scales estimated without reference energies.
+
+A possible utility structure is:
+
+Utility(job, action) = Predicted scientific progress / Predicted resource cost
+
+Scientific progress may combine validated energy and configuration indicators.
+
+Resource cost may include:
+
+- Modeled quantum execution time.
+- Predicted classical execution time.
+- Allocated processor-seconds.
+- Memory requirements.
+- Queue waiting.
+- Opportunity cost imposed on other jobs.
+
+If combining quantum time and processor-seconds, explicitly justify their relative weights. They represent different resource types even though both contain time units.
+
+Perform sensitivity analysis over progress weights and resource-cost weights.
+
+Do not hardcode equal weights without experimental justification.
+
+Train or calibrate the progress and cost models only using designated tuning workloads.
+
+Evaluate prediction accuracy using held-out workloads.
+
+Report:
+
+- Predicted versus actual progress.
+- Predicted versus actual execution cost.
+- Prediction error distributions.
+- MAE and RMSE.
+- Rank correlation between predicted utility and actual observed utility.
+- Cases where the scheduler makes poor decisions.
+
+Prefer interpretable models before introducing unnecessarily complex machine learning.
+
+## 9. Implement robust adaptive termination
+
+The current termination logic may mistake a poor scheduling action for actual scientific convergence.
+
+For example, repeating the same classical calculation without additional shots or subspace expansion can produce no improvement, but this does not establish that further sampling is useless.
+
+Redesign termination to distinguish:
+
+- Scientific convergence.
+- Sampling saturation.
+- Classical subspace saturation.
+- Solver convergence.
+- Temporary stagnation.
+- Resource-budget exhaustion.
+- Maximum-iteration safety limit.
+- Memory or execution failure.
+
+Before declaring convergence, verify that the relevant feasible progress mechanisms have been sufficiently explored.
+
+Investigate mechanisms such as:
+
+- Occasional exploratory quantum sampling.
+- Classical batch-size expansion probes.
+- Minimum cumulative sampling requirements.
+- Multiple consecutive stable energy estimates.
+- Minimum scientifically meaningful improvement thresholds.
+- Confidence-aware progress estimates.
+
+Configuration-space exhaustion alone must not imply energy convergence unless the relevant classical subspace has also been adequately utilized.
+
+Use configurable iteration limits rather than the previous hardcoded six iterations.
+
+Investigate limits such as 10, 20, 30, and 50 iterations where appropriate.
+
+The iteration limit is a safety mechanism, not evidence of convergence.
+
+Never use reference energies to decide when a runtime job should terminate.
+
+## 10. Implement genuine global resource scheduling
+
+The existing implementation selects a job according to readiness and job ID, then evaluates possible actions for that particular job.
+
+This is insufficient.
+
+Implement a global scheduling policy that evaluates feasible candidate actions across all ready jobs.
+
+At each scheduling event:
+
+1. Identify ready jobs.
+2. Determine available quantum and classical resources.
+3. Generate feasible actions for each ready job.
+4. Predict scientific progress for each action.
+5. Predict execution time and resource consumption.
+6. Evaluate utility and fairness.
+7. Select one or more feasible actions across competing jobs.
+8. Allocate resources.
+9. Execute or simulate the selected stages.
+10. Update job state only when the corresponding execution event completes.
+11. Release resources.
+12. Repeat.
+
+Each action should be capable of changing:
+
+- Additional quantum shots.
+- Classical batch size.
+- Classical processor allocation.
+
+Include actions such as:
+
+- Request more quantum samples.
+- Expand the classical subspace without requesting more samples.
+- Increase classical processor allocation.
+- Reduce classical processor allocation.
+- Perform a combined sampling and classical expansion action.
+- Defer a job.
+- Terminate a scientifically converged job.
+
+Avoid repeatedly selecting actions that perform effectively identical calculations without a justified purpose.
+
+Implement fairness mechanisms to prevent starvation of difficult workloads.
+
+Investigate aging, waiting-time penalties, or other appropriate fairness mechanisms.
+
+Measure the trade-off between aggregate efficiency and fairness.
+
+## 11. Implement a proper event-driven resource model
+
+Replace the current simplified processor next-free-time calendar with a correct event-driven scheduling simulation.
+
+Maintain independent resource pools for:
+
+- Quantum execution.
+- Classical processors.
+- Classical memory.
+
+Support events including:
+
+- Job arrival.
+- Quantum request submission.
+- Quantum execution start.
+- Quantum execution completion.
+- Classical execution start.
+- Classical execution completion.
+- Processor release.
+- Memory release.
+- Job convergence.
+- Job failure.
+
+Allow quantum and classical stages of different jobs to overlap.
+
+Prevent:
+
+- Processor oversubscription.
+- Memory oversubscription.
+- Invalid overlapping quantum reservations.
+- Scheduling decisions that use results from future events.
+- Incorrect dependency ordering.
+- Artificial idle periods caused by future reservations.
+
+Support simultaneous job arrivals and staggered job arrivals.
+
+Separate:
+
+- Actual measured execution time.
+- Predicted execution time.
+- Modeled scheduling time.
+- Actual quantum simulator time.
+- Modeled quantum hardware time.
+- Quantum queue waiting time.
+- Classical queue waiting time.
+- Scheduler decision overhead.
+
+The modeled quantum execution cost must not be presented as actual quantum hardware execution time.
+
+Investigate multiple modeled quantum cost scenarios, including per-shot costs, fixed submission overheads, and different queue conditions.
+
+The proposed scheduler should not depend on a single arbitrarily chosen quantum-to-classical cost ratio.
+
+Validate event ordering, resource conservation, and accounting with automated tests.
+
+## 12. Strengthen the baseline strategies
+
+Retain and improve all seven existing strategies:
+
+1. Fixed FIFO.
+2. Stage-balanced scheduling.
+3. CPU-adaptive scheduling with fixed quantum sampling.
+4. Qonductor-inspired scheduling.
+5. IBM SQD workflow scheduling adaptation.
+6. Pollux-inspired progress scheduling.
+7. Proposed chemistry-informed marginal progress scheduling.
+
+Study the original references carefully:
+
+Qonductor:
+https://franciscoromao.github.io/files/Qonductor_sc25.pdf
+
+Pollux:
+https://www.usenix.org/conference/osdi21/presentation/qiao
+
+IBM SQD workflow scheduling:
+https://research.ibm.com/publications/practical-example-of-optimal-scheduling-of-hybrid-quantum-classical-workflows
+
+Document:
+
+- Original research objective.
+- Original scheduling algorithm.
+- Original assumptions.
+- Resource allocation mechanism.
+- Progress or performance model.
+- Which components are reproduced.
+- Which components are adapted.
+- Which components cannot be reproduced.
+- How each adaptation differs from the original.
+
+Do not label simplified heuristics as exact implementations of the original systems.
+
+Ensure all baselines:
+
+- Use the same underlying SQD implementation.
+- Receive equivalent runtime information.
+- Operate under identical resource constraints.
+- Use comparable stopping rules or explicitly justified strategy-specific rules.
+- Are reasonably tuned using the same tuning budget.
+- Are evaluated using identical held-out workloads and seeds.
+
+Include a properly tuned fixed-allocation baseline, not merely an arbitrary fixed configuration.
+
+The proposed scheduler must demonstrate value beyond a strong Pollux-inspired progress policy.
+
+## 13. Perform ablation studies
+
+Determine which components of the proposed scheduler actually contribute to performance.
+
+Compare:
+
+- Energy-progress-only scheduling.
+- Configuration-progress-only scheduling.
+- Combined progress scheduling.
+- Scheduling without adaptive quantum shots.
+- Scheduling without adaptive classical batch size.
+- Scheduling without adaptive processor allocation.
+- Scheduling without global job prioritization.
+- Scheduling without fairness.
+- Scheduling without exploration.
+- Scheduling without predictive cost models.
+- Complete proposed scheduler.
+
+Measure the effect of each component on:
+
+- Accuracy.
+- Makespan.
+- Quantum shots.
+- Processor-seconds.
+- Memory consumption.
+- Fairness.
+- Completion rate.
+
+Do not claim novelty or improvement from a component unless the experiments support it.
+
+## 14. Improve experimental methodology
+
+Use separate workload groups for:
+
+- Development and correctness testing.
+- Model fitting and policy tuning.
+- Held-out evaluation.
+
+Hold out entire molecules or molecular geometries, not merely random seeds from otherwise identical workloads.
+
+Use at least five independent repetitions for final experiments, targeting ten or more where computationally feasible.
+
+Use paired seeds and equivalent sampling conditions across strategies wherever possible.
+
+Record:
+
+- Mean.
+- Median.
+- Standard deviation.
+- Confidence intervals.
+- Minimum and maximum.
+- Per-workload results.
+- Paired differences between strategies.
+
+Avoid drawing strong conclusions from two repetitions.
+
+Account for warm-up effects, caching, process initialization, operating-system noise, and numerical-library initialization.
+
+Randomize or rotate strategy execution order where appropriate.
+
+For millisecond-scale calls, use sufficiently precise timing and repeated measurements. Do not treat zero CPU time or implausible utilization readings as reliable scaling evidence.
+
+Distinguish aggregate experiment runs from individual molecular job executions.
+
+## 15. Expand evaluation metrics
+
+Report at minimum:
+
+### Scientific metrics
+
+- Best achieved energy.
+- Final energy.
+- Absolute energy error.
+- Accuracy-threshold success rate.
+- Time to target accuracy.
+- Energy convergence.
+- Valid configuration discovery.
+- Configuration coverage.
+- Marginal discovery.
+- Estimated unseen probability mass.
+- Determinant-space dimension.
+
+### Resource metrics
+
+- Total requested quantum shots.
+- Modeled quantum execution time.
+- Actual simulator execution time.
+- Classical wall-clock time.
+- Actual CPU time.
+- Allocated processor-seconds and processor-hours.
+- Peak per-job memory.
+- Peak aggregate memory.
+- Quantum resource utilization.
+- Classical processor utilization.
+- Memory utilization.
+- Scheduling overhead.
+
+### Scheduling metrics
+
+- Makespan.
+- Individual job completion time.
+- Mean and median job completion time.
+- Queue waiting time.
+- Throughput.
+- Job slowdown relative to isolated execution.
+- Maximum job slowdown.
+- Tail latency.
+- Fairness.
+- Starvation incidents.
+- Job failure rate.
+- Termination reasons.
+
+Report metrics both for individual workloads and across the complete workload mixture.
+
+## 16. Correct and expand visualization
+
+Fix the existing plotting bug where trajectories from independent repetitions are connected into a single line.
+
+Keep individual job trajectories separate or aggregate them correctly with uncertainty bands.
+
+Generate meaningful, publication-quality plots, including:
+
+- Energy error versus cumulative shots.
+- Energy error versus classical batch size.
+- Energy error versus determinant-space dimension.
+- Energy error versus elapsed time.
+- Energy error versus processor-seconds.
+- Accuracy-cost Pareto frontiers.
+- Time to target accuracy.
+- Shots to target accuracy.
+- Processor-seconds to target accuracy.
+- Accuracy-threshold success rates.
+- Marginal configuration discovery versus shots.
+- Valid and invalid configuration distributions.
+- Sampling saturation.
+- Classical execution time versus batch size.
+- Memory consumption versus determinant-space dimension.
+- Processor scaling.
+- Speedup and parallel efficiency.
+- Concurrent execution slowdown.
+- Quantum and classical resource timelines.
+- Processor and memory utilization over time.
+- Per-job waiting and completion times.
+- Fairness and slowdown distributions.
+- Predicted versus actual progress.
+- Predicted versus actual resource cost.
+- Utility-weight sensitivity.
+- Ablation study comparisons.
+
+Use appropriate logarithmic scales when values span multiple orders of magnitude.
+
+Clearly label energy units, time units, memory units, and whether results are modeled or measured.
+
+Do not generate redundant plots simply to increase the total plot count.
+
+Every plot should answer an identifiable research question.
+
+## 17. Add comprehensive correctness tests
+
+Add automated tests covering:
+
+- Molecular energy correctness on small systems.
+- Bitstring representation and integer overflow.
+- Valid configuration counting.
+- Configuration recovery.
+- Determinant-space construction.
+- Best-so-far energy tracking.
+- Energy deterioration not being rewarded.
+- Reference energy isolation.
+- Utility calculation.
+- Progress prediction.
+- Quantum queue serialization.
+- Classical processor allocation and release.
+- Memory allocation and release.
+- Event ordering.
+- Job dependencies.
+- Global action selection.
+- Starvation prevention.
+- Adaptive termination.
+- Accuracy-threshold evaluation.
+- Resource accounting.
+- Reproducibility.
+- Plotting trajectory separation.
+- Checkpointing and resume behavior.
+
+Include synthetic scheduling tests with known expected outcomes.
+
+Ensure that all tests pass before launching expensive experiments.
+
+## 18. Organize the experimental artifacts
+
+Maintain a clear directory structure containing:
+
+- Source code.
+- Experiment configurations.
+- Molecular workload definitions.
+- Tests.
+- Raw measurements.
+- Processed results.
+- Checkpoints.
+- Logs.
+- Generated plots.
+- Implementation documentation.
+- Experimental methodology.
+- Results.
+- Limitations.
+
+Produce the following reports:
+
+- IMPLEMENTATION.md
+- SQD_VALIDATION.md
+- WORKLOAD_CHARACTERIZATION.md
+- PERFORMANCE_MODEL.md
+- PROGRESS_MODEL.md
+- BASELINE_METHODOLOGY.md
+- EXPERIMENTAL_METHODOLOGY.md
+- RESULTS.md
+- ABLATION_STUDY.md
+- LIMITATIONS.md
+- REPRODUCIBILITY.md
+
+Also create an experiment manifest recording every experiment, configuration, seed, completion status, execution duration, and output location.
+
+## 19. Execution order
+
+Follow this sequence strictly.
+
+Phase 1: Repository inspection and SQD correctness validation.
+
+Phase 2: Hardware inspection and progressively larger workload construction.
+
+Phase 3: Standalone SQD characterization experiments.
+
+Phase 4: Analysis of scientific progress indicators and resource scaling.
+
+Phase 5: Progress and cost model development.
+
+Phase 6: Global event-driven scheduler implementation.
+
+Phase 7: Baseline improvement and correctness testing.
+
+Phase 8: Pilot comparisons and tuning on designated tuning workloads.
+
+Phase 9: Final held-out workload evaluation.
+
+Phase 10: Accuracy-matched comparisons and ablation studies.
+
+Phase 11: Visualization, interpretation, and documentation.
+
+Do not skip the characterization phase and directly tune scheduling heuristics.
+
+If a phase exposes a scientific correctness issue, resolve it before proceeding.
+
+Use pilot experiments to estimate total runtime before launching expensive experiment batches.
+
+## 20. Final acceptance criteria
+
+The improved framework should demonstrate, through actual measurements:
+
+- Scientifically validated SQD execution.
+- Physically meaningful molecular sampling.
+- Substantially more demanding classical workloads.
+- Measurable processor scaling or a documented explanation of why scaling is limited.
+- Meaningful concurrent resource contention.
+- Correct global scheduling across competing jobs.
+- Robust progress prediction and termination.
+- Reference-energy-independent runtime decisions.
+- Fair comparisons against tuned baselines.
+- Evaluation on held-out molecules.
+- Reproducible experiments.
+- Accuracy-matched resource comparisons.
+- Clear separation between modeled and measured quantities.
+
+The desired research outcome is that the proposed scheduler achieves comparable or better scientific accuracy while reducing makespan, quantum shots, processor-hours, or other meaningful resource costs.
+
+However, this outcome must not be forced.
+
+If the proposed scheduler does not outperform a baseline, report that honestly, investigate why, and identify which assumptions or mechanisms failed.
+
+Do not fabricate measurements, suppress failed runs, cherry-pick favorable workloads, tune against held-out reference energies, or artificially inflate computational difficulty.
+
+At the end, provide a comprehensive summary containing:
+
+1. What was changed.
+2. What scientific correctness issues were identified and fixed.
+3. Which larger workloads were successfully executed.
+4. Which workloads failed and why.
+5. Actual hardware utilization and resource limits.
+6. What was learned from standalone SQD characterization.
+7. How the final scheduling policy works.
+8. How the baselines were implemented.
+9. Accuracy-matched comparison results.
+10. Equal-budget comparison results.
+11. Ablation results.
+12. Whether the research hypothesis is supported.
+13. Remaining limitations.
+14. Paths to all reports, plots, configurations, and raw results.
+
+Do not stop after writing code. Execute the feasible experiments, inspect their results, correct implementation issues, and produce evidence-backed conclusions.

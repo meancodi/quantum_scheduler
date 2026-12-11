@@ -1,0 +1,70 @@
+{
+  "key": "233ed9eeb219ba38",
+  "task": {
+    "operation": "solve",
+    "name": "h12_sto",
+    "split": "scaling",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h12_sto",
+    "seed": 23,
+    "shots": 100,
+    "batch": 500,
+    "threads": 2,
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\233ed9eeb219ba38\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 1.3996274000000994,
+  "aggregate_peak_rss_bytes": 230281216,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\233ed9eeb219ba38",
+  "exit_code": 0,
+  "measurement": {
+    "energy": -6.279051526775383,
+    "classical_seconds": 0.014074599999730708,
+    "cpu_seconds": 0.015625,
+    "processor_seconds": 0.028149199999461416,
+    "utilization_percent": 111.01558836697993,
+    "shots": 100,
+    "unique": 12,
+    "invalid": 0,
+    "duplicate_ratio": 0.88,
+    "selected": 12,
+    "determinant_dimension": 121,
+    "coverage": 1.4055208860403666e-05,
+    "unseen_mass": 0.1,
+    "entropy": 0.8013187710830433,
+    "represented_mass": 1.0,
+    "occupations": [
+      [
+        0.9995846697964097,
+        0.9999999999999996,
+        0.9999494587329378,
+        0.9994817856321311,
+        0.9888014919957168,
+        0.9603226093706944,
+        0.04764118071764038,
+        0.00046587147065156413,
+        0.0,
+        0.002087859452105427,
+        0.0,
+        0.0016650728317108695
+      ],
+      [
+        0.9979516397502897,
+        0.9999999999999996,
+        0.998004416712358,
+        0.9998197275407487,
+        0.9999999999999996,
+        0.9526626940725101,
+        0.03993862687943987,
+        0.011371748511400919,
+        0.0,
+        0.0,
+        0.0,
+        0.00025114653325124643
+      ]
+    ],
+    "convergence": true,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Captured PySCF kernel convergence; earlier measurements may have null"
+  }
+}

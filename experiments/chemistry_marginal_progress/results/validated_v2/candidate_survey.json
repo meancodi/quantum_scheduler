@@ -1,0 +1,254 @@
+[
+  {
+    "name": "nh3",
+    "basis": "sto-3g",
+    "geometry": "N 0 0 0; H 0 0 1.01; H .95 0 -.34; H -.48 .83 -.34",
+    "norb": 8,
+    "nelec": [
+      5,
+      5
+    ],
+    "qubits": 16,
+    "sector_dimension": 3136,
+    "estimated_bytes": 537272320,
+    "decision": "feasible_candidate_not_selected_for_chain_controlled_study"
+  },
+  {
+    "name": "nh3",
+    "basis": "6-31g",
+    "geometry": "N 0 0 0; H 0 0 1.01; H .95 0 -.34; H -.48 .83 -.34",
+    "norb": 15,
+    "nelec": [
+      5,
+      5
+    ],
+    "qubits": 30,
+    "sector_dimension": 9018009,
+    "estimated_bytes": 1691176064,
+    "decision": "feasible_candidate_not_selected_for_chain_controlled_study"
+  },
+  {
+    "name": "nh3",
+    "basis": "cc-pvdz",
+    "geometry": "N 0 0 0; H 0 0 1.01; H .95 0 -.34; H -.48 .83 -.34",
+    "norb": 29,
+    "nelec": [
+      5,
+      5
+    ],
+    "qubits": 58,
+    "sector_dimension": 14102750025,
+    "estimated_bytes": 1805688874112,
+    "decision": "excluded_full_sector_memory"
+  },
+  {
+    "name": "ch4",
+    "basis": "sto-3g",
+    "geometry": "C 0 0 0; H .63 .63 .63; H .63 -.63 -.63; H -.63 .63 -.63; H -.63 -.63 .63",
+    "norb": 9,
+    "nelec": [
+      5,
+      5
+    ],
+    "qubits": 18,
+    "sector_dimension": 15876,
+    "estimated_bytes": 538903040,
+    "decision": "feasible_candidate_not_selected_for_chain_controlled_study"
+  },
+  {
+    "name": "ch4",
+    "basis": "6-31g",
+    "geometry": "C 0 0 0; H .63 .63 .63; H .63 -.63 -.63; H -.63 .63 -.63; H -.63 -.63 .63",
+    "norb": 17,
+    "nelec": [
+      5,
+      5
+    ],
+    "qubits": 34,
+    "sector_dimension": 38291344,
+    "estimated_bytes": 5438162944,
+    "decision": "feasible_candidate_not_selected_for_chain_controlled_study"
+  },
+  {
+    "name": "ch4",
+    "basis": "cc-pvdz",
+    "geometry": "C 0 0 0; H .63 .63 .63; H .63 -.63 -.63; H -.63 .63 -.63; H -.63 -.63 .63",
+    "norb": 34,
+    "nelec": [
+      5,
+      5
+    ],
+    "qubits": 68,
+    "sector_dimension": 77426401536,
+    "estimated_bytes": 9911116267520,
+    "decision": "excluded_full_sector_memory"
+  },
+  {
+    "name": "co",
+    "basis": "sto-3g",
+    "geometry": "C 0 0 0; O 0 0 1.128",
+    "norb": 10,
+    "nelec": [
+      7,
+      7
+    ],
+    "qubits": 20,
+    "sector_dimension": 14400,
+    "estimated_bytes": 538714112,
+    "decision": "feasible_candidate_not_selected_for_chain_controlled_study"
+  },
+  {
+    "name": "co",
+    "basis": "6-31g",
+    "geometry": "C 0 0 0; O 0 0 1.128",
+    "norb": 18,
+    "nelec": [
+      7,
+      7
+    ],
+    "qubits": 36,
+    "sector_dimension": 1012766976,
+    "estimated_bytes": 130171043840,
+    "decision": "excluded_full_sector_memory"
+  },
+  {
+    "name": "co",
+    "basis": "cc-pvdz",
+    "geometry": "C 0 0 0; O 0 0 1.128",
+    "norb": 28,
+    "nelec": [
+      7,
+      7
+    ],
+    "qubits": 56,
+    "sector_dimension": 1401950721600,
+    "estimated_bytes": 179450229235712,
+    "decision": "excluded_full_sector_memory"
+  },
+  {
+    "name": "co2",
+    "basis": "sto-3g",
+    "geometry": "O 0 0 -1.16; C 0 0 0; O 0 0 1.16",
+    "norb": 15,
+    "nelec": [
+      11,
+      11
+    ],
+    "qubits": 30,
+    "sector_dimension": 1863225,
+    "estimated_bytes": 775363712,
+    "decision": "feasible_candidate_not_selected_for_chain_controlled_study"
+  },
+  {
+    "name": "co2",
+    "basis": "6-31g",
+    "geometry": "O 0 0 -1.16; C 0 0 0; O 0 0 1.16",
+    "norb": 27,
+    "nelec": [
+      11,
+      11
+    ],
+    "qubits": 54,
+    "sector_dimension": 169986706031025,
+    "estimated_bytes": 21758298908842112,
+    "decision": "excluded_full_sector_memory"
+  },
+  {
+    "name": "co2",
+    "basis": "cc-pvdz",
+    "geometry": "O 0 0 -1.16; C 0 0 0; O 0 0 1.16",
+    "norb": 42,
+    "nelec": [
+      11,
+      11
+    ],
+    "qubits": 84,
+    "sector_dimension": 18323205693703013376,
+    "estimated_bytes": 2345370328794522583040,
+    "decision": "excluded_full_sector_memory"
+  },
+  {
+    "name": "c2h2",
+    "basis": "sto-3g",
+    "geometry": "C 0 0 -.6; C 0 0 .6; H 0 0 -1.66; H 0 0 1.66",
+    "norb": 12,
+    "nelec": [
+      7,
+      7
+    ],
+    "qubits": 24,
+    "sector_dimension": 627264,
+    "estimated_bytes": 617160704,
+    "decision": "feasible_candidate_not_selected_for_chain_controlled_study"
+  },
+  {
+    "name": "c2h2",
+    "basis": "6-31g",
+    "geometry": "C 0 0 -.6; C 0 0 .6; H 0 0 -1.66; H 0 0 1.66",
+    "norb": 22,
+    "nelec": [
+      7,
+      7
+    ],
+    "qubits": 44,
+    "sector_dimension": 29085255936,
+    "estimated_bytes": 3723449630720,
+    "decision": "excluded_full_sector_memory"
+  },
+  {
+    "name": "c2h2",
+    "basis": "cc-pvdz",
+    "geometry": "C 0 0 -.6; C 0 0 .6; H 0 0 -1.66; H 0 0 1.66",
+    "norb": 38,
+    "nelec": [
+      7,
+      7
+    ],
+    "qubits": 76,
+    "sector_dimension": 159270861505536,
+    "estimated_bytes": 20386670809579520,
+    "decision": "excluded_full_sector_memory"
+  },
+  {
+    "name": "c2h4",
+    "basis": "sto-3g",
+    "geometry": "C -.67 0 0; C .67 0 0; H -1.23 .93 0; H -1.23 -.93 0; H 1.23 .93 0; H 1.23 -.93 0",
+    "norb": 14,
+    "nelec": [
+      8,
+      8
+    ],
+    "qubits": 28,
+    "sector_dimension": 9018009,
+    "estimated_bytes": 1691176064,
+    "decision": "feasible_candidate_not_selected_for_chain_controlled_study"
+  },
+  {
+    "name": "c2h4",
+    "basis": "6-31g",
+    "geometry": "C -.67 0 0; C .67 0 0; H -1.23 .93 0; H -1.23 -.93 0; H 1.23 .93 0; H 1.23 -.93 0",
+    "norb": 26,
+    "nelec": [
+      8,
+      8
+    ],
+    "qubits": 52,
+    "sector_dimension": 2440703175625,
+    "estimated_bytes": 312410543350912,
+    "decision": "excluded_full_sector_memory"
+  },
+  {
+    "name": "c2h4",
+    "basis": "cc-pvdz",
+    "geometry": "C -.67 0 0; C .67 0 0; H -1.23 .93 0; H -1.23 -.93 0; H 1.23 .93 0; H 1.23 -.93 0",
+    "norb": 48,
+    "nelec": [
+      8,
+      8
+    ],
+    "qubits": 96,
+    "sector_dimension": 142392263272812036,
+    "estimated_bytes": 18226209699456811520,
+    "decision": "excluded_full_sector_memory"
+  }
+]

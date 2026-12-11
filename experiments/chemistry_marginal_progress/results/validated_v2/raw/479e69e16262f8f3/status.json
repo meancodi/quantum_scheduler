@@ -1,0 +1,66 @@
+{
+  "key": "479e69e16262f8f3",
+  "task": {
+    "operation": "solve",
+    "name": "h10_sto",
+    "split": "held_out",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h10_sto",
+    "seed": 31,
+    "shots": 1000,
+    "batch": 500,
+    "threads": 2,
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\479e69e16262f8f3\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 1.4964927999999418,
+  "aggregate_peak_rss_bytes": 233840640,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\479e69e16262f8f3",
+  "exit_code": 0,
+  "measurement": {
+    "energy": -5.215214303408029,
+    "classical_seconds": 0.059983399999964604,
+    "cpu_seconds": 0.078125,
+    "processor_seconds": 0.11996679999992921,
+    "utilization_percent": 130.2443676084485,
+    "shots": 1000,
+    "unique": 111,
+    "invalid": 0,
+    "duplicate_ratio": 0.889,
+    "selected": 111,
+    "determinant_dimension": 2024,
+    "coverage": 0.0017479213907785336,
+    "unseen_mass": 0.074,
+    "entropy": 1.6948914849840067,
+    "represented_mass": 1.0,
+    "occupations": [
+      [
+        0.9840230712182855,
+        0.9796701631412158,
+        0.9698436149751629,
+        0.9510717065829085,
+        0.8942715011999988,
+        0.11053405956641693,
+        0.048164882273553346,
+        0.02891464533135646,
+        0.018841328163299472,
+        0.014665027547802762
+      ],
+      [
+        0.982860189076815,
+        0.9785999376861935,
+        0.9692322123758861,
+        0.9522351942552111,
+        0.894223986101842,
+        0.11017414876734356,
+        0.05154607748956281,
+        0.029430596709067076,
+        0.018984601835552898,
+        0.012713055702525554
+      ]
+    ],
+    "convergence": true,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Captured PySCF kernel convergence; earlier measurements may have null"
+  }
+}

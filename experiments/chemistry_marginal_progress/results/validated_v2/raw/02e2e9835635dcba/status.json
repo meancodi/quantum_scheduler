@@ -1,0 +1,70 @@
+{
+  "key": "02e2e9835635dcba",
+  "task": {
+    "operation": "solve",
+    "name": "h6_631",
+    "split": "held_out",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h6_631",
+    "seed": 7,
+    "shots": 100000,
+    "batch": 100,
+    "threads": 2,
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\02e2e9835635dcba\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 3.0756350999999995,
+  "aggregate_peak_rss_bytes": 235388928,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\02e2e9835635dcba",
+  "exit_code": 0,
+  "measurement": {
+    "energy": -3.3167276685035123,
+    "classical_seconds": 0.038968800000020565,
+    "cpu_seconds": 0.03125,
+    "processor_seconds": 0.07793760000004113,
+    "utilization_percent": 80.19235901537515,
+    "shots": 100000,
+    "unique": 426,
+    "invalid": 0,
+    "duplicate_ratio": 0.99574,
+    "selected": 100,
+    "determinant_dimension": 899,
+    "coverage": 0.008801652892561983,
+    "unseen_mass": 0.00133,
+    "entropy": 0.6561195490700718,
+    "represented_mass": 0.98798,
+    "occupations": [
+      [
+        0.9875858462970574,
+        0.9793517709899395,
+        0.9539682367477064,
+        0.045588775029841766,
+        0.014685651294785225,
+        0.006028975739228835,
+        0.0013331786496778996,
+        0.0017772756434800286,
+        0.002861017998888071,
+        0.0037624841395166486,
+        0.001572789566889802,
+        0.0014839979029876362
+      ],
+      [
+        0.9872740355719438,
+        0.9794168778579603,
+        0.9540042785539696,
+        0.04559947894856431,
+        0.01464119457615747,
+        0.006015667191955782,
+        0.0013023564722513703,
+        0.0017792693015227516,
+        0.002853264024838883,
+        0.003706791778406261,
+        0.0019242300804884135,
+        0.001482555641940349
+      ]
+    ],
+    "convergence": null,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Addon solve_sci does not expose PySCF convergence flag; no positive claim made"
+  }
+}

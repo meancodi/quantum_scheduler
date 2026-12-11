@@ -1,0 +1,11 @@
+{
+  "operation": "prepare",
+  "name": "h2_sto",
+  "split": "development",
+  "geometry": "H 0 0 0.0; H 0 0 0.74",
+  "basis": "sto-3g",
+  "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h2_sto",
+  "threads": 2,
+  "memory_bytes": 5276605030,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\cbd6531640791834\\measurement.json"
+}

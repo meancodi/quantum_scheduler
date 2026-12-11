@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "D:\\quantum_scheduler\\venv\\Scripts\\python.exe",
+      "-m",
+      "experiments.chemistry_marginal_progress.source_code.validated.run_all",
+      "--resume-analysis"
+    ],
+    "cwd": "D:\\quantum_scheduler",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "D:\\quantum_scheduler\\venv\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "source_code/tests",
+      "-v"
+    ],
+    "cwd": "D:\\quantum_scheduler\\experiments\\sqd_demo",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "D:\\quantum_scheduler\\venv\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "source_code/tests",
+      "-v"
+    ],
+    "cwd": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress",
+    "exit_code": 0
+  }
+]

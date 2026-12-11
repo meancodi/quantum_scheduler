@@ -1,0 +1,66 @@
+{
+  "key": "34a46339b09ef1c8",
+  "task": {
+    "operation": "solve",
+    "name": "h10_sto",
+    "split": "held_out",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h10_sto",
+    "seed": 31,
+    "shots": 100000,
+    "batch": 2000,
+    "threads": 2,
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\34a46339b09ef1c8\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 1.9957392999999684,
+  "aggregate_peak_rss_bytes": 244862976,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\34a46339b09ef1c8",
+  "exit_code": 0,
+  "measurement": {
+    "energy": -5.251271395611619,
+    "classical_seconds": 0.204363999999714,
+    "cpu_seconds": 0.328125,
+    "processor_seconds": 0.408727999999428,
+    "utilization_percent": 160.55910042887163,
+    "shots": 100000,
+    "unique": 1279,
+    "invalid": 0,
+    "duplicate_ratio": 0.98721,
+    "selected": 1279,
+    "determinant_dimension": 32940,
+    "coverage": 0.020140463592844545,
+    "unseen_mass": 0.00624,
+    "entropy": 1.8721760246689056,
+    "represented_mass": 1.0,
+    "occupations": [
+      [
+        0.9756362092434119,
+        0.9691788499892917,
+        0.9560770021905433,
+        0.9281811191666602,
+        0.8582513068911366,
+        0.1473755982082621,
+        0.07327604479840999,
+        0.04259116752527496,
+        0.028107533646238646,
+        0.021325168340768447
+      ],
+      [
+        0.9755884633385946,
+        0.9692272564950704,
+        0.9560570835207545,
+        0.9280614734956045,
+        0.8581625599362653,
+        0.14735647131560511,
+        0.07337873376672942,
+        0.042658113931541695,
+        0.02821056432397567,
+        0.021299279875862782
+      ]
+    ],
+    "convergence": true,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Captured PySCF kernel convergence; earlier measurements may have null"
+  }
+}

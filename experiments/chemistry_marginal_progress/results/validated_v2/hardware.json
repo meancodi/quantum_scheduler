@@ -1,0 +1,12 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "physical": 16,
+  "logical": 24,
+  "ram": {
+    "total": 16858472448,
+    "available": 5833621504,
+    "percent": 65.4,
+    "used": 11024850944,
+    "free": 5833621504
+  }
+}

@@ -1,0 +1,1 @@
+"""Memory scaling entry point."""

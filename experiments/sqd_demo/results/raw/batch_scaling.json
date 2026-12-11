@@ -1,0 +1,102 @@
+[
+  {
+    "molecule": "H2_0.74A",
+    "basis": "sto-3g",
+    "orbitals": 2,
+    "electrons": [
+      1,
+      1
+    ],
+    "shots": 2000,
+    "unique": 16,
+    "duplicates": 1984,
+    "batch_size": 50,
+    "determinant_dimension": 16,
+    "energy": -1.1372838344885023,
+    "sampling_seconds": 0.0023075999997672625,
+    "classical_seconds": 0.004094100000656908,
+    "wall_seconds": 0.004540999998425832,
+    "cpu_seconds": 0.0,
+    "peak_rss_bytes": 248299520,
+    "cpu_utilization_percent": 0.0,
+    "sweep_dimension": "batch_size",
+    "sweep_value": 50,
+    "allocated_cpus": 1,
+    "energy_improvement": null
+  },
+  {
+    "molecule": "H2_0.74A",
+    "basis": "sto-3g",
+    "orbitals": 2,
+    "electrons": [
+      1,
+      1
+    ],
+    "shots": 2000,
+    "unique": 16,
+    "duplicates": 1984,
+    "batch_size": 100,
+    "determinant_dimension": 16,
+    "energy": -1.1372838344885023,
+    "sampling_seconds": 0.0020098000022699125,
+    "classical_seconds": 0.004150599997956306,
+    "wall_seconds": 0.0046351999990292825,
+    "cpu_seconds": 0.015625,
+    "peak_rss_bytes": 248369152,
+    "cpu_utilization_percent": 337.0944080788798,
+    "sweep_dimension": "batch_size",
+    "sweep_value": 100,
+    "allocated_cpus": 1,
+    "energy_improvement": null
+  },
+  {
+    "molecule": "H2_0.74A",
+    "basis": "sto-3g",
+    "orbitals": 2,
+    "electrons": [
+      1,
+      1
+    ],
+    "shots": 2000,
+    "unique": 16,
+    "duplicates": 1984,
+    "batch_size": 200,
+    "determinant_dimension": 16,
+    "energy": -1.1372838344885023,
+    "sampling_seconds": 0.002728000003116904,
+    "classical_seconds": 0.0038491000013891608,
+    "wall_seconds": 0.004352299998572562,
+    "cpu_seconds": 0.0,
+    "peak_rss_bytes": 248369152,
+    "cpu_utilization_percent": 0.0,
+    "sweep_dimension": "batch_size",
+    "sweep_value": 200,
+    "allocated_cpus": 1,
+    "energy_improvement": null
+  },
+  {
+    "molecule": "H2_0.74A",
+    "basis": "sto-3g",
+    "orbitals": 2,
+    "electrons": [
+      1,
+      1
+    ],
+    "shots": 2000,
+    "unique": 16,
+    "duplicates": 1984,
+    "batch_size": 500,
+    "determinant_dimension": 16,
+    "energy": -1.1372838344885023,
+    "sampling_seconds": 0.0023610999996890314,
+    "classical_seconds": 0.0038628000002063345,
+    "wall_seconds": 0.004292400000849739,
+    "cpu_seconds": 0.015625,
+    "peak_rss_bytes": 248438784,
+    "cpu_utilization_percent": 364.0154691293174,
+    "sweep_dimension": "batch_size",
+    "sweep_value": 500,
+    "allocated_cpus": 1,
+    "energy_improvement": null
+  }
+]

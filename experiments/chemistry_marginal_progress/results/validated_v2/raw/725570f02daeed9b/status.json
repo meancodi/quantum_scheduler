@@ -1,0 +1,60 @@
+{
+  "key": "725570f02daeed9b",
+  "task": {
+    "operation": "prepare",
+    "name": "h10_sto",
+    "split": "held_out",
+    "geometry": "H 0 0 0.0; H 0 0 1.2; H 0 0 2.4; H 0 0 3.5999999999999996; H 0 0 4.8; H 0 0 6.0; H 0 0 7.199999999999999; H 0 0 8.4; H 0 0 9.6; H 0 0 10.799999999999999",
+    "basis": "sto-3g",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h10_sto",
+    "threads": 2,
+    "memory_bytes": 5176324505,
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\725570f02daeed9b\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 3.3462891999997737,
+  "aggregate_peak_rss_bytes": 297316352,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\725570f02daeed9b",
+  "exit_code": 0,
+  "measurement": {
+    "norb": 10,
+    "nelec": [
+      5,
+      5
+    ],
+    "qubits": 20,
+    "valid_space": 63504,
+    "statevector_bytes": 1016064,
+    "estimated_working_bytes": 544999424,
+    "preparation_seconds": 1.6648384000000078,
+    "sampling": [
+      {
+        "seed": 7,
+        "seconds": 0.1652844999998706,
+        "shots": 100000
+      },
+      {
+        "seed": 11,
+        "seconds": 0.16905240000005506,
+        "shots": 100000
+      },
+      {
+        "seed": 19,
+        "seconds": 0.21751410000024407,
+        "shots": 100000
+      },
+      {
+        "seed": 23,
+        "seconds": 0.17352660000005926,
+        "shots": 100000
+      },
+      {
+        "seed": 31,
+        "seconds": 0.22723790000009103,
+        "shots": 100000
+      }
+    ],
+    "basis": "sto-3g",
+    "geometry": "H 0 0 0.0; H 0 0 1.2; H 0 0 2.4; H 0 0 3.5999999999999996; H 0 0 4.8; H 0 0 6.0; H 0 0 7.199999999999999; H 0 0 8.4; H 0 0 9.6; H 0 0 10.799999999999999"
+  }
+}

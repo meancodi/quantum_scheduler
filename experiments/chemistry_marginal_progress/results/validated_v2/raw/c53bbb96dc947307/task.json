@@ -1,0 +1,11 @@
+{
+  "operation": "prepare",
+  "name": "h2_631",
+  "split": "development",
+  "geometry": "H 0 0 0.0; H 0 0 0.74",
+  "basis": "6-31g",
+  "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h2_631",
+  "threads": 2,
+  "memory_bytes": 5100502220,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\c53bbb96dc947307\\measurement.json"
+}

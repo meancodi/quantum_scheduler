@@ -1,0 +1,65 @@
+[
+  {
+    "scheduler": "chemistry_marginal_progress",
+    "repetitions": 2,
+    "workloads": 6,
+    "mean_makespan_seconds": 3.7788507999999865,
+    "mean_shots_per_job": 1250.0,
+    "mean_processor_seconds_per_job": 0.10801950833335165,
+    "max_absolute_error_evaluation_only": 1.5877891897379186
+  },
+  {
+    "scheduler": "cpu_adaptive",
+    "repetitions": 2,
+    "workloads": 6,
+    "mean_makespan_seconds": 7.031699999999887,
+    "mean_shots_per_job": 2333.3333333333335,
+    "mean_processor_seconds_per_job": 0.1097314416666677,
+    "max_absolute_error_evaluation_only": 0.8856388971726119
+  },
+  {
+    "scheduler": "ibm_sqd_workflow_adaptation",
+    "repetitions": 2,
+    "workloads": 6,
+    "mean_makespan_seconds": 4.2792811999999,
+    "mean_shots_per_job": 1416.6666666666667,
+    "mean_processor_seconds_per_job": 0.10536959166673417,
+    "max_absolute_error_evaluation_only": 1.2491996960217193
+  },
+  {
+    "scheduler": "pollux_inspired",
+    "repetitions": 2,
+    "workloads": 6,
+    "mean_makespan_seconds": 3.9249543500000286,
+    "mean_shots_per_job": 1300.0,
+    "mean_processor_seconds_per_job": 0.10345125833331774,
+    "max_absolute_error_evaluation_only": 1.4916999173086083
+  },
+  {
+    "scheduler": "qonductor_adaptation",
+    "repetitions": 2,
+    "workloads": 6,
+    "mean_makespan_seconds": 4.934902749999899,
+    "mean_shots_per_job": 1633.3333333333333,
+    "mean_processor_seconds_per_job": 0.11177965833333776,
+    "max_absolute_error_evaluation_only": 1.2482007914216808
+  },
+  {
+    "scheduler": "stage_balanced",
+    "repetitions": 2,
+    "workloads": 6,
+    "mean_makespan_seconds": 4.341133000000173,
+    "mean_shots_per_job": 1433.3333333333333,
+    "mean_processor_seconds_per_job": 0.10852629999995618,
+    "max_absolute_error_evaluation_only": 0.9019043078361051
+  },
+  {
+    "scheduler": "tuned_fixed_fifo",
+    "repetitions": 2,
+    "workloads": 6,
+    "mean_makespan_seconds": 7.036367300000052,
+    "mean_shots_per_job": 2333.3333333333335,
+    "mean_processor_seconds_per_job": 0.12206841666668804,
+    "max_absolute_error_evaluation_only": 0.8856388971726119
+  }
+]

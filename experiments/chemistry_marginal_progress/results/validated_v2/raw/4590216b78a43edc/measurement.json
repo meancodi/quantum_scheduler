@@ -1,0 +1,41 @@
+{
+  "norb": 12,
+  "nelec": [
+    6,
+    6
+  ],
+  "qubits": 24,
+  "valid_space": 853776,
+  "statevector_bytes": 13660416,
+  "estimated_working_bytes": 646154240,
+  "preparation_seconds": 45.657153899999685,
+  "sampling": [
+    {
+      "seed": 7,
+      "seconds": 2.4376554999998916,
+      "shots": 1000000
+    },
+    {
+      "seed": 11,
+      "seconds": 2.3289927999999236,
+      "shots": 1000000
+    },
+    {
+      "seed": 19,
+      "seconds": 2.383223700000144,
+      "shots": 1000000
+    },
+    {
+      "seed": 23,
+      "seconds": 2.3478103999996165,
+      "shots": 1000000
+    },
+    {
+      "seed": 31,
+      "seconds": 2.306992100000116,
+      "shots": 1000000
+    }
+  ],
+  "basis": "sto-3g",
+  "geometry": "H 0 0 0.0; H 0 0 1.0; H 0 0 2.0; H 0 0 3.0; H 0 0 4.0; H 0 0 5.0; H 0 0 6.0; H 0 0 7.0; H 0 0 8.0; H 0 0 9.0; H 0 0 10.0; H 0 0 11.0"
+}

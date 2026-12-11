@@ -1,0 +1,11 @@
+{
+  "operation": "prepare",
+  "name": "h14_sto",
+  "split": "scaling",
+  "geometry": "H 0 0 0.0; H 0 0 1.0; H 0 0 2.0; H 0 0 3.0; H 0 0 4.0; H 0 0 5.0; H 0 0 6.0; H 0 0 7.0; H 0 0 8.0; H 0 0 9.0; H 0 0 10.0; H 0 0 11.0; H 0 0 12.0; H 0 0 13.0",
+  "basis": "sto-3g",
+  "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h14_sto",
+  "threads": 2,
+  "memory_bytes": 4961461043,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\fd213d9d228b4e6c\\measurement.json"
+}

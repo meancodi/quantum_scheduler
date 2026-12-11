@@ -1,0 +1,1577 @@
+{
+  "rows": [
+    {
+      "name": "h10_sto",
+      "seed": 19,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 0.3173232999997708,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 19,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 5.288034300000163,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.019780524590363058
+    },
+    {
+      "name": "h6_631",
+      "seed": 7,
+      "predicted_cost": 0.021576861812230147,
+      "actual_cost": 0.0178608000001077,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.038769696991613145
+    },
+    {
+      "name": "h6_631",
+      "seed": 7,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.02976340000031996,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 7,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.16431029999966995,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.00824446952689506
+    },
+    {
+      "name": "h6_631",
+      "seed": 11,
+      "predicted_cost": 0.021576861812230147,
+      "actual_cost": 0.017573999999967782,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.04331262770526223
+    },
+    {
+      "name": "h6_631",
+      "seed": 11,
+      "predicted_cost": 0.03883892972346994,
+      "actual_cost": 0.03675840000005337,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 19,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.017244099999970786,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 23,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 0.3114714000003005,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 23,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.02976249999983338,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 23,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.0201694000002135,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.023160892146936618
+    },
+    {
+      "name": "h6_631",
+      "seed": 31,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.03208509999967646,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0
+    },
+    {
+      "name": "h6_631",
+      "seed": 23,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.03189849999989747,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0
+    },
+    {
+      "name": "h14_sto",
+      "seed": 19,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.8085990999998103,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.03845144426138347
+    },
+    {
+      "name": "h14_sto",
+      "seed": 31,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 5.947167499999978,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.01909084738809952
+    },
+    {
+      "name": "h6_631",
+      "seed": 31,
+      "predicted_cost": 0.019917106949016786,
+      "actual_cost": 0.019025600000077247,
+      "predicted_gain": 0.06798612534944955,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 19,
+      "predicted_cost": 0.019917106949016786,
+      "actual_cost": 0.018050099999982194,
+      "predicted_gain": 0.06798612534944955,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 31,
+      "predicted_cost": 0.03883892972346994,
+      "actual_cost": 0.036313699999936944,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 19,
+      "predicted_cost": 0.03883892972346994,
+      "actual_cost": 0.19497820000015054,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 19,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 10.0242760000001,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 19,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.44474499999978434,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 23,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 6.255305500000304,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 7.105427357601002e-15
+    },
+    {
+      "name": "h10_sto",
+      "seed": 23,
+      "predicted_cost": 0.021576861812230147,
+      "actual_cost": 0.042301299999962794,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.052064742986221546
+    },
+    {
+      "name": "h10_sto",
+      "seed": 7,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 0.26829700000007506,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 7,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 9.116140900000119,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 23,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.7282673999998224,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.010511257937650953
+    },
+    {
+      "name": "h12_sto",
+      "seed": 19,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.15873469999996814,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.0019101365920946023
+    },
+    {
+      "name": "h6_631",
+      "seed": 19,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.04139050000003408,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0.008608675755986894
+    },
+    {
+      "name": "h6_631",
+      "seed": 31,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 0.04071720000001733,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 23,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.014074599999730708,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 11,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 3.4271081000001686,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 7,
+      "predicted_cost": 0.019917106949016786,
+      "actual_cost": 0.017864899999949557,
+      "predicted_gain": 0.06798612534944955,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 19,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.2096587000000909,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.03063486857549691
+    },
+    {
+      "name": "h10_sto",
+      "seed": 31,
+      "predicted_cost": 0.021576861812230147,
+      "actual_cost": 0.02671829999962938,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.05849424106222756
+    },
+    {
+      "name": "h12_sto",
+      "seed": 19,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.7474308999999266,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.010035490659362267
+    },
+    {
+      "name": "h10_sto",
+      "seed": 7,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.013254700000288722,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 11,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.03272579999975278,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0
+    },
+    {
+      "name": "h10_sto",
+      "seed": 23,
+      "predicted_cost": 0.03883892972346994,
+      "actual_cost": 0.17407920000005106,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 31,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.04525770000009288,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.09058316787095677
+    },
+    {
+      "name": "h14_sto",
+      "seed": 31,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.776308599999993,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.03658539256677784
+    },
+    {
+      "name": "h10_sto",
+      "seed": 31,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.204363999999714,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.008007609807787475
+    },
+    {
+      "name": "h10_sto",
+      "seed": 7,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.030548500000350032,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.0905490602490957
+    },
+    {
+      "name": "h10_sto",
+      "seed": 31,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 0.29968049999979485,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 19,
+      "predicted_cost": 0.021576861812230147,
+      "actual_cost": 0.019229900000027556,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.03876283002035397
+    },
+    {
+      "name": "h12_sto",
+      "seed": 7,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.05409460000009858,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.07419645251350815
+    },
+    {
+      "name": "h10_sto",
+      "seed": 7,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.14025539999965986,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 31,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.02156360000026325,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 19,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.04749179999998887,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0
+    },
+    {
+      "name": "h6_631",
+      "seed": 7,
+      "predicted_cost": 0.03883892972346994,
+      "actual_cost": 0.03840300000001662,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 23,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 3.223247899999933,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 7,
+      "predicted_cost": 0.042621105932269206,
+      "actual_cost": 2.2637996999997085,
+      "predicted_gain": 0.08518940925401765,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 7,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 3.2801392999999734,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 19,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.16830260000006092,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 31,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.023041599999942264,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.02940618974424858
+    },
+    {
+      "name": "h10_sto",
+      "seed": 31,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.20932330000005095,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 1.7763568394002505e-15
+    },
+    {
+      "name": "h10_sto",
+      "seed": 23,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.04157209999993938,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.12148394535263307
+    },
+    {
+      "name": "h10_sto",
+      "seed": 19,
+      "predicted_cost": 0.021576861812230147,
+      "actual_cost": 0.024603899999874557,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.051058911531301376
+    },
+    {
+      "name": "h6_631",
+      "seed": 19,
+      "predicted_cost": 0.019917106949016786,
+      "actual_cost": 0.020293300000048475,
+      "predicted_gain": 0.06798612534944955,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 7,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.15738509999982853,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.0024039930614776495
+    },
+    {
+      "name": "h6_631",
+      "seed": 11,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.03565100000014354,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0.005662537576363036
+    },
+    {
+      "name": "h10_sto",
+      "seed": 31,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.059983399999964604,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.12551166390888469
+    },
+    {
+      "name": "h12_sto",
+      "seed": 31,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.1918706999999813,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.001947632369670771
+    },
+    {
+      "name": "h10_sto",
+      "seed": 19,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.01582430000007662,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 23,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.026980600000115373,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 11,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.035577699999976176,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h10_sto",
+      "seed": 31,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.10462669999969876,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0.026351128951199954
+    },
+    {
+      "name": "h12_sto",
+      "seed": 7,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.5616069999996398,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 23,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.21706219999987297,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.12848947802445565
+    },
+    {
+      "name": "h10_sto",
+      "seed": 7,
+      "predicted_cost": 0.021576861812230147,
+      "actual_cost": 0.03289709999990009,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.05442254142299596
+    },
+    {
+      "name": "h14_sto",
+      "seed": 31,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.19818249999980253,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.12045582061807636
+    },
+    {
+      "name": "h6_631",
+      "seed": 31,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.010487300000022515,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 11,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 0.2643035000000964,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 7,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.034387799999876734,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0.008079660745281103
+    },
+    {
+      "name": "h12_sto",
+      "seed": 19,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.7652569000001677,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h14_sto",
+      "seed": 7,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.47948889999997846,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.003326441468392005
+    },
+    {
+      "name": "h6_631",
+      "seed": 23,
+      "predicted_cost": 0.021576861812230147,
+      "actual_cost": 0.01913120000017443,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.04102185416636228
+    },
+    {
+      "name": "h6_631",
+      "seed": 7,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.0370388000001185,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0
+    },
+    {
+      "name": "h6_631",
+      "seed": 19,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.014985799999976734,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.037434664655763505
+    },
+    {
+      "name": "h12_sto",
+      "seed": 31,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.7410906000000068,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.009721134499855566
+    },
+    {
+      "name": "h6_631",
+      "seed": 7,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.014747799999895506,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.051031886505341184
+    },
+    {
+      "name": "h6_631",
+      "seed": 19,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.022652299999663228,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.02903269793787011
+    },
+    {
+      "name": "h14_sto",
+      "seed": 11,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 5.6242889000000105,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h6_631",
+      "seed": 19,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.03474389999973937,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 8.881784197001252e-16
+    },
+    {
+      "name": "h12_sto",
+      "seed": 19,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.06244399999968664,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.10573409366208963
+    },
+    {
+      "name": "h14_sto",
+      "seed": 23,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.80301849999978,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.04202547253872169
+    },
+    {
+      "name": "h10_sto",
+      "seed": 23,
+      "predicted_cost": 0.019917106949016786,
+      "actual_cost": 0.020929399999658926,
+      "predicted_gain": 0.06798612534944955,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 11,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.05491299999994226,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.09906600143818167
+    },
+    {
+      "name": "h14_sto",
+      "seed": 7,
+      "predicted_cost": 0.022876284182431407,
+      "actual_cost": 9.44755669999995,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h14_sto",
+      "seed": 31,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 3.3700694999997722,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 11,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.7046651999999085,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.01025224767622035
+    },
+    {
+      "name": "h6_631",
+      "seed": 31,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.031273999999939406,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 23,
+      "predicted_cost": 0.03883892972346994,
+      "actual_cost": 0.03252199999997174,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 11,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.4145607000000382,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.0012905836252166125
+    },
+    {
+      "name": "h10_sto",
+      "seed": 31,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.12943379999978788,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 11,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.031821300000046904,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 7,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.7534764999995787,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h10_sto",
+      "seed": 7,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.09394520000023476,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.03276272093587451
+    },
+    {
+      "name": "h10_sto",
+      "seed": 19,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.08253279999962615,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0.026194643661415995
+    },
+    {
+      "name": "h10_sto",
+      "seed": 11,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.07838720000017929,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.0354333504832951
+    },
+    {
+      "name": "h14_sto",
+      "seed": 7,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.7658426999996664,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.05470481236704927
+    },
+    {
+      "name": "h14_sto",
+      "seed": 11,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.02895349999971586,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 7,
+      "predicted_cost": 0.034637374937452774,
+      "actual_cost": 3.0536961999996493,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h12_sto",
+      "seed": 23,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.2560582000000977,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.041377212425270926
+    },
+    {
+      "name": "h14_sto",
+      "seed": 23,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.48842059999969933,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.0025679420947604115
+    },
+    {
+      "name": "h12_sto",
+      "seed": 31,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.7057214000001295,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h10_sto",
+      "seed": 11,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.07217519999994693,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0.027905369130824198
+    },
+    {
+      "name": "h10_sto",
+      "seed": 23,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.015869500000007974,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 11,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.5929264999999759,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 11,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.01017439999986891,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 7,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 0.043453300000237505,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 23,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.18723060000002079,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 1.7763568394002505e-15
+    },
+    {
+      "name": "h14_sto",
+      "seed": 19,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.25646770000003016,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.12225671934017512
+    },
+    {
+      "name": "h6_631",
+      "seed": 31,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.034061100000144506,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h14_sto",
+      "seed": 31,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 9.484748499999569,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 19,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.031695399999989604,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 31,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.016886699999759003,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.041134457582116646
+    },
+    {
+      "name": "h10_sto",
+      "seed": 11,
+      "predicted_cost": 0.021576861812230147,
+      "actual_cost": 0.02554489999965881,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.05044335692661406
+    },
+    {
+      "name": "h10_sto",
+      "seed": 31,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.13900079999984882,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.026933126024077936
+    },
+    {
+      "name": "h6_631",
+      "seed": 11,
+      "predicted_cost": 0.019917106949016786,
+      "actual_cost": 0.013253999999960797,
+      "predicted_gain": 0.06798612534944955,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 19,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 0.04548579999982394,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 7,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.03327500000023065,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 31,
+      "predicted_cost": 0.021576861812230147,
+      "actual_cost": 0.023224800000207324,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.04013515018953484
+    },
+    {
+      "name": "h14_sto",
+      "seed": 19,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 3.478386899999805,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 7,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.02556010000034803,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.02740877353745841
+    },
+    {
+      "name": "h12_sto",
+      "seed": 31,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.2737088000003496,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.037181489794864575
+    },
+    {
+      "name": "h12_sto",
+      "seed": 31,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.409896099999969,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 23,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 0.04621390000011161,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 11,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.21557769999981247,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.007624224091845377
+    },
+    {
+      "name": "h12_sto",
+      "seed": 19,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 1.2990662000001976,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 11,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.312463199999911,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.04736152127219029
+    },
+    {
+      "name": "h14_sto",
+      "seed": 23,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 6.634379900000113,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.018358800121266228
+    },
+    {
+      "name": "h14_sto",
+      "seed": 31,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.44782200000008743,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.003968106972276786
+    },
+    {
+      "name": "h6_631",
+      "seed": 19,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.04257150000012189,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 23,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.25691009999991365,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 31,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.03578979999974763,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 7,
+      "predicted_cost": 0.042621105932269206,
+      "actual_cost": 0.5699704999997266,
+      "predicted_gain": 0.08518940925401765,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 23,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.018584700000246812,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 11,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 1.2114610000003267,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 7,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.2020090999999411,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.1007412542049515
+    },
+    {
+      "name": "h6_631",
+      "seed": 11,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.03084790000002613,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.04054023853835975
+    },
+    {
+      "name": "h10_sto",
+      "seed": 19,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.13999499999999898,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.021912090682242535
+    },
+    {
+      "name": "h10_sto",
+      "seed": 11,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.02583809999987352,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 11,
+      "predicted_cost": 0.03883892972346994,
+      "actual_cost": 0.24153019999994285,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 31,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.014754599999832863,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 7,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 5.720368700000108,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 3.552713678800501e-15
+    },
+    {
+      "name": "h6_631",
+      "seed": 23,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.02063129999987723,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.05290838459057312
+    },
+    {
+      "name": "h6_631",
+      "seed": 11,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 0.05101460000014413,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 11,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.19963350000034552,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h10_sto",
+      "seed": 31,
+      "predicted_cost": 0.019917106949016786,
+      "actual_cost": 0.02159299999993891,
+      "predicted_gain": 0.06798612534944955,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 11,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.046260800000254676,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.11303118829713021
+    },
+    {
+      "name": "h6_631",
+      "seed": 7,
+      "predicted_cost": 0.019917106949016786,
+      "actual_cost": 0.014248899999984133,
+      "predicted_gain": 0.06798612534944955,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 7,
+      "predicted_cost": 0.034637374937452774,
+      "actual_cost": 0.4748815999996623,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h12_sto",
+      "seed": 7,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 1.2515081999999893,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 11,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.14952370000037263,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 31,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 1.336288699999841,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 7,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.036792700000205514,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 11,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.21581359999981942,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.11701945079338572
+    },
+    {
+      "name": "h12_sto",
+      "seed": 23,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.1544466000000284,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.0016661740818300075
+    },
+    {
+      "name": "h10_sto",
+      "seed": 19,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.05122099999971397,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.09031535710608729
+    },
+    {
+      "name": "h10_sto",
+      "seed": 23,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.2179628999997476,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.008863112185299116
+    },
+    {
+      "name": "h10_sto",
+      "seed": 31,
+      "predicted_cost": 0.03883892972346994,
+      "actual_cost": 0.14613409999992655,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 7,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.012640800000099262,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 23,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 1.2637939999999617,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 11,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 10.615033699999913,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 19,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.4638284000002386,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.003230489409631332
+    },
+    {
+      "name": "h14_sto",
+      "seed": 19,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 6.237179599999763,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h12_sto",
+      "seed": 7,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.8799552000000403,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.01036949076354432
+    },
+    {
+      "name": "h6_631",
+      "seed": 23,
+      "predicted_cost": 0.019917106949016786,
+      "actual_cost": 0.014610699999593635,
+      "predicted_gain": 0.06798612534944955,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 19,
+      "predicted_cost": 0.03883892972346994,
+      "actual_cost": 0.043572300000050745,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 23,
+      "predicted_cost": 0.03156367113371106,
+      "actual_cost": 0.444944200000009,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h14_sto",
+      "seed": 31,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 5.800290600000153,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h12_sto",
+      "seed": 7,
+      "predicted_cost": 0.022876284182431407,
+      "actual_cost": 1.4176845000001776,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h6_631",
+      "seed": 23,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.03412800000023708,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h10_sto",
+      "seed": 23,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.08977229999982228,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.028795664601828364
+    },
+    {
+      "name": "h6_631",
+      "seed": 31,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.042830700000195066,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0.007224310590610017
+    },
+    {
+      "name": "h14_sto",
+      "seed": 7,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 6.590843700000278,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.019348188948448808
+    },
+    {
+      "name": "h10_sto",
+      "seed": 19,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 0.18932670000003782,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.009320229727475038
+    },
+    {
+      "name": "h14_sto",
+      "seed": 23,
+      "predicted_cost": 0.020846253851495862,
+      "actual_cost": 9.517573399999947,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 7,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.19900730000017575,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h12_sto",
+      "seed": 11,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.020968500000435597,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h10_sto",
+      "seed": 23,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.08416660000011689,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0.026696429438706204
+    },
+    {
+      "name": "h10_sto",
+      "seed": 7,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.20680799999990995,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0.027494893433805956
+    },
+    {
+      "name": "h12_sto",
+      "seed": 7,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.21005879999984245,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.04560137159991484
+    },
+    {
+      "name": "h14_sto",
+      "seed": 11,
+      "predicted_cost": 0.025651204668367397,
+      "actual_cost": 8.183016800000587,
+      "predicted_gain": 0.003980465090319012,
+      "actual_gain": 0.018739239708892796
+    },
+    {
+      "name": "h10_sto",
+      "seed": 11,
+      "predicted_cost": 0.019917106949016786,
+      "actual_cost": 0.049515900000187685,
+      "predicted_gain": 0.06798612534944955,
+      "actual_gain": null
+    },
+    {
+      "name": "h12_sto",
+      "seed": 23,
+      "predicted_cost": 0.01542606717448942,
+      "actual_cost": 0.059472399999776826,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.11551007876480668
+    },
+    {
+      "name": "h12_sto",
+      "seed": 11,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.13737360000004628,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.001948090151138615
+    },
+    {
+      "name": "h6_631",
+      "seed": 7,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.06964630000038596,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h14_sto",
+      "seed": 11,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.8218241999998099,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.053399133393703835
+    },
+    {
+      "name": "h12_sto",
+      "seed": 11,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.6878462999998192,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 7.105427357601002e-15
+    },
+    {
+      "name": "h12_sto",
+      "seed": 23,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 1.2205954999999449,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h6_631",
+      "seed": 19,
+      "predicted_cost": 0.012451164094784263,
+      "actual_cost": 0.010997999999744934,
+      "predicted_gain": 0.00860164195228405,
+      "actual_gain": null
+    },
+    {
+      "name": "h6_631",
+      "seed": 23,
+      "predicted_cost": 0.023678039522012702,
+      "actual_cost": 0.08740320000015345,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0.006646616305929776
+    },
+    {
+      "name": "h10_sto",
+      "seed": 19,
+      "predicted_cost": 0.028149146210899482,
+      "actual_cost": 0.1951099999996586,
+      "predicted_gain": 0.004621176861965038,
+      "actual_gain": 0
+    },
+    {
+      "name": "h6_631",
+      "seed": 11,
+      "predicted_cost": 0.019111751050774582,
+      "actual_cost": 0.021370600000409468,
+      "predicted_gain": 0.02266204178314985,
+      "actual_gain": 0.03494414864608064
+    },
+    {
+      "name": "h10_sto",
+      "seed": 7,
+      "predicted_cost": 0.03883892972346994,
+      "actual_cost": 0.3085792000001675,
+      "predicted_gain": 0.0805682323920526,
+      "actual_gain": null
+    }
+  ],
+  "cost_mae": 0.8981392914625412,
+  "cost_rmse": 2.310625224483097,
+  "gain_mae": 0.023378851376486084,
+  "gain_rmse": 0.03593866784174155,
+  "utility_rank_correlation": 0.68660791837038
+}

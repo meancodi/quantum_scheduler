@@ -1,0 +1,11 @@
+{
+  "operation": "solve",
+  "name": "h12_1m",
+  "split": "accuracy_followup",
+  "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h12_1m",
+  "seed": 23,
+  "shots": 1000000,
+  "batch": 50000,
+  "threads": 4,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\9a64d2e8325acc2d\\measurement.json"
+}

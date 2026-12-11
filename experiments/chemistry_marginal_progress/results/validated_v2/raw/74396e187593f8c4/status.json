@@ -1,0 +1,66 @@
+{
+  "key": "74396e187593f8c4",
+  "task": {
+    "operation": "solve",
+    "name": "h10_sto",
+    "split": "held_out",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h10_sto",
+    "seed": 7,
+    "shots": 10000,
+    "batch": 500,
+    "threads": 2,
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\74396e187593f8c4\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 1.5151084999997693,
+  "aggregate_peak_rss_bytes": 237740032,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\74396e187593f8c4",
+  "exit_code": 0,
+  "measurement": {
+    "energy": -5.241884175152411,
+    "classical_seconds": 0.0841113999999834,
+    "cpu_seconds": 0.140625,
+    "processor_seconds": 0.1682227999999668,
+    "utilization_percent": 167.188989839698,
+    "shots": 10000,
+    "unique": 422,
+    "invalid": 0,
+    "duplicate_ratio": 0.9578,
+    "selected": 422,
+    "determinant_dimension": 12064,
+    "coverage": 0.006645250692869741,
+    "unseen_mass": 0.0199,
+    "entropy": 1.8602797182957653,
+    "represented_mass": 1.0,
+    "occupations": [
+      [
+        0.9793765471853754,
+        0.9737678812468246,
+        0.9619139927637079,
+        0.9326531138518553,
+        0.8658922555612225,
+        0.13932177353301795,
+        0.06752810199288994,
+        0.037592416864988806,
+        0.02414951283191311,
+        0.017804404168205168
+      ],
+      [
+        0.9792711285169426,
+        0.9732349371234447,
+        0.9605876896422159,
+        0.9338251431779467,
+        0.8660612428236396,
+        0.13862479406383915,
+        0.06819409602601302,
+        0.03791489307263491,
+        0.02421240869490192,
+        0.018073666858423713
+      ]
+    ],
+    "convergence": null,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Addon solve_sci does not expose PySCF convergence flag; no positive claim made"
+  }
+}

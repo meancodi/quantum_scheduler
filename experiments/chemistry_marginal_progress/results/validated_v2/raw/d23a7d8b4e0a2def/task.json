@@ -1,0 +1,11 @@
+{
+  "operation": "solve",
+  "name": "h10_sto",
+  "split": "held_out",
+  "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h10_sto",
+  "seed": 19,
+  "shots": 1000,
+  "batch": 500,
+  "threads": 2,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\d23a7d8b4e0a2def\\measurement.json"
+}

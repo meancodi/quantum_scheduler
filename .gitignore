@@ -1,0 +1,4 @@
+venv/
+*.pyc
+__pycache__
+experiments/*/raw_results/*.tmp

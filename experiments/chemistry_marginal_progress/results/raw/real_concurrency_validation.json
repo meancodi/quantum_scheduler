@@ -1,0 +1,44 @@
+{
+  "isolated": [
+    {
+      "molecule": "H2_0.74A",
+      "simulator_seconds": 0.0010433999998440413,
+      "classical_seconds": 0.0028853999999682856,
+      "wall_seconds": 0.0030167999998411688,
+      "cpu_seconds": 0.015625,
+      "peak_rss_bytes": 241184768,
+      "cpu_utilization_percent": 517.9329090699629
+    },
+    {
+      "molecule": "H2_1.40A",
+      "simulator_seconds": 0.001386599999932514,
+      "classical_seconds": 0.0026908999998340732,
+      "wall_seconds": 0.0028213000000505417,
+      "cpu_seconds": 0.0,
+      "peak_rss_bytes": 241184768,
+      "cpu_utilization_percent": 0.0
+    }
+  ],
+  "concurrent": [
+    {
+      "molecule": "H2_0.74A",
+      "simulator_seconds": 0.0018122999999832246,
+      "classical_seconds": 0.006703000000015891,
+      "wall_seconds": 0.0068177999999079475,
+      "cpu_seconds": 0.0,
+      "peak_rss_bytes": 244129792,
+      "cpu_utilization_percent": 0.0
+    },
+    {
+      "molecule": "H2_1.40A",
+      "simulator_seconds": 0.002540599999974802,
+      "classical_seconds": 0.005859200000031706,
+      "wall_seconds": 0.005983300000025338,
+      "cpu_seconds": 0.0,
+      "peak_rss_bytes": 244137984,
+      "cpu_utilization_percent": 0.0
+    }
+  ],
+  "isolated_wall_seconds": 0.009012999999868043,
+  "concurrent_wall_seconds": 0.011636799999905634
+}

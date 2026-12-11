@@ -1,0 +1,66 @@
+{
+  "key": "b585cef6116f1d5e",
+  "task": {
+    "operation": "solve",
+    "name": "h10_sto",
+    "split": "held_out",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h10_sto",
+    "seed": 11,
+    "shots": 100,
+    "batch": 500,
+    "threads": 2,
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\b585cef6116f1d5e\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 1.5271889000000556,
+  "aggregate_peak_rss_bytes": 232767488,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\b585cef6116f1d5e",
+  "exit_code": 0,
+  "measurement": {
+    "energy": -5.090608431119769,
+    "classical_seconds": 0.01902990000007776,
+    "cpu_seconds": 0.015625,
+    "processor_seconds": 0.03805980000015552,
+    "utilization_percent": 82.1076306230519,
+    "shots": 100,
+    "unique": 18,
+    "invalid": 0,
+    "duplicate_ratio": 0.8200000000000001,
+    "selected": 18,
+    "determinant_dimension": 182,
+    "coverage": 0.0002834467120181406,
+    "unseen_mass": 0.12,
+    "entropy": 1.231130430769358,
+    "represented_mass": 1.0,
+    "occupations": [
+      [
+        0.9947621628661325,
+        0.9969501615400376,
+        0.9944594246284236,
+        0.9661974980294709,
+        0.9060757248460319,
+        0.09606892620392059,
+        0.036199104488109056,
+        0.005501696756959216,
+        0.0,
+        0.0037853006409178666
+      ],
+      [
+        0.9947383524445876,
+        1.0000000000000009,
+        0.9991287786039402,
+        0.962755877023966,
+        0.902728319617544,
+        0.09840987137601785,
+        0.03335435794446135,
+        0.0005343906935370636,
+        0.0032526598517498193,
+        0.00509739244419861
+      ]
+    ],
+    "convergence": null,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Addon solve_sci does not expose PySCF convergence flag; no positive claim made"
+  }
+}

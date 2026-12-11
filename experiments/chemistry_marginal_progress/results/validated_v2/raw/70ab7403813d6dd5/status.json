@@ -1,0 +1,66 @@
+{
+  "key": "70ab7403813d6dd5",
+  "task": {
+    "operation": "solve",
+    "name": "h10_sto",
+    "split": "held_out",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h10_sto",
+    "seed": 31,
+    "shots": 100000,
+    "batch": 2000,
+    "threads": 4,
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\70ab7403813d6dd5\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 1.9696495999996841,
+  "aggregate_peak_rss_bytes": 247046144,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\70ab7403813d6dd5",
+  "exit_code": 0,
+  "measurement": {
+    "energy": -5.251271395611642,
+    "classical_seconds": 0.12943379999978788,
+    "cpu_seconds": 0.25,
+    "processor_seconds": 0.5177351999991515,
+    "utilization_percent": 193.14893018702202,
+    "shots": 100000,
+    "unique": 1279,
+    "invalid": 0,
+    "duplicate_ratio": 0.98721,
+    "selected": 1279,
+    "determinant_dimension": 32940,
+    "coverage": 0.020140463592844545,
+    "unseen_mass": 0.00624,
+    "entropy": 1.8721760246689056,
+    "represented_mass": 1.0,
+    "occupations": [
+      [
+        0.9756362092434134,
+        0.9691788499892938,
+        0.9560770021905454,
+        0.9281811191666635,
+        0.8582513068911449,
+        0.14737559820825474,
+        0.07327604479840762,
+        0.04259116752527353,
+        0.0281075336462377,
+        0.021325168340767715
+      ],
+      [
+        0.9755884633385965,
+        0.9692272564950722,
+        0.9560570835207567,
+        0.9280614734956073,
+        0.8581625599362736,
+        0.147356471315598,
+        0.07337873376672689,
+        0.042658113931540176,
+        0.02821056432397472,
+        0.021299279875862043
+      ]
+    ],
+    "convergence": true,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Captured PySCF kernel convergence; earlier measurements may have null"
+  }
+}

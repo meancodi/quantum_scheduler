@@ -1,0 +1,8 @@
+matplotlib==3.11.2
+numpy==2.5.4
+qiskit==2.6.2
+pyscf==2.15.0
+qiskit-addon-sqd==0.14.1
+psutil==7.2.2
+ffsim==0.0.86
+scipy==1.18.1

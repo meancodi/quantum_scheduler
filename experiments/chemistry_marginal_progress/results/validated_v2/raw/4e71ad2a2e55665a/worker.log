@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\quantum_scheduler\experiments\chemistry_marginal_progress\source_code\validated\worker.py", line 95, in <module>
+    result = prepare(task) if task['operation']=='prepare' else solve(task)
+             ~~~~~~~^^^^^^
+  File "D:\quantum_scheduler\experiments\chemistry_marginal_progress\source_code\validated\worker.py", line 22, in prepare
+    if estimate > task['memory_bytes']: raise MemoryError(f'sector simulation preflight: {estimate} bytes for {dim} determinants')
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+MemoryError: sector simulation preflight: 21738394112 bytes for 165636900 determinants

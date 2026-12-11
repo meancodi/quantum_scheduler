@@ -1,0 +1,25 @@
+[
+  {
+    "molecule": "H2_0.74A",
+    "basis": "sto-3g",
+    "orbitals": 2,
+    "electrons": [
+      1,
+      1
+    ],
+    "shots": 1000,
+    "unique": 16,
+    "duplicates": 984,
+    "batch_size": 100,
+    "determinant_dimension": 16,
+    "energy": -1.1372838344885023,
+    "sampling_seconds": 0.001956700001755962,
+    "classical_seconds": 0.0045286999993550126,
+    "wall_seconds": 0.004856600000493927,
+    "cpu_seconds": 0.015625,
+    "peak_rss_bytes": 245157888,
+    "cpu_utilization_percent": 321.72713417639716,
+    "reference_energy_evaluation_only": -1.1372838344885023,
+    "absolute_error_evaluation_only": 0.0
+  }
+]

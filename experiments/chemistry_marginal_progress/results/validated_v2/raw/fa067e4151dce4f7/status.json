@@ -1,0 +1,70 @@
+{
+  "key": "fa067e4151dce4f7",
+  "task": {
+    "operation": "solve",
+    "name": "h6_631",
+    "split": "held_out",
+    "cache": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h6_631",
+    "seed": 19,
+    "shots": 100,
+    "batch": 500,
+    "threads": 2,
+    "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\fa067e4151dce4f7\\measurement.json"
+  },
+  "status": "completed",
+  "wall_seconds": 1.3722302000001037,
+  "aggregate_peak_rss_bytes": 233263104,
+  "output": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\raw\\fa067e4151dce4f7",
+  "exit_code": 0,
+  "measurement": {
+    "energy": -3.256023980335309,
+    "classical_seconds": 0.011396100000183651,
+    "cpu_seconds": 0.015625,
+    "processor_seconds": 0.022792200000367302,
+    "utilization_percent": 137.10830898068812,
+    "shots": 100,
+    "unique": 7,
+    "invalid": 0,
+    "duplicate_ratio": 0.9299999999999999,
+    "selected": 7,
+    "determinant_dimension": 42,
+    "coverage": 0.00014462809917355373,
+    "unseen_mass": 0.04,
+    "entropy": 0.5159489776935829,
+    "represented_mass": 1.0,
+    "occupations": [
+      [
+        0.9999999999999999,
+        0.9907049620074115,
+        0.9657935876656448,
+        0.03429635067876221,
+        0.007442075269511391,
+        0.0012392918955262428,
+        0.0,
+        0.0,
+        0.0005237324831435547,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.9999999999999999,
+        0.9911540957267999,
+        0.9652128939111186,
+        0.03435388290571354,
+        0.007499036540894071,
+        0.0011559955779004622,
+        0.0,
+        0.00020375516879813374,
+        0.0,
+        0.00042034016877504847,
+        0.0,
+        0.0
+      ]
+    ],
+    "convergence": null,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Addon solve_sci does not expose PySCF convergence flag; no positive claim made"
+  }
+}
