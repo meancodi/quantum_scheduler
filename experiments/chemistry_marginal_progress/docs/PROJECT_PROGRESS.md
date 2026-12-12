@@ -12,3 +12,14 @@ All eleven phases were exercised in the existing chemistry_marginal_progress exp
 Pending research: live contention-aware policy evaluation, stronger molecular cost features, exact/high-confidence H14 references, noisy configuration recovery, residual monitoring, confidence-based scientific stopping, faithful external-system reproductions and broader molecule families. No work is blocked on user approval.
 
 See ../results/validated_v2/reports/INDEX.md for all reports and figures.
+# Current DDS implementation update
+
+The reference-free DDS state/controller was added under
+`source_code/dds.py`, with focused tests in `source_code/tests/test_dds.py`.
+It preserves ordered molecular sample prefixes, cumulative frequencies and
+resource/indicator history, and enforces the configured 8 GiB, one-million
+shot and 30-iteration bounds. The validated numerical worker and prior
+`results/validated_v2/` artifacts are unchanged. This controller implementation
+has not yet been used to claim a new held-out benchmark result; such results
+must be generated from measured worker executions and retained as a new
+versioned result set.

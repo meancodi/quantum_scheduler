@@ -29,6 +29,21 @@ are under `source_code/validated/strategies/`.
 Persistent methodology and indicator conventions are in `docs/`. The full original
 brief is retained in `configs/comprehensive_request.txt`.
 
+## Demand-driven sampling controller
+
+The reference-free DDS controller is implemented in `source_code/dds.py` as a
+policy/state layer over the validated worker. `SamplePool` reveals only an
+ordered prefix of a reproducible molecular sample stream. `DDSController`
+records cumulative shots, discovery, surplus/utilization, monotone best
+energy, determinant dimension, CPU/resource indicators, bounded probes and
+explicit termination reasons. It accepts no evaluation reference.
+
+Run its focused checks with:
+
+```powershell
+venv\Scripts\python.exe -m unittest experiments.chemistry_marginal_progress.source_code.tests.test_dds
+```
+
 ## Legacy screening implementation
 
 The commands and description below are retained for historical reproducibility.

@@ -29,3 +29,12 @@ Reference energies and true energy errors are evaluation-only and are not indica
 
 Candidate indicators remain in this registry even when not implemented or not useful.
 No advanced predictor should enter policy decisions without separate tuning and held-out validation.
+
+## DDS controller implementation
+
+`source_code/dds.py` implements the DDS definitions directly: the last-three-
+chunk discovery rate is shot weighted; progress is `max(0, previous_best -
+current)` and is expressed in mHa for thresholds; surplus and utilization use
+actual valid selected configurations; and expansion efficiency is populated
+only for same-pool expansions. Saturation and stagnation are recorded
+separately, so sampling novelty is never treated as scientific progress.
