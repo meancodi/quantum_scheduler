@@ -9,6 +9,7 @@ try:
     from ..shared.sampling import DiscoveryHistory, SamplePool
     from ..shared.subspace import Subspace
     from ..shared.worker_adapter import WorkerAdapter
+    from ..shared.worker_adapter import CPUProfileTable
     from ..shared.resources import calculate_resources
     from ..shared.runner import DDSRunner
     from ..shared.sampling import SampleProvider
@@ -18,12 +19,26 @@ except ImportError:
     from experiments.demand_driven_sampling.source_code.shared.sampling import DiscoveryHistory, SamplePool
     from experiments.demand_driven_sampling.source_code.shared.subspace import Subspace
     from experiments.demand_driven_sampling.source_code.shared.worker_adapter import WorkerAdapter
+    from experiments.demand_driven_sampling.source_code.shared.worker_adapter import CPUProfileTable
     from experiments.demand_driven_sampling.source_code.shared.resources import calculate_resources
     from experiments.demand_driven_sampling.source_code.shared.runner import DDSRunner
     from experiments.demand_driven_sampling.source_code.shared.sampling import SampleProvider
 
 
 class ResourceSafetyTests(unittest.TestCase):
+    def test_cpu_profile_uses_three_matched_neighbors_for_each_processor(self):
+        profiles = []
+        for workload, dimension, orbitals in (("a", 100, 6), ("b", 400, 8), ("c", 1600, 10), ("d", 6400, 12)):
+            for processors in (1, 2, 4):
+                profiles.append({
+                    "workload": workload, "subspace_signature": workload,
+                    "determinant_dimension": dimension, "active_orbitals": orbitals,
+                    "processors": processors, "median_solver_seconds": dimension / processors,
+                })
+        table = CPUProfileTable(profiles=profiles, neighbor_count=3)
+        self.assertEqual(table.predict(500, 1, active_orbitals=8), 700.0)
+        self.assertEqual(table.predict(500, 4, active_orbitals=8), 175.0)
+
     def test_failed_worker_charges_allocated_wall_time(self):
         pool = SamplePool(lambda sample: True)
         pool.ingest([(0,)], 1)

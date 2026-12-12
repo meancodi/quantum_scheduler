@@ -20,10 +20,24 @@ from .subspace import Subspace
 
 
 class CPUProfileTable:
-    def __init__(self, timings=None):
+    def __init__(self, timings=None, profiles=None, neighbor_count=3):
         self.timings = timings or {}
+        self.profiles = list(profiles or [])
+        self.neighbor_count = int(neighbor_count)
 
-    def predict(self, dimension, processors):
+    def predict(self, dimension, processors, active_orbitals=None,
+                hamiltonian_fingerprint=None):
+        if self.profiles:
+            candidates = self._nearest_profiles(
+                dimension, active_orbitals, hamiltonian_fingerprint
+            )
+            values = [
+                float(row["median_solver_seconds"])
+                for row in candidates
+                if int(row["processors"]) == int(processors)
+                and row.get("median_solver_seconds") is not None
+            ]
+            return sum(values) / len(values) if values else None
         rows = [(int(d), float(v[processors])) for d, v in self.timings.items() if processors in v]
         if not rows:
             return None
@@ -36,6 +50,43 @@ class CPUProfileTable:
             if d0 <= dimension <= d1:
                 return t0 + (t1 - t0) * (dimension - d0) / (d1 - d0)
         return rows[-1][1]
+
+    def _nearest_profiles(self, dimension, active_orbitals,
+                          hamiltonian_fingerprint):
+        if not self.profiles:
+            return []
+        # The neighbor set is selected from all profiled development spaces;
+        # Hamiltonian identity remains an aggregation key and tie-breaker,
+        # while dimension/orbital distance determines transferability.
+        same = self.profiles
+        groups = {}
+        for row in same:
+            key = (row.get("workload"), row.get("subspace_signature"),
+                   int(row.get("determinant_dimension", 0)),
+                   int(row.get("active_orbitals", 0)))
+            groups.setdefault(key, []).append(row)
+        d = max(float(dimension), 1.0)
+        o = max(float(active_orbitals or 1), 1.0)
+        ranked = sorted(
+            groups.items(),
+            key=lambda row: (
+                abs(math.log(max(float(row[1][0]["determinant_dimension"]), 1.0) / d))
+                + abs(math.log(max(float(row[1][0].get("active_orbitals", 1)), 1.0) / o)),
+                row[1][0].get("workload", ""), row[1][0].get("subspace_signature", "")
+            )
+        )
+        selected_keys = set()
+        selected = []
+        selected_groups = 0
+        for key, values in ranked:
+            group_key = (key[0], key[1])
+            if group_key not in selected_keys:
+                selected.extend(values)
+                selected_keys.add(group_key)
+                selected_groups += 1
+            if selected_groups >= self.neighbor_count:
+                break
+        return selected
 
 
 class WorkerAdapter:

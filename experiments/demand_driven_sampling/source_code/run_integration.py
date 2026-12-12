@@ -31,6 +31,13 @@ def variants():
 
 
 def load_profile():
+    path = OUT / "raw" / "cpu_scaling" / "cpu_profile.json"
+    if path.exists():
+        payload = json.loads(path.read_text())
+        return CPUProfileTable(
+            profiles=payload.get("profiles", []),
+            neighbor_count=payload.get("neighbor_count", 3),
+        )
     path = OUT / "raw" / "cpu_profile.json"
     if not path.exists():
         return CPUProfileTable()

@@ -1,0 +1,544 @@
+{
+  "processor_choices": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "repetitions": 3,
+  "neighbor_count": 3,
+  "distance": "log determinant dimension + log active orbitals",
+  "profiles": [
+    {
+      "workload": "beh2_sto",
+      "hamiltonian_fingerprint": "8214aa49648bee7bafd74ee38064d84116f1c5d1563f9eeb943d3002417b6401",
+      "active_orbitals": 7,
+      "determinant_dimension": 324,
+      "subspace_signature": "c414a26a6c81dfe79b66b954946d1c23260d6ceb90848605be1cc489206efa03",
+      "processors": 1,
+      "median_solver_seconds": 0.007607700001244666,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "beh2_sto",
+      "hamiltonian_fingerprint": "8214aa49648bee7bafd74ee38064d84116f1c5d1563f9eeb943d3002417b6401",
+      "active_orbitals": 7,
+      "determinant_dimension": 324,
+      "subspace_signature": "c414a26a6c81dfe79b66b954946d1c23260d6ceb90848605be1cc489206efa03",
+      "processors": 2,
+      "median_solver_seconds": 0.01049060000150348,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "beh2_sto",
+      "hamiltonian_fingerprint": "8214aa49648bee7bafd74ee38064d84116f1c5d1563f9eeb943d3002417b6401",
+      "active_orbitals": 7,
+      "determinant_dimension": 324,
+      "subspace_signature": "c414a26a6c81dfe79b66b954946d1c23260d6ceb90848605be1cc489206efa03",
+      "processors": 4,
+      "median_solver_seconds": 0.011624499999015825,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "beh2_sto",
+      "hamiltonian_fingerprint": "8214aa49648bee7bafd74ee38064d84116f1c5d1563f9eeb943d3002417b6401",
+      "active_orbitals": 7,
+      "determinant_dimension": 324,
+      "subspace_signature": "c414a26a6c81dfe79b66b954946d1c23260d6ceb90848605be1cc489206efa03",
+      "processors": 8,
+      "median_solver_seconds": 0.014116399999693385,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "beh2_sto",
+      "hamiltonian_fingerprint": "8214aa49648bee7bafd74ee38064d84116f1c5d1563f9eeb943d3002417b6401",
+      "active_orbitals": 7,
+      "determinant_dimension": 324,
+      "subspace_signature": "c414a26a6c81dfe79b66b954946d1c23260d6ceb90848605be1cc489206efa03",
+      "processors": 16,
+      "median_solver_seconds": 0.02102539999941655,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "co_sto",
+      "hamiltonian_fingerprint": "2f20ebb4d8ddd08c88ec891ecc232400091c474a025e770e442a2e94c6e68e6f",
+      "active_orbitals": 10,
+      "determinant_dimension": 3420,
+      "subspace_signature": "99bcbbb9ea459916d9d5975cce01ca6b1db79ae9d5a951819160d30f6ff4f030",
+      "processors": 1,
+      "median_solver_seconds": 0.06412439999985509,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "co_sto",
+      "hamiltonian_fingerprint": "2f20ebb4d8ddd08c88ec891ecc232400091c474a025e770e442a2e94c6e68e6f",
+      "active_orbitals": 10,
+      "determinant_dimension": 3420,
+      "subspace_signature": "99bcbbb9ea459916d9d5975cce01ca6b1db79ae9d5a951819160d30f6ff4f030",
+      "processors": 2,
+      "median_solver_seconds": 0.04368679999970482,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "co_sto",
+      "hamiltonian_fingerprint": "2f20ebb4d8ddd08c88ec891ecc232400091c474a025e770e442a2e94c6e68e6f",
+      "active_orbitals": 10,
+      "determinant_dimension": 3420,
+      "subspace_signature": "99bcbbb9ea459916d9d5975cce01ca6b1db79ae9d5a951819160d30f6ff4f030",
+      "processors": 4,
+      "median_solver_seconds": 0.03272319999996398,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "co_sto",
+      "hamiltonian_fingerprint": "2f20ebb4d8ddd08c88ec891ecc232400091c474a025e770e442a2e94c6e68e6f",
+      "active_orbitals": 10,
+      "determinant_dimension": 3420,
+      "subspace_signature": "99bcbbb9ea459916d9d5975cce01ca6b1db79ae9d5a951819160d30f6ff4f030",
+      "processors": 8,
+      "median_solver_seconds": 0.03811330000098678,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "co_sto",
+      "hamiltonian_fingerprint": "2f20ebb4d8ddd08c88ec891ecc232400091c474a025e770e442a2e94c6e68e6f",
+      "active_orbitals": 10,
+      "determinant_dimension": 3420,
+      "subspace_signature": "99bcbbb9ea459916d9d5975cce01ca6b1db79ae9d5a951819160d30f6ff4f030",
+      "processors": 16,
+      "median_solver_seconds": 0.042474900001252536,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h10_sto",
+      "hamiltonian_fingerprint": "2e68f68b308e347f5cb96a82372e7eba379349be543a01624979c599cc13fad7",
+      "active_orbitals": 10,
+      "determinant_dimension": 34547,
+      "subspace_signature": "b8f0894fda6e0b9c28552ec6879c0db5ec369aaccb3384cb5bbdd82ae1bdb442",
+      "processors": 1,
+      "median_solver_seconds": 0.2799063999991631,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h10_sto",
+      "hamiltonian_fingerprint": "2e68f68b308e347f5cb96a82372e7eba379349be543a01624979c599cc13fad7",
+      "active_orbitals": 10,
+      "determinant_dimension": 34547,
+      "subspace_signature": "b8f0894fda6e0b9c28552ec6879c0db5ec369aaccb3384cb5bbdd82ae1bdb442",
+      "processors": 2,
+      "median_solver_seconds": 0.1939676000001782,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h10_sto",
+      "hamiltonian_fingerprint": "2e68f68b308e347f5cb96a82372e7eba379349be543a01624979c599cc13fad7",
+      "active_orbitals": 10,
+      "determinant_dimension": 34547,
+      "subspace_signature": "b8f0894fda6e0b9c28552ec6879c0db5ec369aaccb3384cb5bbdd82ae1bdb442",
+      "processors": 4,
+      "median_solver_seconds": 0.13222700000005716,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h10_sto",
+      "hamiltonian_fingerprint": "2e68f68b308e347f5cb96a82372e7eba379349be543a01624979c599cc13fad7",
+      "active_orbitals": 10,
+      "determinant_dimension": 34547,
+      "subspace_signature": "b8f0894fda6e0b9c28552ec6879c0db5ec369aaccb3384cb5bbdd82ae1bdb442",
+      "processors": 8,
+      "median_solver_seconds": 0.12439579999954731,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h10_sto",
+      "hamiltonian_fingerprint": "2e68f68b308e347f5cb96a82372e7eba379349be543a01624979c599cc13fad7",
+      "active_orbitals": 10,
+      "determinant_dimension": 34547,
+      "subspace_signature": "b8f0894fda6e0b9c28552ec6879c0db5ec369aaccb3384cb5bbdd82ae1bdb442",
+      "processors": 16,
+      "median_solver_seconds": 0.15360800000053132,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2_sto",
+      "hamiltonian_fingerprint": "8321ba84cb9ca31e470f7ecf077f72c4a82fcf5145bc05a2728ccbdebc84f19b",
+      "active_orbitals": 2,
+      "determinant_dimension": 4,
+      "subspace_signature": "e19ce9c0de1715ea8676b54f164a1ca6961c438ee5e47af202b9e35cdbfa42a5",
+      "processors": 1,
+      "median_solver_seconds": 0.0016465999997308245,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2_sto",
+      "hamiltonian_fingerprint": "8321ba84cb9ca31e470f7ecf077f72c4a82fcf5145bc05a2728ccbdebc84f19b",
+      "active_orbitals": 2,
+      "determinant_dimension": 4,
+      "subspace_signature": "e19ce9c0de1715ea8676b54f164a1ca6961c438ee5e47af202b9e35cdbfa42a5",
+      "processors": 2,
+      "median_solver_seconds": 0.002532700000301702,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2_sto",
+      "hamiltonian_fingerprint": "8321ba84cb9ca31e470f7ecf077f72c4a82fcf5145bc05a2728ccbdebc84f19b",
+      "active_orbitals": 2,
+      "determinant_dimension": 4,
+      "subspace_signature": "e19ce9c0de1715ea8676b54f164a1ca6961c438ee5e47af202b9e35cdbfa42a5",
+      "processors": 4,
+      "median_solver_seconds": 0.002784900001643109,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2_sto",
+      "hamiltonian_fingerprint": "8321ba84cb9ca31e470f7ecf077f72c4a82fcf5145bc05a2728ccbdebc84f19b",
+      "active_orbitals": 2,
+      "determinant_dimension": 4,
+      "subspace_signature": "e19ce9c0de1715ea8676b54f164a1ca6961c438ee5e47af202b9e35cdbfa42a5",
+      "processors": 8,
+      "median_solver_seconds": 0.0034052999999403255,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2_sto",
+      "hamiltonian_fingerprint": "8321ba84cb9ca31e470f7ecf077f72c4a82fcf5145bc05a2728ccbdebc84f19b",
+      "active_orbitals": 2,
+      "determinant_dimension": 4,
+      "subspace_signature": "e19ce9c0de1715ea8676b54f164a1ca6961c438ee5e47af202b9e35cdbfa42a5",
+      "processors": 16,
+      "median_solver_seconds": 0.004476799998883507,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2o_sto",
+      "hamiltonian_fingerprint": "8fb118a4a05ef4cc668c9955814efd40e7e3aa8555fccf1f85ad53d91580e62c",
+      "active_orbitals": 7,
+      "determinant_dimension": 256,
+      "subspace_signature": "b00136e646ed4e8cbfeb81e4b1f5b87e4688eb08bd6ab47be04e1eeb8d18af53",
+      "processors": 1,
+      "median_solver_seconds": 0.007640499999979511,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2o_sto",
+      "hamiltonian_fingerprint": "8fb118a4a05ef4cc668c9955814efd40e7e3aa8555fccf1f85ad53d91580e62c",
+      "active_orbitals": 7,
+      "determinant_dimension": 256,
+      "subspace_signature": "b00136e646ed4e8cbfeb81e4b1f5b87e4688eb08bd6ab47be04e1eeb8d18af53",
+      "processors": 2,
+      "median_solver_seconds": 0.009685600000011618,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2o_sto",
+      "hamiltonian_fingerprint": "8fb118a4a05ef4cc668c9955814efd40e7e3aa8555fccf1f85ad53d91580e62c",
+      "active_orbitals": 7,
+      "determinant_dimension": 256,
+      "subspace_signature": "b00136e646ed4e8cbfeb81e4b1f5b87e4688eb08bd6ab47be04e1eeb8d18af53",
+      "processors": 4,
+      "median_solver_seconds": 0.012293199999476201,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2o_sto",
+      "hamiltonian_fingerprint": "8fb118a4a05ef4cc668c9955814efd40e7e3aa8555fccf1f85ad53d91580e62c",
+      "active_orbitals": 7,
+      "determinant_dimension": 256,
+      "subspace_signature": "b00136e646ed4e8cbfeb81e4b1f5b87e4688eb08bd6ab47be04e1eeb8d18af53",
+      "processors": 8,
+      "median_solver_seconds": 0.014253499999540509,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2o_sto",
+      "hamiltonian_fingerprint": "8fb118a4a05ef4cc668c9955814efd40e7e3aa8555fccf1f85ad53d91580e62c",
+      "active_orbitals": 7,
+      "determinant_dimension": 256,
+      "subspace_signature": "b00136e646ed4e8cbfeb81e4b1f5b87e4688eb08bd6ab47be04e1eeb8d18af53",
+      "processors": 16,
+      "median_solver_seconds": 0.020155700000032084,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h8_sto",
+      "hamiltonian_fingerprint": "a944ad6d24ab84e0bde67252bb8c3470f8fc06402268927b8eb7ffefbb57b475",
+      "active_orbitals": 8,
+      "determinant_dimension": 4692,
+      "subspace_signature": "b0bf7d95a9872f25f1ee8e74a2850d7210f36a5a99602cf9591297c9c4b857d9",
+      "processors": 1,
+      "median_solver_seconds": 0.021428600000945153,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h8_sto",
+      "hamiltonian_fingerprint": "a944ad6d24ab84e0bde67252bb8c3470f8fc06402268927b8eb7ffefbb57b475",
+      "active_orbitals": 8,
+      "determinant_dimension": 4692,
+      "subspace_signature": "b0bf7d95a9872f25f1ee8e74a2850d7210f36a5a99602cf9591297c9c4b857d9",
+      "processors": 2,
+      "median_solver_seconds": 0.02025079999839363,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h8_sto",
+      "hamiltonian_fingerprint": "a944ad6d24ab84e0bde67252bb8c3470f8fc06402268927b8eb7ffefbb57b475",
+      "active_orbitals": 8,
+      "determinant_dimension": 4692,
+      "subspace_signature": "b0bf7d95a9872f25f1ee8e74a2850d7210f36a5a99602cf9591297c9c4b857d9",
+      "processors": 4,
+      "median_solver_seconds": 0.022196999998413958,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h8_sto",
+      "hamiltonian_fingerprint": "a944ad6d24ab84e0bde67252bb8c3470f8fc06402268927b8eb7ffefbb57b475",
+      "active_orbitals": 8,
+      "determinant_dimension": 4692,
+      "subspace_signature": "b0bf7d95a9872f25f1ee8e74a2850d7210f36a5a99602cf9591297c9c4b857d9",
+      "processors": 8,
+      "median_solver_seconds": 0.025453400001424598,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h8_sto",
+      "hamiltonian_fingerprint": "a944ad6d24ab84e0bde67252bb8c3470f8fc06402268927b8eb7ffefbb57b475",
+      "active_orbitals": 8,
+      "determinant_dimension": 4692,
+      "subspace_signature": "b0bf7d95a9872f25f1ee8e74a2850d7210f36a5a99602cf9591297c9c4b857d9",
+      "processors": 16,
+      "median_solver_seconds": 0.03432559999964724,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "lih_sto",
+      "hamiltonian_fingerprint": "ae141241dc6fe79e774a4d00e49ca99d6740292dc8ae572530c72385a1efb9c5",
+      "active_orbitals": 6,
+      "determinant_dimension": 90,
+      "subspace_signature": "e1330714f9a0468b05d1b3bec1c10677b404f79bb6cf03b4777b3eca0120c16d",
+      "processors": 1,
+      "median_solver_seconds": 0.007834500000171829,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "lih_sto",
+      "hamiltonian_fingerprint": "ae141241dc6fe79e774a4d00e49ca99d6740292dc8ae572530c72385a1efb9c5",
+      "active_orbitals": 6,
+      "determinant_dimension": 90,
+      "subspace_signature": "e1330714f9a0468b05d1b3bec1c10677b404f79bb6cf03b4777b3eca0120c16d",
+      "processors": 2,
+      "median_solver_seconds": 0.008730100000320817,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "lih_sto",
+      "hamiltonian_fingerprint": "ae141241dc6fe79e774a4d00e49ca99d6740292dc8ae572530c72385a1efb9c5",
+      "active_orbitals": 6,
+      "determinant_dimension": 90,
+      "subspace_signature": "e1330714f9a0468b05d1b3bec1c10677b404f79bb6cf03b4777b3eca0120c16d",
+      "processors": 4,
+      "median_solver_seconds": 0.011232999999265303,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "lih_sto",
+      "hamiltonian_fingerprint": "ae141241dc6fe79e774a4d00e49ca99d6740292dc8ae572530c72385a1efb9c5",
+      "active_orbitals": 6,
+      "determinant_dimension": 90,
+      "subspace_signature": "e1330714f9a0468b05d1b3bec1c10677b404f79bb6cf03b4777b3eca0120c16d",
+      "processors": 8,
+      "median_solver_seconds": 0.013579299999037175,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "lih_sto",
+      "hamiltonian_fingerprint": "ae141241dc6fe79e774a4d00e49ca99d6740292dc8ae572530c72385a1efb9c5",
+      "active_orbitals": 6,
+      "determinant_dimension": 90,
+      "subspace_signature": "e1330714f9a0468b05d1b3bec1c10677b404f79bb6cf03b4777b3eca0120c16d",
+      "processors": 16,
+      "median_solver_seconds": 0.019484800001009717,
+      "successful_repetitions": 3
+    }
+  ],
+  "processor_selections": [
+    {
+      "workload": "h2_sto",
+      "determinant_dimension": 4,
+      "predicted_seconds": {
+        "1": 0.0057071999999607215,
+        "2": 0.0069828000002113795,
+        "4": 0.008770366666794871,
+        "8": 0.010412699999506003,
+        "16": 0.01470576666664177
+      },
+      "objective_cost": {
+        "1": 0.007133999999950902,
+        "2": 0.010474200000317069,
+        "4": 0.017540733333589742,
+        "8": 0.03123809999851801,
+        "16": 0.07352883333320885
+      },
+      "selected_processors": 1,
+      "fallback_to_one_processor": false
+    },
+    {
+      "workload": "lih_sto",
+      "determinant_dimension": 90,
+      "predicted_seconds": {
+        "1": 0.007694233333798668,
+        "2": 0.009635433333945306,
+        "4": 0.011716899999252442,
+        "8": 0.013983066666090357,
+        "16": 0.02022196666681945
+      },
+      "objective_cost": {
+        "1": 0.009617791667248335,
+        "2": 0.014453150000917958,
+        "4": 0.023433799998504885,
+        "8": 0.04194919999827107,
+        "16": 0.10110983333409726
+      },
+      "selected_processors": 1,
+      "fallback_to_one_processor": false
+    },
+    {
+      "workload": "beh2_sto",
+      "determinant_dimension": 324,
+      "predicted_seconds": {
+        "1": 0.007694233333798668,
+        "2": 0.009635433333945306,
+        "4": 0.011716899999252442,
+        "8": 0.013983066666090357,
+        "16": 0.02022196666681945
+      },
+      "objective_cost": {
+        "1": 0.009617791667248335,
+        "2": 0.014453150000917958,
+        "4": 0.023433799998504885,
+        "8": 0.04194919999827107,
+        "16": 0.10110983333409726
+      },
+      "selected_processors": 1,
+      "fallback_to_one_processor": false
+    },
+    {
+      "workload": "h2o_sto",
+      "determinant_dimension": 256,
+      "predicted_seconds": {
+        "1": 0.007694233333798668,
+        "2": 0.009635433333945306,
+        "4": 0.011716899999252442,
+        "8": 0.013983066666090357,
+        "16": 0.02022196666681945
+      },
+      "objective_cost": {
+        "1": 0.009617791667248335,
+        "2": 0.014453150000917958,
+        "4": 0.023433799998504885,
+        "8": 0.04194919999827107,
+        "16": 0.10110983333409726
+      },
+      "selected_processors": 1,
+      "fallback_to_one_processor": false
+    },
+    {
+      "workload": "co_sto",
+      "determinant_dimension": 3420,
+      "predicted_seconds": {
+        "1": 0.12181979999998778,
+        "2": 0.08596839999942556,
+        "4": 0.062382399999478366,
+        "8": 0.06265416666731956,
+        "16": 0.07680283333381037
+      },
+      "objective_cost": {
+        "1": 0.15227474999998472,
+        "2": 0.12895259999913833,
+        "4": 0.12476479999895673,
+        "8": 0.1879625000019587,
+        "16": 0.38401416666905186
+      },
+      "selected_processors": 4,
+      "fallback_to_one_processor": false
+    },
+    {
+      "workload": "h8_sto",
+      "determinant_dimension": 4692,
+      "predicted_seconds": {
+        "1": 0.12181979999998778,
+        "2": 0.08596839999942556,
+        "4": 0.062382399999478366,
+        "8": 0.06265416666731956,
+        "16": 0.07680283333381037
+      },
+      "objective_cost": {
+        "1": 0.15227474999998472,
+        "2": 0.12895259999913833,
+        "4": 0.12476479999895673,
+        "8": 0.1879625000019587,
+        "16": 0.38401416666905186
+      },
+      "selected_processors": 4,
+      "fallback_to_one_processor": false
+    },
+    {
+      "workload": "h10_sto",
+      "determinant_dimension": 34547,
+      "predicted_seconds": {
+        "1": 0.12181979999998778,
+        "2": 0.08596839999942556,
+        "4": 0.062382399999478366,
+        "8": 0.06265416666731956,
+        "16": 0.07680283333381037
+      },
+      "objective_cost": {
+        "1": 0.15227474999998472,
+        "2": 0.12895259999913833,
+        "4": 0.12476479999895673,
+        "8": 0.1879625000019587,
+        "16": 0.38401416666905186
+      },
+      "selected_processors": 4,
+      "fallback_to_one_processor": false
+    }
+  ],
+  "energy_consistency": [
+    {
+      "workload": "h2_sto",
+      "energy_spread_ha": 0.0,
+      "within_1e-8_ha": true
+    },
+    {
+      "workload": "lih_sto",
+      "energy_spread_ha": 0.0,
+      "within_1e-8_ha": true
+    },
+    {
+      "workload": "beh2_sto",
+      "energy_spread_ha": 3.552713678800501e-15,
+      "within_1e-8_ha": true
+    },
+    {
+      "workload": "h2o_sto",
+      "energy_spread_ha": 7.105427357601002e-14,
+      "within_1e-8_ha": true
+    },
+    {
+      "workload": "co_sto",
+      "energy_spread_ha": 2.2737367544323206e-13,
+      "within_1e-8_ha": true
+    },
+    {
+      "workload": "h8_sto",
+      "energy_spread_ha": 1.2434497875801753e-14,
+      "within_1e-8_ha": true
+    },
+    {
+      "workload": "h10_sto",
+      "energy_spread_ha": 2.3092638912203256e-14,
+      "within_1e-8_ha": true
+    }
+  ],
+  "failed_repetitions": []
+}

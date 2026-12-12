@@ -83,8 +83,24 @@ class DDSRunner:
             self.events.append({"event": "solve_skipped", "reason": "memory_limit",
                                 "dimension": candidate.dimension})
             return None
-        processors = 1 if initial else choose_processors(candidate.dimension, self.cpu_profile,
-                                                         self.available_processors, self.config)
+        if initial:
+            processors = 1
+        else:
+            try:
+                processors = choose_processors(
+                    candidate.dimension, self.cpu_profile,
+                    self.available_processors, self.config,
+                    active_orbitals=getattr(self.worker, "n", None),
+                    hamiltonian_fingerprint=getattr(
+                        self.worker, "hamiltonian_fingerprint", None
+                    ),
+                )
+            except TypeError:
+                # Backward compatibility for simple test profiles.
+                processors = choose_processors(
+                    candidate.dimension, self.cpu_profile,
+                    self.available_processors, self.config
+                )
         worker_started = time.perf_counter()
         try:
             result = self.worker.solve(candidate, processors, self.pool)
