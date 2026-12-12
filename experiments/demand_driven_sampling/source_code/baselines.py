@@ -100,6 +100,7 @@ class BaselineRunner:
             hamiltonian_fingerprint=getattr(
                 self.worker, "hamiltonian_fingerprint", None
             ),
+            subspace_signature=candidate.signature_hash,
         )
 
     def solve_candidate(self, candidate, reason, processors):
@@ -125,6 +126,15 @@ class BaselineRunner:
             self.state, result, candidate, self.pool, self.discovery,
             self.config, reason
         )
+        row.setdefault("cumulative_resource_snapshot", {}).update({
+            "selection_seconds": self.selection_seconds,
+            "controller_seconds": self.controller_seconds,
+            "sample_ingestion_seconds": self.sample_ingestion_seconds,
+            "modeled_quantum_seconds": (
+                self.pool.total_shots * 10e-6
+                + self.state.quantum_submissions * .02
+            ),
+        })
         row["baseline_processors_requested"] = processors
         return row
 
@@ -166,12 +176,34 @@ class CPUAdaptiveFixedSamplingRunner(BaselineRunner):
             if candidate is None:
                 return self.finish("no_feasible_expansion")
             if candidate.signature in self.state.solved_signatures:
-                larger = math.ceil(batch * 1.5)
-                if larger <= batch:
+                previous_count = previous.selected_count if previous else 0
+                expansion = None
+                for requested in (
+                    previous_count + 1,
+                    math.ceil(previous_count * 1.25),
+                    math.ceil(previous_count * 1.5),
+                    math.ceil(previous_count * 2),
+                    self.pool.unique_valid,
+                ):
+                    requested = min(int(requested), self.pool.unique_valid)
+                    if requested <= previous_count:
+                        continue
+                    probe = self.build_candidate(requested, previous)
+                    if (probe is not None and probe.contains(previous)
+                            and probe.dimension > previous.dimension
+                            and probe.signature not in self.state.solved_signatures):
+                        expansion = (requested, probe)
+                        break
+                if expansion is None:
                     return self.finish("configuration_space_exhausted")
-                batch = min(larger, self.pool.unique_valid)
-                if batch <= (previous.selected_count if previous else 0):
-                    return self.finish("configuration_space_exhausted")
+                batch, candidate = expansion
+                self.state.requested_batch = batch
+                processors = self._processors(candidate)
+                row = self.solve_candidate(candidate, "cpu_adaptive_nested_expansion",
+                                            processors)
+                if row is None or not row["converged"]:
+                    return self.finish("solver_failure")
+                previous = candidate
                 continue
             self.state.requested_batch = batch
             processors = self._processors(candidate)

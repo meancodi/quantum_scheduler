@@ -36,8 +36,8 @@ class ResourceSafetyTests(unittest.TestCase):
                     "processors": processors, "median_solver_seconds": dimension / processors,
                 })
         table = CPUProfileTable(profiles=profiles, neighbor_count=3)
-        self.assertEqual(table.predict(500, 1, active_orbitals=8), 700.0)
-        self.assertEqual(table.predict(500, 4, active_orbitals=8), 175.0)
+        self.assertAlmostEqual(table.predict(500, 1, active_orbitals=8), 523.4724441464049)
+        self.assertAlmostEqual(table.predict(500, 4, active_orbitals=8), 130.86811103660122)
 
     def test_failed_worker_charges_allocated_wall_time(self):
         pool = SamplePool(lambda sample: True)

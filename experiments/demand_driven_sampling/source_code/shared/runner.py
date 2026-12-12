@@ -93,7 +93,8 @@ class DDSRunner:
                     active_orbitals=getattr(self.worker, "n", None),
                     hamiltonian_fingerprint=getattr(
                         self.worker, "hamiltonian_fingerprint", None
-                    ),
+                        ),
+                        subspace_signature=candidate.signature_hash,
                 )
             except TypeError:
                 # Backward compatibility for simple test profiles.
@@ -114,10 +115,25 @@ class DDSRunner:
             failed = SolveResult(float("nan"), False, None, processors, 0,
                                  worker_wall_seconds=time.perf_counter() - worker_started, status="failed",
                                  error=repr(exc))
-            return observe_solve(self.state, failed, candidate, self.pool,
-                                 self.discovery, self.config, reason)
-        return observe_solve(self.state, result, candidate, self.pool, self.discovery,
-                             self.config, reason)
+            row = observe_solve(self.state, failed, candidate, self.pool,
+                                self.discovery, self.config, reason)
+            return self._augment_resource_snapshot(row)
+        row = observe_solve(self.state, result, candidate, self.pool, self.discovery,
+                            self.config, reason)
+        return self._augment_resource_snapshot(row)
+
+    def _augment_resource_snapshot(self, row):
+        snapshot = row.setdefault("cumulative_resource_snapshot", {})
+        snapshot.update({
+            "selection_seconds": self.selection_seconds,
+            "controller_seconds": self.controller_seconds,
+            "sample_ingestion_seconds": self.sample_ingestion_seconds,
+            "modeled_quantum_seconds": (
+                self.pool.total_shots * 10e-6
+                + self.state.quantum_submissions * .02
+            ),
+        })
+        return row
 
     def existing_pool_expansion(self):
         """Try bounded expansions before exhaustion is declared."""

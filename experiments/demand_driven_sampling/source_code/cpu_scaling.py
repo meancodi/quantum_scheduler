@@ -29,6 +29,8 @@ DEFAULT_SPECS = (
     {"name": "co_sto", "shots": 1_000_000, "batch": 2000, "scale": "large"},
     {"name": "h8_sto", "shots": 1_000_000, "batch": 2000, "scale": "large"},
     {"name": "h10_sto", "shots": 1_000_000, "batch": 2000, "scale": "large"},
+    {"name": "h2o_631", "shots": 1_000_000, "batch": 2000, "scale": "largest"},
+    {"name": "co_631", "shots": 1_000_000, "batch": 2000, "scale": "largest"},
 )
 
 
@@ -200,6 +202,7 @@ def build_profile(rows, spaces):
                 spec["determinant_dimension"], processors,
                 active_orbitals=spec["active_orbitals"],
                 hamiltonian_fingerprint=spec["hamiltonian_fingerprint"],
+                subspace_signature=spec["subspace_signature"],
             )
             predictions[str(processors)] = prediction
             costs[str(processors)] = (
@@ -226,11 +229,64 @@ def build_profile(rows, spaces):
             "workload": workload, "energy_spread_ha": spread,
             "within_1e-8_ha": spread is not None and spread <= 1e-8,
         })
+    validation = leave_one_subspace_out(profiles)
     return {"processor_choices": list(CPU_CHOICES), "repetitions": REPETITIONS,
             "neighbor_count": 3, "distance": "log determinant dimension + log active orbitals",
             "profiles": profiles, "processor_selections": selections,
             "energy_consistency": energy_consistency,
+            "leave_one_subspace_out": validation,
             "failed_repetitions": [r for r in rows if r.get("status") != "completed" or not r.get("converged")]}
+
+
+def leave_one_subspace_out(profiles):
+    """Validate predictions and CPU choice regret without self-neighbor leakage."""
+    groups = sorted({(r["workload"], r["subspace_signature"]) for r in profiles})
+    rows = []
+    for workload, signature in groups:
+        held = [r for r in profiles if r["workload"] == workload and r["subspace_signature"] == signature]
+        train = [r for r in profiles if not (r["workload"] == workload and r["subspace_signature"] == signature)]
+        if not train:
+            continue
+        table = CPUProfileTable(profiles=train, neighbor_count=3)
+        target = held[0]
+        predictions = {}
+        measured = {}
+        for processors in CPU_CHOICES:
+            pred = table.predict(target["determinant_dimension"], processors,
+                                 active_orbitals=target["active_orbitals"],
+                                 hamiltonian_fingerprint=target.get("hamiltonian_fingerprint"),
+                                 subspace_signature=target["subspace_signature"])
+            actual = next((r["median_solver_seconds"] for r in held
+                           if int(r["processors"]) == processors), None)
+            predictions[str(processors)] = pred
+            measured[str(processors)] = actual
+        predicted_costs = {p: v * (1 + .25 * int(p)) for p, v in predictions.items() if v is not None}
+        actual_costs = {p: v * (1 + .25 * int(p)) for p, v in measured.items() if v is not None}
+        if not predicted_costs or not actual_costs:
+            continue
+        predicted_best = min(predicted_costs, key=predicted_costs.get)
+        measured_best = min(actual_costs, key=actual_costs.get)
+        rows.append({
+            "workload": workload, "subspace_signature": signature,
+            "determinant_dimension": target["determinant_dimension"],
+            "predictions": predictions, "measured": measured,
+            "predicted_best_processors": int(predicted_best),
+            "measured_best_processors": int(measured_best),
+            "selection_regret": actual_costs[predicted_best] - actual_costs[measured_best],
+            "selection_regret_fraction": actual_costs[predicted_best] / actual_costs[measured_best] - 1.0,
+        })
+    return {"cases": rows,
+            "mean_absolute_relative_prediction_error": (
+                statistics.mean(
+                    abs(row["predictions"][str(p)] - row["measured"][str(p)]) /
+                    row["measured"][str(p)]
+                    for row in rows for p in CPU_CHOICES
+                    if row["predictions"].get(str(p)) is not None and row["measured"].get(str(p))
+                ) if rows else None
+            ),
+            "mean_selection_regret_fraction": statistics.mean(
+                row["selection_regret_fraction"] for row in rows
+            ) if rows else None}
 
 
 def _aggregate(rows):

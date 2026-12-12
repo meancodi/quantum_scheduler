@@ -61,6 +61,56 @@
       "successful_repetitions": 3
     },
     {
+      "workload": "co_631",
+      "hamiltonian_fingerprint": "7b0c87db413af51bab67906b5981c25077b9f937b7aa008213296a4d27bcdebc",
+      "active_orbitals": 14,
+      "determinant_dimension": 42420,
+      "subspace_signature": "090384da18847b53ddf5dc9534e53c223074fe9e7ce497a5ad3da4cf66a0c011",
+      "processors": 1,
+      "median_solver_seconds": 2.40259800000058,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "co_631",
+      "hamiltonian_fingerprint": "7b0c87db413af51bab67906b5981c25077b9f937b7aa008213296a4d27bcdebc",
+      "active_orbitals": 14,
+      "determinant_dimension": 42420,
+      "subspace_signature": "090384da18847b53ddf5dc9534e53c223074fe9e7ce497a5ad3da4cf66a0c011",
+      "processors": 2,
+      "median_solver_seconds": 1.425579300001118,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "co_631",
+      "hamiltonian_fingerprint": "7b0c87db413af51bab67906b5981c25077b9f937b7aa008213296a4d27bcdebc",
+      "active_orbitals": 14,
+      "determinant_dimension": 42420,
+      "subspace_signature": "090384da18847b53ddf5dc9534e53c223074fe9e7ce497a5ad3da4cf66a0c011",
+      "processors": 4,
+      "median_solver_seconds": 0.8301699000003282,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "co_631",
+      "hamiltonian_fingerprint": "7b0c87db413af51bab67906b5981c25077b9f937b7aa008213296a4d27bcdebc",
+      "active_orbitals": 14,
+      "determinant_dimension": 42420,
+      "subspace_signature": "090384da18847b53ddf5dc9534e53c223074fe9e7ce497a5ad3da4cf66a0c011",
+      "processors": 8,
+      "median_solver_seconds": 0.609383600000001,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "co_631",
+      "hamiltonian_fingerprint": "7b0c87db413af51bab67906b5981c25077b9f937b7aa008213296a4d27bcdebc",
+      "active_orbitals": 14,
+      "determinant_dimension": 42420,
+      "subspace_signature": "090384da18847b53ddf5dc9534e53c223074fe9e7ce497a5ad3da4cf66a0c011",
+      "processors": 16,
+      "median_solver_seconds": 0.5367938000017602,
+      "successful_repetitions": 3
+    },
+    {
       "workload": "co_sto",
       "hamiltonian_fingerprint": "2f20ebb4d8ddd08c88ec891ecc232400091c474a025e770e442a2e94c6e68e6f",
       "active_orbitals": 10,
@@ -208,6 +258,56 @@
       "subspace_signature": "e19ce9c0de1715ea8676b54f164a1ca6961c438ee5e47af202b9e35cdbfa42a5",
       "processors": 16,
       "median_solver_seconds": 0.004476799998883507,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2o_631",
+      "hamiltonian_fingerprint": "eb4fb487a35ae985ceb20fe738527e08a0fbf265944783e1c55c0da77f61b59a",
+      "active_orbitals": 13,
+      "determinant_dimension": 30430,
+      "subspace_signature": "26da381d800631d27e66a5d870d831c1c7d6994b28b1eff2935e49f542be2a9a",
+      "processors": 1,
+      "median_solver_seconds": 0.5760972999996739,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2o_631",
+      "hamiltonian_fingerprint": "eb4fb487a35ae985ceb20fe738527e08a0fbf265944783e1c55c0da77f61b59a",
+      "active_orbitals": 13,
+      "determinant_dimension": 30430,
+      "subspace_signature": "26da381d800631d27e66a5d870d831c1c7d6994b28b1eff2935e49f542be2a9a",
+      "processors": 2,
+      "median_solver_seconds": 0.3440174000024854,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2o_631",
+      "hamiltonian_fingerprint": "eb4fb487a35ae985ceb20fe738527e08a0fbf265944783e1c55c0da77f61b59a",
+      "active_orbitals": 13,
+      "determinant_dimension": 30430,
+      "subspace_signature": "26da381d800631d27e66a5d870d831c1c7d6994b28b1eff2935e49f542be2a9a",
+      "processors": 4,
+      "median_solver_seconds": 0.20885769999949844,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2o_631",
+      "hamiltonian_fingerprint": "eb4fb487a35ae985ceb20fe738527e08a0fbf265944783e1c55c0da77f61b59a",
+      "active_orbitals": 13,
+      "determinant_dimension": 30430,
+      "subspace_signature": "26da381d800631d27e66a5d870d831c1c7d6994b28b1eff2935e49f542be2a9a",
+      "processors": 8,
+      "median_solver_seconds": 0.17030069999964326,
+      "successful_repetitions": 3
+    },
+    {
+      "workload": "h2o_631",
+      "hamiltonian_fingerprint": "eb4fb487a35ae985ceb20fe738527e08a0fbf265944783e1c55c0da77f61b59a",
+      "active_orbitals": 13,
+      "determinant_dimension": 30430,
+      "subspace_signature": "26da381d800631d27e66a5d870d831c1c7d6994b28b1eff2935e49f542be2a9a",
+      "processors": 16,
+      "median_solver_seconds": 0.17161169999963022,
       "successful_repetitions": 3
     },
     {
@@ -366,18 +466,18 @@
       "workload": "h2_sto",
       "determinant_dimension": 4,
       "predicted_seconds": {
-        "1": 0.0057071999999607215,
-        "2": 0.0069828000002113795,
-        "4": 0.008770366666794871,
-        "8": 0.010412699999506003,
-        "16": 0.01470576666664177
+        "1": 0.0016465999997308245,
+        "2": 0.002532700000301702,
+        "4": 0.002784900001643109,
+        "8": 0.0034052999999403255,
+        "16": 0.004476799998883507
       },
       "objective_cost": {
-        "1": 0.007133999999950902,
-        "2": 0.010474200000317069,
-        "4": 0.017540733333589742,
-        "8": 0.03123809999851801,
-        "16": 0.07352883333320885
+        "1": 0.0020582499996635306,
+        "2": 0.003799050000452553,
+        "4": 0.005569800003286218,
+        "8": 0.010215899999820977,
+        "16": 0.022383999994417536
       },
       "selected_processors": 1,
       "fallback_to_one_processor": false
@@ -386,18 +486,18 @@
       "workload": "lih_sto",
       "determinant_dimension": 90,
       "predicted_seconds": {
-        "1": 0.007694233333798668,
-        "2": 0.009635433333945306,
-        "4": 0.011716899999252442,
-        "8": 0.013983066666090357,
-        "16": 0.02022196666681945
+        "1": 0.007834500000171829,
+        "2": 0.008730100000320817,
+        "4": 0.011232999999265303,
+        "8": 0.013579299999037175,
+        "16": 0.019484800001009717
       },
       "objective_cost": {
-        "1": 0.009617791667248335,
-        "2": 0.014453150000917958,
-        "4": 0.023433799998504885,
-        "8": 0.04194919999827107,
-        "16": 0.10110983333409726
+        "1": 0.009793125000214786,
+        "2": 0.013095150000481226,
+        "4": 0.022465999998530606,
+        "8": 0.040737899997111526,
+        "16": 0.09742400000504858
       },
       "selected_processors": 1,
       "fallback_to_one_processor": false
@@ -406,18 +506,18 @@
       "workload": "beh2_sto",
       "determinant_dimension": 324,
       "predicted_seconds": {
-        "1": 0.007694233333798668,
-        "2": 0.009635433333945306,
-        "4": 0.011716899999252442,
-        "8": 0.013983066666090357,
-        "16": 0.02022196666681945
+        "1": 0.007607700001244666,
+        "2": 0.01049060000150348,
+        "4": 0.011624499999015825,
+        "8": 0.014116399999693385,
+        "16": 0.02102539999941655
       },
       "objective_cost": {
-        "1": 0.009617791667248335,
-        "2": 0.014453150000917958,
-        "4": 0.023433799998504885,
-        "8": 0.04194919999827107,
-        "16": 0.10110983333409726
+        "1": 0.009509625001555833,
+        "2": 0.01573590000225522,
+        "4": 0.02324899999803165,
+        "8": 0.042349199999080156,
+        "16": 0.10512699999708275
       },
       "selected_processors": 1,
       "fallback_to_one_processor": false
@@ -426,18 +526,18 @@
       "workload": "h2o_sto",
       "determinant_dimension": 256,
       "predicted_seconds": {
-        "1": 0.007694233333798668,
-        "2": 0.009635433333945306,
-        "4": 0.011716899999252442,
-        "8": 0.013983066666090357,
-        "16": 0.02022196666681945
+        "1": 0.007640499999979511,
+        "2": 0.009685600000011618,
+        "4": 0.012293199999476201,
+        "8": 0.014253499999540509,
+        "16": 0.020155700000032084
       },
       "objective_cost": {
-        "1": 0.009617791667248335,
-        "2": 0.014453150000917958,
-        "4": 0.023433799998504885,
-        "8": 0.04194919999827107,
-        "16": 0.10110983333409726
+        "1": 0.009550624999974389,
+        "2": 0.014528400000017427,
+        "4": 0.024586399998952402,
+        "8": 0.042760499998621526,
+        "16": 0.10077850000016042
       },
       "selected_processors": 1,
       "fallback_to_one_processor": false
@@ -446,18 +546,18 @@
       "workload": "co_sto",
       "determinant_dimension": 3420,
       "predicted_seconds": {
-        "1": 0.12181979999998778,
-        "2": 0.08596839999942556,
-        "4": 0.062382399999478366,
-        "8": 0.06265416666731956,
-        "16": 0.07680283333381037
+        "1": 0.06412439999985509,
+        "2": 0.04368679999970482,
+        "4": 0.03272319999996398,
+        "8": 0.03811330000098678,
+        "16": 0.042474900001252536
       },
       "objective_cost": {
-        "1": 0.15227474999998472,
-        "2": 0.12895259999913833,
-        "4": 0.12476479999895673,
-        "8": 0.1879625000019587,
-        "16": 0.38401416666905186
+        "1": 0.08015549999981886,
+        "2": 0.06553019999955723,
+        "4": 0.06544639999992796,
+        "8": 0.11433990000296035,
+        "16": 0.21237450000626268
       },
       "selected_processors": 4,
       "fallback_to_one_processor": false
@@ -466,38 +566,78 @@
       "workload": "h8_sto",
       "determinant_dimension": 4692,
       "predicted_seconds": {
-        "1": 0.12181979999998778,
-        "2": 0.08596839999942556,
-        "4": 0.062382399999478366,
-        "8": 0.06265416666731956,
-        "16": 0.07680283333381037
+        "1": 0.021428600000945153,
+        "2": 0.02025079999839363,
+        "4": 0.022196999998413958,
+        "8": 0.025453400001424598,
+        "16": 0.03432559999964724
       },
       "objective_cost": {
-        "1": 0.15227474999998472,
-        "2": 0.12895259999913833,
-        "4": 0.12476479999895673,
-        "8": 0.1879625000019587,
-        "16": 0.38401416666905186
+        "1": 0.02678575000118144,
+        "2": 0.030376199997590447,
+        "4": 0.044393999996827915,
+        "8": 0.07636020000427379,
+        "16": 0.1716279999982362
       },
-      "selected_processors": 4,
+      "selected_processors": 1,
       "fallback_to_one_processor": false
     },
     {
       "workload": "h10_sto",
       "determinant_dimension": 34547,
       "predicted_seconds": {
-        "1": 0.12181979999998778,
-        "2": 0.08596839999942556,
-        "4": 0.062382399999478366,
-        "8": 0.06265416666731956,
-        "16": 0.07680283333381037
+        "1": 0.2799063999991631,
+        "2": 0.1939676000001782,
+        "4": 0.13222700000005716,
+        "8": 0.12439579999954731,
+        "16": 0.15360800000053132
       },
       "objective_cost": {
-        "1": 0.15227474999998472,
-        "2": 0.12895259999913833,
-        "4": 0.12476479999895673,
-        "8": 0.1879625000019587,
-        "16": 0.38401416666905186
+        "1": 0.3498829999989539,
+        "2": 0.2909514000002673,
+        "4": 0.2644540000001143,
+        "8": 0.3731873999986419,
+        "16": 0.7680400000026566
+      },
+      "selected_processors": 4,
+      "fallback_to_one_processor": false
+    },
+    {
+      "workload": "h2o_631",
+      "determinant_dimension": 30430,
+      "predicted_seconds": {
+        "1": 0.5760972999996739,
+        "2": 0.3440174000024854,
+        "4": 0.20885769999949844,
+        "8": 0.17030069999964326,
+        "16": 0.17161169999963022
+      },
+      "objective_cost": {
+        "1": 0.7201216249995923,
+        "2": 0.5160261000037281,
+        "4": 0.4177153999989969,
+        "8": 0.5109020999989298,
+        "16": 0.8580584999981511
+      },
+      "selected_processors": 4,
+      "fallback_to_one_processor": false
+    },
+    {
+      "workload": "co_631",
+      "determinant_dimension": 42420,
+      "predicted_seconds": {
+        "1": 2.40259800000058,
+        "2": 1.425579300001118,
+        "4": 0.8301699000003282,
+        "8": 0.609383600000001,
+        "16": 0.5367938000017602
+      },
+      "objective_cost": {
+        "1": 3.0032475000007253,
+        "2": 2.138368950001677,
+        "4": 1.6603398000006564,
+        "8": 1.828150800000003,
+        "16": 2.6839690000088012
       },
       "selected_processors": 4,
       "fallback_to_one_processor": false
@@ -538,7 +678,230 @@
       "workload": "h10_sto",
       "energy_spread_ha": 2.3092638912203256e-14,
       "within_1e-8_ha": true
+    },
+    {
+      "workload": "h2o_631",
+      "energy_spread_ha": 1.1368683772161603e-13,
+      "within_1e-8_ha": true
+    },
+    {
+      "workload": "co_631",
+      "energy_spread_ha": 1.4210854715202004e-13,
+      "within_1e-8_ha": true
     }
   ],
+  "leave_one_subspace_out": {
+    "cases": [
+      {
+        "workload": "beh2_sto",
+        "subspace_signature": "c414a26a6c81dfe79b66b954946d1c23260d6ceb90848605be1cc489206efa03",
+        "determinant_dimension": 324,
+        "predictions": {
+          "1": 0.011585989053048515,
+          "2": 0.011919935829869185,
+          "4": 0.013571944051564979,
+          "8": 0.01582092494662041,
+          "16": 0.021616638950649452
+        },
+        "measured": {
+          "1": 0.007607700001244666,
+          "2": 0.01049060000150348,
+          "4": 0.011624499999015825,
+          "8": 0.014116399999693385,
+          "16": 0.02102539999941655
+        },
+        "predicted_best_processors": 1,
+        "measured_best_processors": 1,
+        "selection_regret": 0.0,
+        "selection_regret_fraction": 0.0
+      },
+      {
+        "workload": "co_631",
+        "subspace_signature": "090384da18847b53ddf5dc9534e53c223074fe9e7ce497a5ad3da4cf66a0c011",
+        "determinant_dimension": 42420,
+        "predictions": {
+          "1": 0.4159887952544999,
+          "2": 0.2595893094024163,
+          "4": 0.1640871391139206,
+          "8": 0.14091953501856566,
+          "16": 0.15384674604953272
+        },
+        "measured": {
+          "1": 2.40259800000058,
+          "2": 1.425579300001118,
+          "4": 0.8301699000003282,
+          "8": 0.609383600000001,
+          "16": 0.5367938000017602
+        },
+        "predicted_best_processors": 4,
+        "measured_best_processors": 4,
+        "selection_regret": 0.0,
+        "selection_regret_fraction": 0.0
+      },
+      {
+        "workload": "co_sto",
+        "subspace_signature": "99bcbbb9ea459916d9d5975cce01ca6b1db79ae9d5a951819160d30f6ff4f030",
+        "determinant_dimension": 3420,
+        "predictions": {
+          "1": 0.14697318952855903,
+          "2": 0.09719736799407176,
+          "4": 0.06814370870400098,
+          "8": 0.06328339416034466,
+          "16": 0.0742730867963337
+        },
+        "measured": {
+          "1": 0.06412439999985509,
+          "2": 0.04368679999970482,
+          "4": 0.03272319999996398,
+          "8": 0.03811330000098678,
+          "16": 0.042474900001252536
+        },
+        "predicted_best_processors": 4,
+        "measured_best_processors": 4,
+        "selection_regret": 0.0,
+        "selection_regret_fraction": 0.0
+      },
+      {
+        "workload": "h10_sto",
+        "subspace_signature": "b8f0894fda6e0b9c28552ec6879c0db5ec369aaccb3384cb5bbdd82ae1bdb442",
+        "determinant_dimension": 34547,
+        "predictions": {
+          "1": 1.217668052076451,
+          "2": 0.7243567476203443,
+          "4": 0.42728472217943375,
+          "8": 0.32346596368451347,
+          "16": 0.2974408351170295
+        },
+        "measured": {
+          "1": 0.2799063999991631,
+          "2": 0.1939676000001782,
+          "4": 0.13222700000005716,
+          "8": 0.12439579999954731,
+          "16": 0.15360800000053132
+        },
+        "predicted_best_processors": 4,
+        "measured_best_processors": 4,
+        "selection_regret": 0.0,
+        "selection_regret_fraction": 0.0
+      },
+      {
+        "workload": "h2_sto",
+        "subspace_signature": "e19ce9c0de1715ea8676b54f164a1ca6961c438ee5e47af202b9e35cdbfa42a5",
+        "determinant_dimension": 4,
+        "predictions": {
+          "1": 0.007707663348299177,
+          "2": 0.009544935396645735,
+          "4": 0.011675596645366831,
+          "8": 0.01394589643668923,
+          "16": 0.020146901064127466
+        },
+        "measured": {
+          "1": 0.0016465999997308245,
+          "2": 0.002532700000301702,
+          "4": 0.002784900001643109,
+          "8": 0.0034052999999403255,
+          "16": 0.004476799998883507
+        },
+        "predicted_best_processors": 1,
+        "measured_best_processors": 1,
+        "selection_regret": 0.0,
+        "selection_regret_fraction": 0.0
+      },
+      {
+        "workload": "h2o_631",
+        "subspace_signature": "26da381d800631d27e66a5d870d831c1c7d6994b28b1eff2935e49f542be2a9a",
+        "determinant_dimension": 30430,
+        "predictions": {
+          "1": 1.2175481349788195,
+          "2": 0.7361505028277574,
+          "4": 0.4385751150776554,
+          "8": 0.3355212898490186,
+          "16": 0.3172169596570327
+        },
+        "measured": {
+          "1": 0.5760972999996739,
+          "2": 0.3440174000024854,
+          "4": 0.20885769999949844,
+          "8": 0.17030069999964326,
+          "16": 0.17161169999963022
+        },
+        "predicted_best_processors": 4,
+        "measured_best_processors": 4,
+        "selection_regret": 0.0,
+        "selection_regret_fraction": 0.0
+      },
+      {
+        "workload": "h2o_sto",
+        "subspace_signature": "b00136e646ed4e8cbfeb81e4b1f5b87e4688eb08bd6ab47be04e1eeb8d18af53",
+        "determinant_dimension": 256,
+        "predictions": {
+          "1": 0.01118003804731595,
+          "2": 0.012297490333743189,
+          "4": 0.01288484820044599,
+          "8": 0.015535745568424722,
+          "16": 0.02213088888955486
+        },
+        "measured": {
+          "1": 0.007640499999979511,
+          "2": 0.009685600000011618,
+          "4": 0.012293199999476201,
+          "8": 0.014253499999540509,
+          "16": 0.020155700000032084
+        },
+        "predicted_best_processors": 1,
+        "measured_best_processors": 1,
+        "selection_regret": 0.0,
+        "selection_regret_fraction": 0.0
+      },
+      {
+        "workload": "h8_sto",
+        "subspace_signature": "b0bf7d95a9872f25f1ee8e74a2850d7210f36a5a99602cf9591297c9c4b857d9",
+        "determinant_dimension": 4692,
+        "predictions": {
+          "1": 0.17939953126797864,
+          "2": 0.11522119904405949,
+          "4": 0.07655263488664643,
+          "8": 0.07292277161596424,
+          "16": 0.08091205398702883
+        },
+        "measured": {
+          "1": 0.021428600000945153,
+          "2": 0.02025079999839363,
+          "4": 0.022196999998413958,
+          "8": 0.025453400001424598,
+          "16": 0.03432559999964724
+        },
+        "predicted_best_processors": 4,
+        "measured_best_processors": 1,
+        "selection_regret": 0.017608249995646474,
+        "selection_regret_fraction": 0.6573737899767536
+      },
+      {
+        "workload": "lih_sto",
+        "subspace_signature": "e1330714f9a0468b05d1b3bec1c10677b404f79bb6cf03b4777b3eca0120c16d",
+        "determinant_dimension": 90,
+        "predictions": {
+          "1": 0.015313416912322589,
+          "2": 0.014628815885835022,
+          "4": 0.014810102222251837,
+          "8": 0.01744619877164245,
+          "16": 0.023534784125394476
+        },
+        "measured": {
+          "1": 0.007834500000171829,
+          "2": 0.008730100000320817,
+          "4": 0.011232999999265303,
+          "8": 0.013579299999037175,
+          "16": 0.019484800001009717
+        },
+        "predicted_best_processors": 1,
+        "measured_best_processors": 1,
+        "selection_regret": 0.0,
+        "selection_regret_fraction": 0.0
+      }
+    ],
+    "mean_absolute_relative_prediction_error": 1.407077480148756,
+    "mean_selection_regret_fraction": 0.07304153221963929
+  },
   "failed_repetitions": []
 }

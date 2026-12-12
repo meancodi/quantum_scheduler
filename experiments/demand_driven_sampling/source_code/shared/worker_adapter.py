@@ -26,18 +26,30 @@ class CPUProfileTable:
         self.neighbor_count = int(neighbor_count)
 
     def predict(self, dimension, processors, active_orbitals=None,
-                hamiltonian_fingerprint=None):
+                hamiltonian_fingerprint=None, subspace_signature=None):
         if self.profiles:
             candidates = self._nearest_profiles(
-                dimension, active_orbitals, hamiltonian_fingerprint
+                dimension, active_orbitals, hamiltonian_fingerprint,
+                subspace_signature
             )
-            values = [
-                float(row["median_solver_seconds"])
-                for row in candidates
+            exact = [row for row in candidates
+                     if row.get("_exact_match")]
+            values = [float(row["median_solver_seconds"]) for row in (exact or candidates)
                 if int(row["processors"]) == int(processors)
                 and row.get("median_solver_seconds") is not None
             ]
-            return sum(values) / len(values) if values else None
+            if not values:
+                return None
+            if exact:
+                return values[0]
+            weighted = []
+            for row in candidates:
+                if int(row["processors"]) == int(processors) and row.get("median_solver_seconds") is not None:
+                    distance = max(float(row.get("_distance", 0.0)), 1e-12)
+                    weighted.append((1.0 / distance, float(row["median_solver_seconds"])))
+            total = sum(weight for weight, _ in weighted)
+            return (sum(weight * value for weight, value in weighted) / total
+                    if total else None)
         rows = [(int(d), float(v[processors])) for d, v in self.timings.items() if processors in v]
         if not rows:
             return None
@@ -52,7 +64,7 @@ class CPUProfileTable:
         return rows[-1][1]
 
     def _nearest_profiles(self, dimension, active_orbitals,
-                          hamiltonian_fingerprint):
+                          hamiltonian_fingerprint, subspace_signature=None):
         if not self.profiles:
             return []
         # The neighbor set is selected from all profiled development spaces;
@@ -81,7 +93,20 @@ class CPUProfileTable:
         for key, values in ranked:
             group_key = (key[0], key[1])
             if group_key not in selected_keys:
-                selected.extend(values)
+                distance = (
+                    abs(math.log(max(float(values[0]["determinant_dimension"]), 1.0) / d))
+                    + abs(math.log(max(float(values[0].get("active_orbitals", 1)), 1.0) / o))
+                )
+                for value in values:
+                    value = dict(value)
+                    value["_distance"] = distance
+                    value["_exact_match"] = (
+                        subspace_signature is not None
+                        and value.get("subspace_signature") == subspace_signature
+                        and (hamiltonian_fingerprint is None
+                             or value.get("hamiltonian_fingerprint") == hamiltonian_fingerprint)
+                    )
+                    selected.append(value)
                 selected_keys.add(group_key)
                 selected_groups += 1
             if selected_groups >= self.neighbor_count:

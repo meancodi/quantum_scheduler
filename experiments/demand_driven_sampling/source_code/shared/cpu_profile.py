@@ -1,5 +1,6 @@
 def choose_processors(dimension, profile, available_processors, config,
-                      active_orbitals=None, hamiltonian_fingerprint=None):
+                      active_orbitals=None, hamiltonian_fingerprint=None,
+                      subspace_signature=None):
     if not config.adaptive_cpu:
         return 1
     scored = []
@@ -11,6 +12,7 @@ def choose_processors(dimension, profile, available_processors, config,
                 dimension, p,
                 active_orbitals=active_orbitals,
                 hamiltonian_fingerprint=hamiltonian_fingerprint,
+                subspace_signature=subspace_signature,
             )
         except TypeError:
             predicted = profile.predict(dimension, p)

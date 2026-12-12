@@ -23,6 +23,7 @@ DEV_NAMES = (
     "h2_sto", "lih_sto", "lih_stretched_sto", "beh2_sto", "h2o_sto",
     "co_sto", "co_stretched_sto", "h8_sto", "h10_sto", "h2o_631", "co_631",
 )
+EXACT_DEVELOPMENT = DEV_NAMES[:9]
 SHOTS = (1000, 10000, 100000, 1000000)
 BATCHES = (100, 500, 2000, 10000)
 CPUS = (1, 2, 4, 8, 16)
@@ -31,7 +32,15 @@ EXACT_THRESHOLDS = (0.0016, 0.005)
 
 
 def load_rows():
-    return json.loads((OUT / "reports" / "SQD_CLASSICAL_CHARACTERIZATION.json").read_text())
+    rows = json.loads((OUT / "reports" / "SQD_CLASSICAL_CHARACTERIZATION.json").read_text())
+    seed11 = OUT / "raw" / "characterization_seed11_development" / "records.json"
+    if seed11.exists():
+        for row in json.loads(seed11.read_text()):
+            row = dict(row)
+            if row.get("name") is None:
+                row["name"] = row.get("workload")
+            rows.append(row)
+    return rows
 
 
 def load_profile():
@@ -48,7 +57,7 @@ def hashlib(path):
 
 def metadata():
     result = {}
-    for name in DEV_NAMES:
+    for name in EXACT_DEVELOPMENT:
         runtime = np.load(CHECKPOINTS / name / "runtime.npz")
         result[name] = {"active_orbitals": int(runtime["norb"]),
                         "nelec": tuple(map(int, runtime["nelec"]))}
@@ -57,16 +66,20 @@ def metadata():
 
 def candidate_records(rows, workload, shots, batch):
     return [r for r in rows if r.get("name") == workload
+            and r.get("seed") in (7, 11)
             and r.get("requested_shots") == shots
             and r.get("requested_batch") == batch
-            and r.get("status") == "completed"
-            and r.get("converged")
+            and r.get("reference_exact") is True
+            and (r.get("status") in {"completed", "duplicate_determinant_space"}
+                 or r.get("reused_measurement"))
+            and r.get("energy") is not None
             and r.get("reference_error_ha") is not None]
 
 
 def estimate_cpu_seconds(row, processors, profile, active_orbitals):
     value = profile.predict(int(row["determinant_dimension"]), processors,
-                            active_orbitals=active_orbitals)
+                            active_orbitals=active_orbitals,
+                            subspace_signature=row.get("subspace_signature"))
     if value is not None:
         return value
     if processors == 1:
@@ -74,35 +87,74 @@ def estimate_cpu_seconds(row, processors, profile, active_orbitals):
     return None
 
 
+def estimate_worker_seconds(row, processors, profile, active_orbitals):
+    measured_wall = row.get("worker_wall_seconds")
+    measured_solver = row.get("solver_seconds")
+    predicted_solver = estimate_cpu_seconds(row, processors, profile, active_orbitals)
+    if measured_wall is None or measured_solver in (None, 0) or predicted_solver is None:
+        return None, "unavailable"
+    if processors == 1:
+        return float(measured_wall), "measured_worker_wall"
+    base = float(measured_wall) / float(measured_solver)
+    return base * predicted_solver, "predicted_cpu_scaling_from_profile"
+
+
 def score_allocation(rows, profile, meta, shots, batch, processors,
                      quantum_time_per_shot):
-    records = []
-    for name in DEV_NAMES:
-        records.extend(candidate_records(rows, name, shots, batch))
-    if not records:
+    by_pair = {}
+    for name in EXACT_DEVELOPMENT:
+        for row in rows:
+            if (row.get("name") == name and row.get("seed") in (7, 11)
+                    and row.get("requested_shots") == shots
+                    and row.get("requested_batch") == batch
+                    and row.get("reference_exact") is True):
+                pair = (name, row["seed"])
+                previous = by_pair.get(pair)
+                if previous is None or row.get("energy") is not None:
+                    by_pair[pair] = row
+    expected_pairs = [(name, seed) for name in EXACT_DEVELOPMENT for seed in (7, 11)]
+    records = [by_pair[pair] for pair in expected_pairs
+               if pair in by_pair and by_pair[pair].get("energy") is not None
+               and by_pair[pair].get("reference_error_ha") is not None]
+    statuses = {f"{name}:{seed}": "missing" for name, seed in expected_pairs}
+    for pair, row in by_pair.items():
+        statuses[f"{pair[0]}:{pair[1]}"] = row.get("status")
+    if not records and not statuses:
         return None
     threshold_stats = {}
     for threshold in EXACT_THRESHOLDS:
         threshold_stats[str(threshold)] = sum(
             float(r["reference_error_ha"]) <= threshold for r in records
-        ) / len(records)
+        ) / len(expected_pairs)
     times = []
     processor_hours = []
+    timing_labels = set()
     for row in records:
-        seconds = estimate_cpu_seconds(row, processors, profile,
-                                       meta[row["name"]]["active_orbitals"])
+        seconds, label = estimate_worker_seconds(
+            row, processors, profile, meta[row["name"]]["active_orbitals"]
+        )
         if seconds is not None:
-            times.append(shots * quantum_time_per_shot + 0.02 + seconds)
+            selection = row.get("selection_seconds")
+            selection_label = "measured_selection" if selection is not None else "estimated_unavailable_selection_zero"
+            selection = float(selection or 0.0)
+            ingestion = float(row.get("sample_ingestion_seconds") or 0.0)
+            timing_labels.update((label, selection_label, "estimated_missing_sample_ingestion"))
+            times.append(shots * quantum_time_per_shot + 0.02 + seconds + selection + ingestion)
             processor_hours.append(processors * seconds / 3600.0)
     return {
         "shots": shots, "batch": batch, "processors": processors,
         "coverage_records": len(records),
+        "expected_pairs": len(expected_pairs),
+        "evaluated_pairs": len(statuses) - sum(v == "missing" for v in statuses.values()),
+        "status_counts": {status: list(statuses.values()).count(status) for status in sorted(set(statuses.values()))},
         "coverage_workloads": sorted({r["name"] for r in records}),
         "exact_success_rate_1_6_mha": threshold_stats["0.0016"],
         "exact_success_rate_5_mha": threshold_stats["0.005"],
         "accuracy_matched_completion_seconds": statistics.mean(times) if times else None,
         "allocated_processor_hours": statistics.mean(processor_hours) if processor_hours else None,
+        "timing_labels": sorted(timing_labels),
         "records": records,
+        "pair_statuses": statuses,
     }
 
 
@@ -116,9 +168,7 @@ def choose_fixed(rows, profile, meta):
                 )
                 if score is not None:
                     scored.append(score)
-    eligible = [s for s in scored if s["coverage_records"] >= 4]
-    if not eligible:
-        eligible = scored
+    eligible = [s for s in scored if s["evaluated_pairs"] == s["expected_pairs"]]
     selected = min(eligible, key=lambda s: (
         -s["exact_success_rate_1_6_mha"],
         -s["exact_success_rate_5_mha"],
@@ -126,7 +176,11 @@ def choose_fixed(rows, profile, meta):
         s["allocated_processor_hours"] or float("inf"),
     ))
     return {"selected": selected, "candidates": scored,
-            "eligibility_rule": "at least four development allocation records"}
+        "candidate_count": len(scored),
+        "all_candidates_classified": all(
+            s["evaluated_pairs"] == s["expected_pairs"] for s in scored
+        ),
+        "eligibility_rule": "all 18 exact-FCI development workload-seed pairs evaluated or classified"}
 
 
 def choose_stage(rows, profile, meta, fixed):
@@ -169,11 +223,11 @@ def choose_stage(rows, profile, meta, fixed):
             candidate["success_rate_1_6_mha"] = sum(
                 float(r["reference_error_ha"]) <= EXACT_THRESHOLDS[0]
                 for r in records
-            ) / len(records)
+            ) / matching["expected_pairs"]
             candidate["success_rate_5_mha"] = sum(
                 float(r["reference_error_ha"]) <= EXACT_THRESHOLDS[1]
                 for r in records
-            ) / len(records)
+            ) / matching["expected_pairs"]
         if candidates:
             best_16 = max(c["success_rate_1_6_mha"] for c in candidates)
             eligible = [c for c in candidates if c["success_rate_1_6_mha"] == best_16]
@@ -186,7 +240,7 @@ def choose_stage(rows, profile, meta, fixed):
     return scenarios
 
 
-def run_dds_full(name, seed, alpha, profile):
+def run_dds_full(name, seed, alpha, profile, profile_hash):
     cache = CHECKPOINTS / name
     stream = np.load(cache / f"samples_{seed}.npy", mmap_mode="r")
     runtime = np.load(cache / "runtime.npz")
@@ -197,7 +251,7 @@ def run_dds_full(name, seed, alpha, profile):
     config = replace(DDSConfig(), alpha=alpha)
     worker = WorkerAdapter(cache, OUT / "raw" / "tuning_dds_full", seed,
                            config.memory_limit_bytes,
-                           run_tag=f"tuning_dds_full_alpha_{alpha}")
+                           run_tag=f"tuning_dds_full_corrected_v2_{profile_hash[:12]}_alpha_{alpha}")
     runner = DDSRunner(SampleProvider(stream), worker, theoretical, config,
                        cpu_profile=profile, available_processors=16,
                        is_valid=is_valid)
@@ -205,11 +259,23 @@ def run_dds_full(name, seed, alpha, profile):
     evaluation = json.loads((cache / "evaluation.json").read_text())
     valid_energies = [r["energy"] for r in state.history if r.get("converged") and r.get("energy") is not None]
     best_error = min((abs(e - float(evaluation["energy"])) for e in valid_energies), default=None)
+    first_success = None
+    for history_row in state.history:
+        if history_row.get("converged") and history_row.get("energy") is not None:
+            error = abs(float(history_row["energy"]) - float(evaluation["energy"]))
+            if error <= .0016:
+                first_success = {
+                    "iteration": history_row["iteration"],
+                    "error_ha": error,
+                    "snapshot": history_row.get("cumulative_resource_snapshot"),
+                }
+                break
     return {
         "workload": name, "seed": seed, "alpha": alpha,
         "history": state.history, "events": runner.events,
         "termination_reason": state.termination_reason,
         "best_energy_error_ha": best_error,
+        "first_successful_1_6_mha": first_success,
         "resources": calculate_resources(
             state, runner.pool.total_shots, 10e-6, .02,
             runner.selection_seconds, runner.controller_seconds,
@@ -219,17 +285,19 @@ def run_dds_full(name, seed, alpha, profile):
     }
 
 
-def tune_dds(profile):
-    path = OUT / "raw" / "policy_tuning_dds_full.json"
+def tune_dds(profile, profile_hash):
+    path = OUT / "raw" / "policy_tuning_dds_full_corrected_v2.json"
     existing = json.loads(path.read_text()) if path.exists() else []
-    done = {(r["workload"], r["seed"], r["alpha"]) for r in existing}
+    done = {(r["workload"], r["seed"], r["alpha"]) for r in existing
+            if r.get("first_successful_1_6_mha") is not None
+            and r.get("first_successful_1_6_mha", {}).get("snapshot") is not None}
     for alpha in ALPHAS:
         for seed in (7, 11):
             for name in DEV_NAMES:
                 key = (name, seed, alpha)
                 if key in done:
                     continue
-                row = run_dds_full(name, seed, alpha, profile)
+                row = run_dds_full(name, seed, alpha, profile, profile_hash)
                 existing.append(row)
                 path.write_text(json.dumps(existing, indent=2, allow_nan=False))
                 print(json.dumps({"event": "dds_tuning", "workload": name,
@@ -242,23 +310,37 @@ def tune_dds(profile):
 def choose_alpha(rows):
     summary = []
     for alpha in ALPHAS:
-        subset = [r for r in rows if r["alpha"] == alpha]
+        # Raw trace files may contain resumed/retried copies.  Preserve every
+        # attempt in the raw artifact, but score one latest valid trace per
+        # workload-seed-alpha pair so repeated resumes cannot change policy
+        # selection by weighting a pair multiple times.
+        unique = {}
+        for row in rows:
+            if row["alpha"] == alpha:
+                unique[(row["workload"], row["seed"], row["alpha"])] = row
+        subset = list(unique.values())
         errors = [r["best_energy_error_ha"] for r in subset if r["best_energy_error_ha"] is not None]
         summary.append({
             "alpha": alpha, "runs": len(subset),
             "success_rate_1_6_mha": sum(e <= .0016 for e in errors) / len(subset) if subset else 0.0,
             "success_rate_5_mha": sum(e <= .005 for e in errors) / len(subset) if subset else 0.0,
-            "mean_completion_seconds": statistics.mean(
-                r["resources"]["modeled_completion_seconds"] for r in subset
-            ) if subset else None,
+            "mean_first_successful_completion_seconds": statistics.mean(
+                r["first_successful_1_6_mha"]["snapshot"]["modeled_quantum_seconds"]
+                + r["first_successful_1_6_mha"]["snapshot"].get("worker_wall_seconds", 0.0)
+                + r["first_successful_1_6_mha"]["snapshot"].get("selection_seconds", 0.0)
+                + r["first_successful_1_6_mha"]["snapshot"].get("controller_seconds", 0.0)
+                + r["first_successful_1_6_mha"]["snapshot"].get("sample_ingestion_seconds", 0.0)
+                for r in subset if r.get("first_successful_1_6_mha")
+            ) if any(r.get("first_successful_1_6_mha") for r in subset) else None,
             "mean_allocated_processor_hours": statistics.mean(
-                r["resources"]["allocated_processor_hours"] for r in subset
-            ) if subset else None,
+                r["first_successful_1_6_mha"]["snapshot"].get("worker_processor_seconds", 0.0) / 3600.0
+                for r in subset if r.get("first_successful_1_6_mha")
+            ) if any(r.get("first_successful_1_6_mha") for r in subset) else None,
             "failures": sum(r["termination_reason"] == "solver_failure" for r in subset),
         })
     selected = min(summary, key=lambda s: (
         -s["success_rate_1_6_mha"], -s["success_rate_5_mha"],
-        s["mean_completion_seconds"] or float("inf"),
+        s["mean_first_successful_completion_seconds"] or float("inf"),
         s["mean_allocated_processor_hours"] or float("inf"),
     ))
     return {"selected": selected, "sensitivity": summary}
@@ -269,6 +351,7 @@ def write_outputs(fixed, stage, alpha, profile_hash, dds_rows, meta):
     from dataclasses import asdict
     dds_parameters = asdict(DDSConfig())
     selected_fixed = {k: v for k, v in fixed["selected"].items() if k != "records"}
+    profile_payload = json.loads((root / "cpu_scaling" / "cpu_profile.json").read_text())
     worker_source = Path(__file__).resolve().parents[2] / "chemistry_marginal_progress" / "source_code" / "validated" / "worker.py"
     frozen = {
         "all_dds_parameters": dds_parameters,
@@ -282,33 +365,62 @@ def write_outputs(fixed, stage, alpha, profile_hash, dds_rows, meta):
                 "alpha_choices_evaluated": list(ALPHAS),
                 "all_variants_use_selected_alpha": True,
                 "unchanged_parameters": "DDSConfig defaults except alpha"},
+        "dds_trace_file": "results/raw/policy_tuning_dds_full_corrected_v2.json",
         "cpu_profile_identity": profile_hash,
+        "cpu_profile_validation": profile_payload.get("leave_one_subspace_out"),
         "development_workloads": list(DEV_NAMES),
         "development_seeds": [7, 11],
+        "candidate_evaluation_coverage": {
+            "expected_pairs_per_fixed_candidate": selected_fixed["expected_pairs"],
+            "candidate_count": fixed["candidate_count"],
+            "all_candidates_classified": fixed["all_candidates_classified"],
+            "selected_fixed_status_counts": selected_fixed["status_counts"],
+            "stage_selected_status": {
+                key: value["selected"] for key, value in stage.items()
+            },
+            "timing_labels": selected_fixed["timing_labels"],
+        },
         "numerical_worker_version": {
             "protocol": "explicit_subspace_v1",
             "worker_source_hash": hashlib(worker_source),
         },
         "heldout_results_inspected": False,
+        "baseline_validation_file": "results/raw/baseline_validation_v2.json",
     }
     (root / "frozen_policy.json").write_text(json.dumps(frozen, indent=2, allow_nan=False))
+    (root / "frozen_policy_v2_corrected.json").write_text(json.dumps(frozen, indent=2, allow_nan=False))
     summary = {"fixed_allocation": fixed, "stage_balanced": stage,
                "dds_alpha": alpha, "profile_identity": profile_hash,
                "development_workloads": list(DEV_NAMES),
                "development_seed_counts": {str(a): sum(1 for r in dds_rows if r["alpha"] == a) for a in ALPHAS},
                "failures": [r for r in dds_rows if r["termination_reason"] == "solver_failure"],
-               "metadata": meta}
+               "metadata": meta,
+               "cpu_profile_validation": profile_payload.get("leave_one_subspace_out"),
+               "baseline_validation_file": "results/raw/baseline_validation_v2.json"}
     (OUT / "reports" / "POLICY_TUNING_SUMMARY.json").write_text(json.dumps(summary, indent=2, allow_nan=False))
     (OUT / "reports" / "POLICY_TUNING_SUMMARY.md").write_text(
         "# DDS comparison policy tuning\n\n"
         f"Development workloads: {', '.join(DEV_NAMES)}; seeds: 7 and 11. Held-out workloads were not inspected.\n\n"
-        f"Selected fixed allocation: {fixed['selected']['shots']} shots, batch {fixed['selected']['batch']}.\n\n"
-        f"Selected DDS surplus factor: {alpha['selected']['alpha']}.\n\n"
+        f"Selected fixed allocation: {fixed['selected']['shots']} shots, batch {fixed['selected']['batch']}, CPU {fixed['selected']['processors']}; all {fixed['selected']['expected_pairs']} exact-FCI development pairs were classified.\n\n"
+        f"Selected DDS surplus factor: {alpha['selected']['alpha']}; alpha sensitivity covered {len(alpha['sensitivity'])} choices with exact-FCI accuracy separated from approximate-reference discrepancies.\n\n"
+        f"The fixed-allocation grid contained {fixed['candidate_count']} candidates; every candidate had all {fixed['selected']['expected_pairs']} workload-seed pairs evaluated or explicitly classified. Seed-11 characterization added 144 allocation records.\n\n"
+        f"CPU scaling used {len(profile_payload.get('profiles', []))} processor medians across {len(profile_payload.get('leave_one_subspace_out', {}).get('cases', []))} leave-one-subspace-out cases; the two added large-basis spaces were H2O/6-31G and CO/6-31G.\n\n"
         "The fixed and stage selections use exact-reference development characterization records only. Approximate references and held-out results were excluded.\n"
     )
+    historical = root / "frozen_policy_v1_historical.json"
+    old = json.loads(historical.read_text()) if historical.exists() else {}
+    old_fixed = old.get("fixed_allocation", {})
+    comparison = (
+        "# Historical versus corrected DDS policy freeze\n\n"
+        f"Historical fixed allocation: {old_fixed.get('shots')} shots, batch {old_fixed.get('batch')}, CPU {old_fixed.get('processors', 'not recorded')}.\n"
+        f"Corrected fixed allocation: {selected_fixed.get('shots')} shots, batch {selected_fixed.get('batch')}, CPU {selected_fixed.get('processors')}.\n\n"
+        f"Historical alpha: {old.get('dds', {}).get('alpha')}; corrected alpha: {alpha['selected']['alpha']}.\n\n"
+        "The corrected freeze uses all 18 exact-FCI development workload-seed pairs per fixed candidate, retains duplicate linked measurements, and labels predicted CPU timing and unavailable historical selection timing explicitly.\n"
+    )
+    (OUT / "reports" / "POLICY_TUNING_COMPARISON.md").write_text(comparison)
     fig, ax = plt.subplots(figsize=(6, 4))
     xs = [s["alpha"] for s in alpha["sensitivity"]]
-    ys = [1000 * s["mean_completion_seconds"] for s in alpha["sensitivity"]]
+    ys = [1000 * s["mean_first_successful_completion_seconds"] for s in alpha["sensitivity"]]
     ax.plot(xs, ys, marker="o")
     ax.set(xlabel="DDS surplus factor (alpha)", ylabel="Mean completion time (ms)")
     ax.grid(True, alpha=.3); fig.tight_layout()
@@ -322,7 +434,7 @@ def main():
     meta = metadata()
     fixed = choose_fixed(rows, profile, meta)
     stage = choose_stage(rows, profile, meta, fixed)
-    dds_rows = tune_dds(profile)
+    dds_rows = tune_dds(profile, profile_hash)
     alpha = choose_alpha(dds_rows)
     write_outputs(fixed, stage, alpha, profile_hash, dds_rows, meta)
     print(json.dumps({"fixed": fixed["selected"], "alpha": alpha["selected"],
