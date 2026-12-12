@@ -35,9 +35,9 @@
     "name": "h12_sto",
     "variant": "dds_basic",
     "seed": 7,
-    "solves": 5,
-    "shots": 39000,
-    "termination": "solver_failure"
+    "solves": 8,
+    "shots": 100000,
+    "termination": "shot_budget_exhausted"
   },
   {
     "name": "h12_sto",
@@ -59,9 +59,9 @@
     "name": "h12_sto",
     "variant": "dds_sampling",
     "seed": 7,
-    "solves": 2,
-    "shots": 4162,
-    "termination": "solver_failure"
+    "solves": 8,
+    "shots": 100000,
+    "termination": "shot_budget_exhausted"
   },
   {
     "name": "h2_sto",
@@ -99,7 +99,7 @@
     "name": "h2o_sto",
     "variant": "dds_basic",
     "seed": 7,
-    "solves": 2,
+    "solves": 4,
     "shots": 37000,
     "termination": "no_feasible_expansion"
   },
@@ -107,24 +107,24 @@
     "name": "h2o_sto",
     "variant": "dds_batch",
     "seed": 7,
-    "solves": 1,
-    "shots": 41000,
-    "termination": "solver_failure"
+    "solves": 4,
+    "shots": 34105,
+    "termination": "no_feasible_expansion"
   },
   {
     "name": "h2o_sto",
     "variant": "dds_full",
     "seed": 7,
-    "solves": 1,
-    "shots": 41000,
-    "termination": "solver_failure"
+    "solves": 4,
+    "shots": 34105,
+    "termination": "no_feasible_expansion"
   },
   {
     "name": "h2o_sto",
     "variant": "dds_sampling",
     "seed": 7,
-    "solves": 1,
-    "shots": 51000,
+    "solves": 4,
+    "shots": 34105,
     "termination": "no_feasible_expansion"
   },
   {
@@ -195,7 +195,7 @@
     "name": "n2_sto",
     "variant": "dds_basic",
     "seed": 7,
-    "solves": 1,
+    "solves": 4,
     "shots": 37000,
     "termination": "no_feasible_expansion"
   },
@@ -203,25 +203,25 @@
     "name": "n2_sto",
     "variant": "dds_batch",
     "seed": 7,
-    "solves": 2,
-    "shots": 83614,
+    "solves": 6,
+    "shots": 68305,
     "termination": "no_feasible_expansion"
   },
   {
     "name": "n2_sto",
     "variant": "dds_full",
     "seed": 7,
-    "solves": 2,
-    "shots": 83614,
+    "solves": 6,
+    "shots": 68305,
     "termination": "no_feasible_expansion"
   },
   {
     "name": "n2_sto",
     "variant": "dds_sampling",
     "seed": 7,
-    "solves": 2,
-    "shots": 73614,
-    "termination": "solver_failure"
+    "solves": 6,
+    "shots": 83502,
+    "termination": "no_feasible_expansion"
   },
   {
     "name": "nh3_sto",

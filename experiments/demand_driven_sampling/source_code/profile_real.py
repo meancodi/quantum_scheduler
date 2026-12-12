@@ -14,7 +14,7 @@ from .shared.worker_adapter import WorkerAdapter
 
 def main():
     cache = cache_for("h12_sto")
-    stream = np.load(cache / "samples_7.npy")
+    stream = np.load(cache / "samples_7.npy", mmap_mode="r")
     runtime = np.load(cache / "runtime.npz")
     n = int(runtime["norb"]); na, nb = map(int, runtime["nelec"])
     is_valid = lambda sample: sum(sample[:n]) == nb and sum(sample[n:]) == na
@@ -29,7 +29,8 @@ def main():
             continue
         for processors in (1, 2, 4, 8, 16):
             for repetition in range(3):
-                adapter.run_tag = f"dim_{batch}_cpu_{processors}_rep_{repetition}"
+                adapter.run_tag = f"dim_{batch}_cpu_{processors}"
+                adapter.timing_repetition_id = f"rep_{repetition}"
                 result = adapter.solve(subspace, processors, pool)
                 raw.append({"batch": batch, "dimension": subspace.dimension, "processors": processors,
                             "repetition": repetition, "solver_seconds": result.solver_seconds,

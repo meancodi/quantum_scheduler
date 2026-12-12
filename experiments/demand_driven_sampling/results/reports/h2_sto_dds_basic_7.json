@@ -5,24 +5,24 @@
   "history": [
     {
       "iteration": 1,
-      "cumulative_shots": 4000,
+      "cumulative_shots": 1000,
       "unique_valid": 2,
       "requested_batch": 4,
       "selected_count": 2,
       "determinant_dimension": 4,
       "configuration_surplus": 0,
       "pool_utilization": 1.0,
-      "discovery_rate": 0.0,
+      "discovery_rate": 0.002,
       "energy": -1.1372838344885023,
       "best_energy": -1.1372838344885023,
       "gain_mha": null,
       "converged": true,
       "processors": 1,
-      "solver_seconds": 0.012087499999779538,
-      "processor_seconds": 0.012087499999779538,
-      "cumulative_solver_seconds": 0.012087499999779538,
-      "cumulative_processor_seconds": 0.012087499999779538,
-      "peak_memory_bytes": 196452352,
+      "solver_seconds": 0.002162000000680564,
+      "processor_seconds": 0.002162000000680564,
+      "cumulative_solver_seconds": 0.002162000000680564,
+      "cumulative_processor_seconds": 0.002162000000680564,
+      "peak_memory_bytes": 196476928,
       "expansion_efficiency": null,
       "resource_efficiency": null,
       "decision_reason": "initial_classical_solve"
@@ -97,18 +97,18 @@
     {
       "event": "termination",
       "reason": "no_feasible_expansion",
-      "elapsed_seconds": 0.020716799999718205
+      "elapsed_seconds": 1.340989599999375
     }
   ],
   "resources": {
     "requested_shots": 14000,
     "quantum_submissions": 5,
     "modeled_quantum_seconds": 0.24000000000000002,
-    "measured_solver_seconds": 0.012087499999779538,
-    "allocated_processor_seconds": 0.012087499999779538,
-    "allocated_processor_hours": 3.3576388888276497e-06,
-    "peak_memory_bytes": 196452352,
-    "modeled_completion_seconds": 0.24952860000052168,
+    "measured_solver_seconds": 0.002162000000680564,
+    "allocated_processor_seconds": 0.002162000000680564,
+    "allocated_processor_hours": 6.005555557446011e-07,
+    "peak_memory_bytes": 196476928,
+    "modeled_completion_seconds": 1.570709900000329,
     "classical_solves": 1,
     "best_energy": -1.1372838344885023,
     "termination_reason": "no_feasible_expansion"

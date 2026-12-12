@@ -6,10 +6,13 @@ from dataclasses import dataclass, field
 class SolveResult:
     energy: float
     converged: bool
-    solver_seconds: float
+    solver_seconds: float | None
     processors: int
     peak_memory_bytes: int
     orbital_occupations: object = None
+    worker_wall_seconds: float | None = None
+    status: str = "completed"
+    error: str | None = None
 
 
 @dataclass
@@ -21,6 +24,11 @@ class RunState:
     solve_count: int = 0
     quantum_submissions: int = 0
     total_solver_seconds: float = 0.0
+    total_worker_wall_seconds: float = 0.0
+    total_solver_processor_seconds: float = 0.0
+    total_worker_processor_seconds: float = 0.0
+    # Compatibility alias retained for existing reports; it is the primary
+    # allocated worker cost, not the solver-only cost.
     total_processor_seconds: float = 0.0
     peak_memory_bytes: int = 0
     last_gain_mha: float | None = None
@@ -33,9 +41,21 @@ class RunState:
 
 def observe_solve(state, result, subspace, pool, discovery, config, decision_reason):
     state.solve_count += 1
-    state.total_solver_seconds += result.solver_seconds
-    processor_seconds = result.processors * result.solver_seconds
-    state.total_processor_seconds += processor_seconds
+    solver_seconds = result.solver_seconds
+    worker_wall_seconds = result.worker_wall_seconds
+    if worker_wall_seconds is None:
+        worker_wall_seconds = solver_seconds if solver_seconds is not None else 0.0
+    solver_processor_seconds = (
+        result.processors * solver_seconds if solver_seconds is not None else None
+    )
+    worker_processor_seconds = result.processors * worker_wall_seconds
+    if solver_seconds is not None:
+        state.total_solver_seconds += solver_seconds
+    if solver_processor_seconds is not None:
+        state.total_solver_processor_seconds += solver_processor_seconds
+    state.total_worker_wall_seconds += worker_wall_seconds
+    state.total_worker_processor_seconds += worker_processor_seconds
+    state.total_processor_seconds = state.total_worker_processor_seconds
     state.peak_memory_bytes = max(state.peak_memory_bytes, result.peak_memory_bytes)
     valid = result.converged and math.isfinite(result.energy)
     previous_best = state.best_energy
@@ -61,12 +81,20 @@ def observe_solve(state, result, subspace, pool, discovery, config, decision_rea
         "pool_utilization": subspace.selected_count / pool.unique_valid if pool.unique_valid else None,
         "discovery_rate": discovery.weighted_rate, "energy": result.energy if valid else None,
         "best_energy": state.best_energy, "gain_mha": gain_mha, "converged": valid,
-        "processors": result.processors, "solver_seconds": result.solver_seconds,
-        "processor_seconds": processor_seconds, "cumulative_solver_seconds": state.total_solver_seconds,
-        "cumulative_processor_seconds": state.total_processor_seconds,
+        "processors": result.processors, "solver_seconds": solver_seconds,
+        "worker_wall_seconds": worker_wall_seconds,
+        "solver_processor_seconds": solver_processor_seconds,
+        "worker_processor_seconds": worker_processor_seconds,
+        "processor_seconds": worker_processor_seconds,
+        "cumulative_solver_seconds": state.total_solver_seconds,
+        "cumulative_worker_wall_seconds": state.total_worker_wall_seconds,
+        "cumulative_solver_processor_seconds": state.total_solver_processor_seconds,
+        "cumulative_worker_processor_seconds": state.total_worker_processor_seconds,
         "peak_memory_bytes": result.peak_memory_bytes, "expansion_efficiency": expansion_efficiency,
-        "resource_efficiency": gain_ha / processor_seconds if gain_ha is not None and processor_seconds > 0 else None,
+        "resource_efficiency": gain_ha / worker_processor_seconds if gain_ha is not None and worker_processor_seconds > 0 else None,
         "decision_reason": decision_reason,
+        "status": result.status,
+        "error": result.error,
     }
     state.history.append(entry)
     state.solved_signatures.add(subspace.signature)
@@ -74,6 +102,6 @@ def observe_solve(state, result, subspace, pool, discovery, config, decision_rea
         state.previous_subspace, state.previous_shot_count = subspace, pool.total_shots
     if not valid:
         state.termination_reason = "solver_failure"
-    if result.peak_memory_bytes > config.memory_limit_bytes:
+    if result.status == "memory_limit" or result.peak_memory_bytes > config.memory_limit_bytes:
         state.termination_reason = "memory_limit"
     return entry

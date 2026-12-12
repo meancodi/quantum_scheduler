@@ -9,7 +9,7 @@ try:
     from ..shared.runner import DDSRunner
     from ..shared.sampling import DiscoveryHistory, SamplePool, SampleProvider
     from ..shared.state import RunState, SolveResult, observe_solve
-    from ..shared.subspace import Subspace
+    from ..shared.subspace import Subspace, find_feasible_subspace
 except ImportError:
     from experiments.demand_driven_sampling.source_code.shared.config import DDSConfig
     from experiments.demand_driven_sampling.source_code.shared.decisions import next_batch_size, next_sampling_chunk
@@ -17,7 +17,7 @@ except ImportError:
     from experiments.demand_driven_sampling.source_code.shared.runner import DDSRunner
     from experiments.demand_driven_sampling.source_code.shared.sampling import DiscoveryHistory, SamplePool, SampleProvider
     from experiments.demand_driven_sampling.source_code.shared.state import RunState, SolveResult, observe_solve
-    from experiments.demand_driven_sampling.source_code.shared.subspace import Subspace
+    from experiments.demand_driven_sampling.source_code.shared.subspace import Subspace, find_feasible_subspace
 
 
 class FakeWorker:
@@ -25,7 +25,15 @@ class FakeWorker:
         self.calls = []
 
     def build_subspace(self, pool, requested_batch, previous_subspace=None):
-        selected = tuple(sorted(pool.valid_counts)[:requested_batch])
+        selected = []
+        if previous_subspace is not None:
+            selected.extend(previous_subspace.selected_configurations)
+        for key in sorted(pool.valid_counts):
+            if len(selected) >= requested_batch:
+                break
+            if key not in selected:
+                selected.append(key)
+        selected = tuple(selected)
         return Subspace(selected, selected, (0,)) if selected else None
 
     def memory_feasible(self, subspace):
@@ -37,6 +45,14 @@ class FakeWorker:
 
 
 class DDSRegressionTests(unittest.TestCase):
+    def test_initial_solve_after_initial_shots(self):
+        worker = FakeWorker()
+        runner = DDSRunner(SampleProvider([(i,) for i in range(2000)]), worker, 2000,
+                           DDSConfig(max_iterations=1), is_valid=lambda x: True)
+        state = runner.run()
+        self.assertEqual(state.history[0]["cumulative_shots"], 1000)
+        self.assertEqual(state.history[0]["decision_reason"], "initial_classical_solve")
+
     def test_fixed_batch_growth(self):
         self.assertEqual(next_batch_size(100, 0.0, 1000, DDSConfig(adaptive_batch=False)), 150)
 
@@ -68,6 +84,47 @@ class DDSRegressionTests(unittest.TestCase):
         new = Subspace((), (1, 5, 6), (3, 4))
         self.assertEqual(Subspace((), (1, 2, 3), (4, 5, 6, 7)).dimension, 12)
         self.assertFalse(new.contains(old))
+        self.assertEqual(new.signature_hash, Subspace((), (1, 5, 6), (3, 4)).signature_hash)
+
+    def test_backoff_does_not_shrink_below_previous_subspace(self):
+        pool = SamplePool(lambda x: True)
+        pool.ingest([(i,) for i in range(10)], 10)
+        previous = Subspace(tuple((i,) for i in range(5)), tuple(range(5)), (0,))
+        calls = []
+        def builder(**kwargs):
+            calls.append(kwargs["requested_batch"])
+            k = kwargs["requested_batch"]
+            return Subspace(tuple((i,) for i in range(k)), tuple(range(k)), (0,))
+        candidate = find_feasible_subspace(6, pool, previous, builder, lambda subspace: False)
+        self.assertIsNone(candidate)
+        self.assertTrue(all(call >= previous.selected_count for call in calls))
+
+    def test_existing_pool_expansion_before_shot_exhaustion(self):
+        worker = FakeWorker()
+        runner = DDSRunner(SampleProvider([(i,) for i in range(20)]), worker, 20,
+                           DDSConfig(max_shots=1), is_valid=lambda x: True)
+        runner.pool.ingest([(0,), (1,), (2,), (3,), (4,)], 5)
+        previous = worker.build_subspace(runner.pool, 2)
+        runner.state.previous_subspace = previous
+        runner.state.previous_shot_count = 5
+        runner.state.solved_signatures.add(previous.signature)
+        row = runner.existing_pool_expansion()
+        self.assertIsNotNone(row)
+        self.assertGreater(row["determinant_dimension"], previous.dimension)
+        self.assertEqual(row["decision_reason"], "existing_pool_expansion")
+
+    def test_existing_pool_expansion_before_configuration_exhaustion(self):
+        worker = FakeWorker()
+        runner = DDSRunner(SampleProvider([(i,) for i in range(20)]), worker, 5,
+                           DDSConfig(max_shots=1000), is_valid=lambda x: True)
+        runner.pool.ingest([(0,), (1,), (2,), (3,), (4,)], 5)
+        previous = worker.build_subspace(runner.pool, 2)
+        runner.state.previous_subspace = previous
+        runner.state.previous_shot_count = 5
+        runner.state.solved_signatures.add(previous.signature)
+        row = runner.existing_pool_expansion()
+        self.assertIsNotNone(row)
+        self.assertGreater(row["selected_count"], previous.selected_count)
 
     def test_nonconverged_does_not_update_best_or_reset_stagnation(self):
         pool = SamplePool(lambda x: True); pool.ingest([(0,)], 1)

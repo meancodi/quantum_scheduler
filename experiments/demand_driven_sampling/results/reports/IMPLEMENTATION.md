@@ -43,3 +43,13 @@ venv\Scripts\python.exe -m experiments.demand_driven_sampling.source_code.report
 
 This task does not claim a complete diverse-molecule or full CPU-profile
 campaign. Those measurements remain explicitly pending.
+
+## Numerical subspace correction
+
+The adapter now sends sorted, deduplicated alpha/beta CI strings directly to
+the backward-compatible `solve_explicit_subspace` worker operation. The worker
+validates particle counts, expected dimension, SHA-256 signature and actual
+PySCF thread count before diagonalization. The legacy sample-selecting worker
+operation remains unchanged. Targeted validation is recorded in
+`NUMERICAL_VALIDATION.md`; DDS decisions and the benchmarking campaign were
+not modified or rerun.

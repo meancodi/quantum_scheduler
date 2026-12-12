@@ -1,5 +1,6 @@
 """Isolated numerical worker. Thread environment is set by the supervisor."""
 import argparse
+import hashlib
 import json
 import math
 import time
@@ -8,6 +9,11 @@ import numpy as np
 import ffsim
 from pyscf import gto, scf, cc, ao2mo, fci, lib
 from qiskit_addon_sqd.fermion import solve_sci, batch_to_ci_strings
+
+
+def explicit_signature(alpha_strings, beta_strings):
+    payload = json.dumps([list(alpha_strings), list(beta_strings)], separators=(",", ":"))
+    return hashlib.sha256(payload.encode()).hexdigest()
 
 
 def prepare(task):
@@ -95,8 +101,62 @@ def solve(task):
                 convergence_note='Captured PySCF kernel convergence; earlier measurements may have null')
 
 
+def solve_explicit_subspace(task):
+    post_start = time.perf_counter()
+    data = np.load(task['cache'] + '/runtime.npz')
+    n = int(data['norb']); ne = tuple(map(int, data['nelec']))
+    alpha = tuple(sorted(set(map(int, task['alpha_strings']))))
+    beta = tuple(sorted(set(map(int, task['beta_strings']))))
+    dimension = len(alpha) * len(beta)
+    signature = explicit_signature(alpha, beta)
+    if dimension != int(task['expected_dimension']):
+        raise ValueError('explicit determinant dimension mismatch')
+    if signature != task['expected_signature']:
+        raise ValueError('explicit subspace signature mismatch')
+    if n > 63:
+        raise ValueError('Signed integer CI representation supports at most 63 orbitals')
+    if any(value.bit_count() != ne[1] for value in alpha):
+        raise ValueError('alpha CI strings violate the validated first-spin particle number')
+    if any(value.bit_count() != ne[0] for value in beta):
+        raise ValueError('beta CI strings violate the validated second-spin particle number')
+    a = np.asarray(alpha, dtype=np.int64)
+    b = np.asarray(beta, dtype=np.int64)
+    post_seconds = time.perf_counter() - post_start
+    before = time.process_time(); start = time.perf_counter()
+    original = fci.selected_ci.kernel_fixed_space
+    convergence = []
+    def observed_kernel(solver, *args, **kwargs):
+        answer = original(solver, *args, **kwargs)
+        convergence.append(bool(solver.converged))
+        return answer
+    fci.selected_ci.kernel_fixed_space = observed_kernel
+    try:
+        result = solve_sci((a, b), data['h1'], data['h2'], n, ne, max_cycle=100, tol=1e-9)
+    finally:
+        fci.selected_ci.kernel_fixed_space = original
+    seconds = time.perf_counter() - start; cpu = time.process_time() - before
+    actual_threads = int(lib.num_threads())
+    return {
+        'energy': float(result.energy + data['offset']),
+        'classical_seconds': seconds, 'postprocessing_seconds': post_seconds,
+        'cpu_seconds': cpu, 'processor_seconds': seconds * task['threads'],
+        'utilization_percent': 100 * cpu / seconds if seconds else 0.0,
+        'determinant_dimension': dimension, 'subspace_signature': signature,
+        'actual_pyscf_threads': actual_threads, 'convergence': convergence[0],
+        'occupations': [o.tolist() for o in result.orbital_occupancies],
+        'residual': None, 'convergence_note': 'Explicit determinant strings',
+    }
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(); parser.add_argument('task'); args=parser.parse_args()
     task = json.loads(Path(args.task).read_text()); lib.num_threads(task['threads'])
-    result = prepare(task) if task['operation']=='prepare' else solve(task)
+    if task['operation'] == 'prepare':
+        result = prepare(task)
+    elif task['operation'] == 'solve':
+        result = solve(task)
+    elif task['operation'] == 'solve_explicit_subspace':
+        result = solve_explicit_subspace(task)
+    else:
+        raise ValueError(f"unsupported worker operation: {task['operation']}")
     Path(task['output']).write_text(json.dumps(result, indent=2))

@@ -12,6 +12,7 @@ import sys
 import time
 
 import numpy as np
+import psutil
 from qiskit_addon_sqd.fermion import batch_to_ci_strings
 
 from .state import SolveResult
@@ -39,94 +40,162 @@ class CPUProfileTable:
 
 class WorkerAdapter:
     """Run the existing validated worker with only cumulative revealed shots."""
-    def __init__(self, cache, output_root, seed, memory_limit_bytes, run_tag=None):
+    POLL_INTERVAL_SECONDS = 0.02
+    HOST_MEMORY_RESERVE_BYTES = 512 * 1024**2
+
+    def __init__(self, cache, output_root, seed, memory_limit_bytes, run_tag=None,
+                 timing_repetition_id=None):
         self.cache = Path(cache)
         self.output_root = Path(output_root)
         self.seed = int(seed)
         self.run_tag = run_tag
+        self.timing_repetition_id = timing_repetition_id or "default"
         self.memory_limit_bytes = int(memory_limit_bytes)
         self.work_cache = self.output_root / "cache" / f"{self.cache.name}_{self.seed}"
         self.work_cache.mkdir(parents=True, exist_ok=True)
-        if not (self.work_cache / "runtime.npz").exists():
-            shutil.copy2(self.cache / "runtime.npz", self.work_cache / "runtime.npz")
-        self.data = np.load(self.work_cache / "runtime.npz")
+        source_runtime = self.cache / "runtime.npz"
+        source_fingerprint = hashlib.sha256(source_runtime.read_bytes()).hexdigest()
+        work_runtime = self.work_cache / "runtime.npz"
+        if (not work_runtime.exists()
+                or hashlib.sha256(work_runtime.read_bytes()).hexdigest() != source_fingerprint):
+            shutil.copy2(source_runtime, work_runtime)
+        self.data = np.load(work_runtime)
+        self.hamiltonian_fingerprint = source_fingerprint
+        self.worker_source = Path(__file__).resolve().parents[3] / "chemistry_marginal_progress" / "source_code" / "validated" / "worker.py"
+        self.worker_source_hash = hashlib.sha256(self.worker_source.read_bytes()).hexdigest()
         self.n = int(self.data["norb"])
         self.ne = tuple(map(int, self.data["nelec"]))
         self.last_status = None
+        self.last_preflight_reason = None
 
     def build_subspace(self, pool, requested_batch, previous_subspace=None):
-        rows = sorted(pool.valid_counts.items(), key=lambda pair: (-pair[1], list(pool.valid_counts).index(pair[0])))
-        selected = tuple(key for key, _ in rows[:int(requested_batch)])
+        k = min(int(requested_batch), pool.unique_valid)
+        if k <= 0:
+            return None
+        ranked = sorted(pool.valid_counts.items(), key=lambda pair: (-pair[1], pair[0]))
+        selected = []
+        seen = set()
+        if previous_subspace is not None:
+            for key in previous_subspace.selected_configurations:
+                if key not in pool.valid_counts:
+                    raise RuntimeError("Missing previous sample")
+                if key not in seen:
+                    selected.append(key)
+                    seen.add(key)
+        if len(selected) > k:
+            return None
+        for key, count in ranked:
+            if len(selected) >= k:
+                break
+            if key not in seen:
+                selected.append(key)
+                seen.add(key)
         if not selected:
             return None
         bits = np.asarray(selected, dtype=bool)
         alpha, beta = batch_to_ci_strings(bits, self.n)
-        alpha = tuple(sorted(set(map(int, alpha))))
-        beta = tuple(sorted(set(map(int, beta))))
-        return Subspace(selected, alpha, beta)
+        return Subspace(tuple(selected), tuple(sorted(set(map(int, alpha)))), tuple(sorted(set(map(int, beta)))))
 
     def memory_feasible(self, subspace):
         estimate = 16 * subspace.dimension * 8 + 512 * 1024**2
-        return estimate <= self.memory_limit_bytes and psutil_available(self.memory_limit_bytes)
+        if estimate > self.memory_limit_bytes:
+            self.last_preflight_reason = (
+                f"estimated working set {estimate} exceeds limit {self.memory_limit_bytes}"
+            )
+            return False
+        available = psutil.virtual_memory().available
+        if available < self.HOST_MEMORY_RESERVE_BYTES:
+            self.last_preflight_reason = (
+                f"host available memory {available} below reserve "
+                f"{self.HOST_MEMORY_RESERVE_BYTES}"
+            )
+            return False
+        self.last_preflight_reason = None
+        return True
 
-    def solve(self, subspace, processors, pool):
-        # The validated worker consumes the exact cumulative prefix.  Writing
-        # this cache is an execution-side action; the controller receives no
-        # access to the unrevealed provider stream.
-        prefix = np.asarray(list(pool.valid_counts.elements()) if False else list(pool.counts.elements()), dtype=bool)
-        sample_path = self.work_cache / f"samples_{self.seed}.npy"
-        np.save(sample_path, prefix)
+    def solve(self, subspace, processors, pool=None):
         task = {
-            "operation": "solve", "name": self.cache.name, "cache": str(self.work_cache),
-            "seed": self.seed, "shots": int(pool.total_shots), "batch": int(subspace.selected_count),
+            "operation": "solve_explicit_subspace", "protocol_version": "explicit_subspace_v1",
+            "name": self.cache.name, "cache": str(self.work_cache),
+            "alpha_strings": list(subspace.alpha_strings), "beta_strings": list(subspace.beta_strings),
+            "expected_dimension": int(subspace.dimension), "expected_signature": subspace.signature_hash,
             "threads": int(processors), "memory_limit_bytes": self.memory_limit_bytes,
+            "solver_settings": {"max_cycle": 100, "tol": 1e-9},
+            "run_identifier": str(self.run_tag or "default"),
+            "timing_repetition_identifier": str(self.timing_repetition_id),
         }
         if self.run_tag is not None:
             task["profile_tag"] = str(self.run_tag)
         status = self._execute(task)
         self.last_status = status
         if status["status"] != "completed":
-            return SolveResult(float("nan"), False, float(status.get("wall_seconds", 0.0)), processors,
-                               int(status.get("aggregate_peak_rss_bytes", 0)))
+            return SolveResult(float("nan"), False, None, processors,
+                               int(status.get("aggregate_peak_rss_bytes", 0)),
+                               worker_wall_seconds=float(status.get("wall_seconds", 0.0)),
+                               status=str(status["status"]), error=status.get("error") or status.get("memory_termination_reason"))
         m = status["measurement"]
+        assert m["determinant_dimension"] == subspace.dimension
+        assert m["subspace_signature"] == subspace.signature_hash
+        assert m["actual_pyscf_threads"] == processors
         return SolveResult(float(m["energy"]), bool(m.get("convergence", False)),
                            float(m["classical_seconds"]), int(processors),
-                           int(status.get("aggregate_peak_rss_bytes", 0)), m.get("occupations"))
+                           int(status.get("aggregate_peak_rss_bytes", 0)), m.get("occupations"),
+                           worker_wall_seconds=float(status.get("wall_seconds", 0.0)),
+                           status="completed")
 
     def _execute(self, task):
-        key = hashlib.sha256(json.dumps(task, sort_keys=True).encode()).hexdigest()[:16]
+        identity = self._cache_identity(task)
+        key = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:16]
         directory = self.output_root / "raw" / key
         directory.mkdir(parents=True, exist_ok=True)
         status_path = directory / "status.json"
         if status_path.exists():
             saved = json.loads(status_path.read_text())
-            measurement = directory / "measurement.json"
-            if saved.get("status") != "completed" and measurement.exists():
-                saved["status"] = "completed"
-                saved["measurement"] = json.loads(measurement.read_text())
-                status_path.write_text(json.dumps(saved, indent=2))
-            return saved
-        task = dict(task, output=str(directory / "measurement.json"))
+            if saved.get("status") == "completed" and saved.get("task", {}).get("cache_identity") == identity:
+                measurement = saved.get("measurement")
+                if measurement is None and (directory / "measurement.json").exists():
+                    measurement = json.loads((directory / "measurement.json").read_text())
+                if self._measurement_matches(measurement, task):
+                    saved["measurement"] = measurement
+                    return saved
+                # Do not reuse an artifact whose identity is inconsistent.
+                directory = self.output_root / "raw" / f"{key}-invalidated-{time.time_ns()}"
+                directory.mkdir(parents=True, exist_ok=True)
+            else:
+                # A failed attempt is an attempt, even when a stale measurement
+                # file happens to be present beside it.
+                return saved
+        task = dict(task, output=str(directory / "measurement.json"), cache_identity=identity)
         (directory / "task.json").write_text(json.dumps(task, indent=2))
-        worker = Path(__file__).resolve().parents[3] / "chemistry_marginal_progress" / "source_code" / "validated" / "worker.py"
         env = dict(os.environ)
         for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
             env[name] = str(task["threads"])
         start = time.perf_counter()
-        proc = subprocess.Popen([sys.executable, str(worker), str(directory / "task.json")], env=env,
-                                stdout=(directory / "worker.log").open("w"), stderr=subprocess.STDOUT)
+        log_handle = (directory / "worker.log").open("w")
+        proc = subprocess.Popen([sys.executable, str(self.worker_source), str(directory / "task.json")], env=env,
+                                stdout=log_handle, stderr=subprocess.STDOUT)
         peak = 0
-        # Polling uses psutil when present, with a conservative process RSS.
+        memory_limited = False
+        memory_termination_reason = None
+        # The monitor includes this controller process and the worker tree.
         try:
-            import psutil
             root = psutil.Process(proc.pid)
             while proc.poll() is None:
                 try:
-                    members = [root] + root.children(recursive=True)
-                    peak = max(peak, sum(p.memory_info().rss for p in members if p.is_running()))
+                    members = [psutil.Process(os.getpid()), root] + root.children(recursive=True)
+                    unique = {p.pid: p for p in members}
+                    peak = max(peak, sum(p.memory_info().rss for p in unique.values() if p.is_running()))
                 except psutil.NoSuchProcess:
+                    # The process may have exited between poll() and the RSS
+                    # query. Always wait below before classifying the result.
                     break
                 if peak > self.memory_limit_bytes:
+                    memory_limited = True
+                    memory_termination_reason = "process_tree_rss_exceeded_experiment_limit"
+                elif psutil.virtual_memory().available < self.HOST_MEMORY_RESERVE_BYTES:
+                    memory_limited = True
+                    memory_termination_reason = "host_available_memory_below_reserve"
+                if memory_limited:
                     for child in root.children(recursive=True):
                         try:
                             child.kill()
@@ -136,21 +205,21 @@ class WorkerAdapter:
                         root.kill()
                     except psutil.NoSuchProcess:
                         pass
-                    proc.wait()
-                    result = {"status": "memory_limit"}
                     break
-                time.sleep(.02)
-            else:
-                result = {"status": "completed" if proc.returncode == 0 else "failed"}
-            if "result" not in locals():
-                result = {"status": "completed" if proc.returncode == 0 else "failed"}
-            if proc.returncode == 0 and (directory / "measurement.json").exists():
-                result = {"status": "completed"}
+                time.sleep(self.POLL_INTERVAL_SECONDS)
+            proc.wait()
+            result = {"status": "memory_limit" if memory_limited else ("completed" if proc.returncode == 0 else "failed"),
+                      "exit_code": proc.returncode,
+                      "memory_termination_reason": memory_termination_reason,
+                      "memory_poll_interval_seconds": self.POLL_INTERVAL_SECONDS,
+                      "host_memory_reserve_bytes": self.HOST_MEMORY_RESERVE_BYTES}
         except Exception as exc:
             if proc.poll() is None:
                 proc.kill()
             proc.wait()
             result = {"status": "failed", "error": repr(exc)}
+        finally:
+            log_handle.close()
         result.update(task=task, wall_seconds=time.perf_counter() - start,
                       aggregate_peak_rss_bytes=peak, output=str(directory))
         if result["status"] == "completed":
@@ -158,10 +227,28 @@ class WorkerAdapter:
         status_path.write_text(json.dumps(result, indent=2))
         return result
 
+    def _cache_identity(self, task):
+        return {
+            "hamiltonian_fingerprint": self.hamiltonian_fingerprint,
+            "subspace_signature": task.get("expected_signature"),
+            "processors": int(task["threads"]),
+            "solver_settings": task.get("solver_settings", {}),
+            "worker_source_hash": self.worker_source_hash,
+            "run_identifier": task.get("run_identifier", str(self.run_tag or "default")),
+            "timing_repetition_identifier": task.get("timing_repetition_identifier", str(self.timing_repetition_id)),
+            "protocol_version": task.get("protocol_version"),
+        }
 
-def psutil_available(limit):
-    try:
-        import psutil
-        return psutil.virtual_memory().available >= min(512 * 1024**2, limit // 16)
-    except ImportError:
-        return True
+    @staticmethod
+    def _measurement_matches(measurement, task):
+        if not isinstance(measurement, dict):
+            return False
+        # The original sample-selecting protocol has no explicit-space
+        # identity fields; preserve its backward-compatible resume behavior.
+        if "expected_dimension" not in task:
+            return True
+        return (
+            measurement.get("determinant_dimension") == int(task["expected_dimension"])
+            and measurement.get("subspace_signature") == task["expected_signature"]
+            and measurement.get("actual_pyscf_threads") == int(task["threads"])
+        )

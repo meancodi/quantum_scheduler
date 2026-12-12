@@ -7,7 +7,7 @@ from .config import DDSConfig
 from .cpu_profile import choose_processors
 from .decisions import next_batch_size, next_sampling_chunk, target_unique
 from .sampling import DiscoveryHistory, SamplePool, SampleProvider
-from .state import RunState, observe_solve
+from .state import RunState, SolveResult, observe_solve
 from .subspace import find_feasible_subspace
 
 
@@ -27,6 +27,8 @@ class DDSRunner:
         self.events = []
         self.selection_seconds = 0.0
         self.controller_seconds = 0.0
+        self.sample_ingestion_seconds = 0.0
+        self.other_execution_seconds = 0.0
 
     @property
     def remaining_shots(self):
@@ -41,8 +43,10 @@ class DDSRunner:
         if n <= 0:
             return None
         samples = self.provider.request(n)
+        ingestion_started = time.perf_counter()
         observation = self.pool.ingest(samples, n)
         self.discovery.update(observation)
+        self.sample_ingestion_seconds += time.perf_counter() - ingestion_started
         self.state.quantum_submissions += 1
         self.events.append({"event": "sampling", "reason": reason, **vars(observation)})
         return observation
@@ -51,7 +55,9 @@ class DDSRunner:
         target = target_unique(requested_batch, self.theoretical_configurations, self.config.alpha)
         while self.pool.unique_valid < target and self.remaining_shots > 0 and not self.discovery.saturated:
             shortage = target - self.pool.unique_valid
+            started = time.perf_counter()
             n = next_sampling_chunk(shortage, self.discovery.weighted_rate, self.remaining_shots, self.config)
+            self.controller_seconds += time.perf_counter() - started
             if n <= 0:
                 break
             self.sample(n, "insufficient_sample_pool")
@@ -61,6 +67,10 @@ class DDSRunner:
         candidate = find_feasible_subspace(requested_batch, self.pool, self.state.previous_subspace,
                                            self.worker.build_subspace, self.worker.memory_feasible)
         self.selection_seconds += time.perf_counter() - started
+        if candidate is None and getattr(self.worker, "last_preflight_reason", None):
+            self.events.append({"event": "subspace_preflight_rejected",
+                                "reason": self.worker.last_preflight_reason,
+                                "requested_batch": int(requested_batch)})
         return candidate
 
     def is_new_subspace(self, candidate):
@@ -75,17 +85,65 @@ class DDSRunner:
             return None
         processors = 1 if initial else choose_processors(candidate.dimension, self.cpu_profile,
                                                          self.available_processors, self.config)
-        started = time.perf_counter()
         try:
             result = self.worker.solve(candidate, processors, self.pool)
         except Exception as exc:
             self.events.append({"event": "solve_failed", "reason": repr(exc),
                                 "dimension": candidate.dimension, "processors": processors})
-            self.state.termination_reason = "solver_failure"
-            return None
-        self.controller_seconds += time.perf_counter() - started - result.solver_seconds
+            # Preserve the attempted execution in the same accounting path as
+            # subprocess-reported failures. Solver time is unavailable, while
+            # the worker wall time is zero only because no worker result was
+            # returned to the controller.
+            failed = SolveResult(float("nan"), False, None, processors, 0,
+                                 worker_wall_seconds=0.0, status="failed",
+                                 error=repr(exc))
+            return observe_solve(self.state, failed, candidate, self.pool,
+                                 self.discovery, self.config, reason)
         return observe_solve(self.state, result, candidate, self.pool, self.discovery,
                              self.config, reason)
+
+    def existing_pool_expansion(self):
+        """Try bounded expansions before exhaustion is declared."""
+        previous = self.state.previous_subspace
+        if previous is None:
+            return None
+        current = previous.selected_count
+        requested_counts = [
+            current + 1,
+            math.ceil(current * 1.25),
+            math.ceil(current * 1.5),
+            math.ceil(current * 2),
+            self.pool.unique_valid,
+        ]
+        tried = set()
+        for requested in requested_counts:
+            requested = min(int(requested), self.pool.unique_valid)
+            if requested <= current or requested in tried:
+                continue
+            tried.add(requested)
+            candidate = self.build_candidate(requested)
+            if candidate is None:
+                self.events.append({"event": "existing_pool_expansion_skipped",
+                                    "requested_batch": requested,
+                                    "reason": "no_feasible_candidate"})
+                continue
+            if not candidate.contains(previous) or candidate.dimension <= previous.dimension:
+                self.events.append({"event": "existing_pool_expansion_skipped",
+                                    "requested_batch": requested,
+                                    "reason": "not_a_larger_nested_subspace",
+                                    "dimension": candidate.dimension})
+                continue
+            if not self.is_new_subspace(candidate):
+                self.events.append({"event": "existing_pool_expansion_skipped",
+                                    "requested_batch": requested,
+                                    "reason": "already_solved_signature"})
+                continue
+            self.state.requested_batch = requested
+            row = self.solve_candidate(candidate, "existing_pool_expansion")
+            if row is not None:
+                return row
+            return None
+        return None
 
     def diagnostic_probes(self):
         before = self.state.best_energy
@@ -93,6 +151,8 @@ class DDSRunner:
             self.state.termination_reason = "solver_failure"
             return False
         results = []
+        existing_executed = False
+        fresh_executed = False
         current = self.state.previous_subspace.selected_count
         probe_batch = min(self.pool.unique_valid, max(current + 1, math.ceil(current * 1.25)))
         candidate = self.build_candidate(probe_batch)
@@ -101,6 +161,7 @@ class DDSRunner:
             row = self.solve_candidate(candidate, "diagnostic_existing_pool")
             if row is not None:
                 results.append(row)
+                existing_executed = True
         else:
             self.events.append({"event": "probe_skipped", "probe": "existing_pool", "reason": "no_new_feasible_subspace"})
         if self.state.termination_reason:
@@ -109,6 +170,9 @@ class DDSRunner:
             self.state.stagnation_count = 0
             self.events.append({"event": "probe_resume", "reason": "existing_pool_improvement"})
             return True
+        # The existing-pool solve may have changed the selected count. Use it
+        # for the fresh diagnostic rather than the pre-probe count.
+        current = self.state.previous_subspace.selected_count
         if self.remaining_shots > 0 and self.remaining_solves > 0 and self.pool.unique_valid < self.theoretical_configurations:
             self.sample(self.config.diagnostic_shots, "diagnostic_fresh_sampling")
             probe_batch = min(self.pool.unique_valid, max(current + 1, math.ceil(current * 1.25)))
@@ -118,6 +182,7 @@ class DDSRunner:
                 row = self.solve_candidate(candidate, "diagnostic_fresh_pool")
                 if row is not None:
                     results.append(row)
+                    fresh_executed = True
             else:
                 self.events.append({"event": "probe_skipped", "probe": "fresh_pool", "reason": "no_new_feasible_subspace"})
         if self.state.termination_reason:
@@ -126,7 +191,7 @@ class DDSRunner:
         if improvement >= self.config.negligible_progress_mha:
             self.state.stagnation_count = 0
             return True
-        if len(results) == 2 and all(row["converged"] for row in results):
+        if existing_executed and fresh_executed and len(results) == 2 and all(row["converged"] for row in results):
             self.state.termination_reason = "estimated_convergence"
         elif self.remaining_solves <= 0:
             self.state.termination_reason = "iteration_budget_exhausted"
@@ -141,8 +206,10 @@ class DDSRunner:
     def run(self):
         started = time.perf_counter()
         self.sample(self.config.initial_shots, "initial_sampling")
-        self.fill_pool(self.state.requested_batch)
         candidate = self.build_candidate(self.state.requested_batch)
+        if candidate is None:
+            self.fill_pool(self.state.requested_batch)
+            candidate = self.build_candidate(self.state.requested_batch)
         if candidate is None:
             self.state.termination_reason = "no_feasible_expansion"
             return self.state
@@ -156,11 +223,16 @@ class DDSRunner:
                     break
                 continue
             current = self.state.previous_subspace.selected_count if self.state.previous_subspace else self.state.requested_batch
+            decision_started = time.perf_counter()
             self.state.requested_batch = next_batch_size(current, self.state.last_gain_mha,
                                                          self.theoretical_configurations, self.config)
+            self.controller_seconds += time.perf_counter() - decision_started
             self.fill_pool(self.state.requested_batch)
             candidate = self.build_candidate(self.state.requested_batch)
             if not self.is_new_subspace(candidate):
+                if self.pool.unique_valid >= self.theoretical_configurations or self.remaining_shots <= 0:
+                    if self.existing_pool_expansion() is not None:
+                        continue
                 if self.pool.unique_valid >= self.theoretical_configurations:
                     self.state.termination_reason = "configuration_space_exhausted"
                     break

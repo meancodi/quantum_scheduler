@@ -50,7 +50,7 @@ def cache_for(name):
 
 def run_one(name, variant, seed=7):
     cache = cache_for(name)
-    stream = np.load(cache / f"samples_{seed}.npy")
+    stream = np.load(cache / f"samples_{seed}.npy", mmap_mode="r")
     runtime = np.load(cache / "runtime.npz")
     n = int(runtime["norb"]); na, nb = map(int, runtime["nelec"])
     theoretical = math.comb(n, na) * math.comb(n, nb)
@@ -62,6 +62,7 @@ def run_one(name, variant, seed=7):
     state = runner.run()
     resources = calculate_resources(state, runner.pool.total_shots, 10e-6, .02,
                                     runner.selection_seconds, runner.controller_seconds,
+                                    sample_ingestion_seconds=runner.sample_ingestion_seconds,
                                     other_execution_seconds=0.0)
     record = {"name": name, "variant": variant, "seed": seed, "history": state.history,
               "events": runner.events, "resources": resources,
