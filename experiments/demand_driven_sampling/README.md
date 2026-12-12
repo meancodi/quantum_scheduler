@@ -30,3 +30,12 @@ seeds, separate evaluation references, and frozen-core frontier active spaces fo
 large basis combinations. Results are in `results/reports/DDS_WORKLOAD_SUMMARY.md`
 and `DDS_WORKLOAD_VALIDATION.md`; raw checkpoints are under
 `results/raw/preparation_suite/checkpoints`.
+
+Run standalone SQD characterization, without DDS policy execution:
+
+```powershell
+venv\Scripts\python.exe -m experiments.demand_driven_sampling.source_code.characterize_sqd_workloads --phase all
+```
+
+Sampling and classical records are saved under `results/reports`; numerical attempt
+artifacts are under `results/raw/characterization_classical`.
