@@ -1,0 +1,3 @@
+# Benchmark execution
+
+The focused benchmark completed with 120 primary records for four selected workloads and three seeds. It used the primary 10 microsecond/20 millisecond quantum-cost scenario and skipped fresh sensitivity runs. Historical DDS records and completed compatible baseline records were reused after identity validation; missing baseline cases executed fresh numerical workers. This is a focused, hypothesis-driven comparison, not a comprehensive evaluation. See `raw/benchmark/PROGRESS.md`, `processed/complete_metrics.json`, and `processed/accuracy_matched_comparisons.json`.

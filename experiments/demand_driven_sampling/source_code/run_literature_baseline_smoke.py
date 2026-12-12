@@ -35,8 +35,8 @@ def run_one(workload, policy_type):
     is_valid = lambda sample: sum(sample[:n]) == nb and sum(sample[n:]) == na
     config = DDSConfig(max_shots=10000, max_iterations=4, initial_shots=1000,
                        initial_batch=100, min_chunk=500, max_chunk=5000)
-    tag = f"baseline_smoke_{policy_type.__name__}_{workload}_{SEED}"
-    worker = WorkerAdapter(cache, ROOT / "raw" / "worker_smoke" / policy_type.__name__,
+    tag = f"baseline_smoke_tuned_{policy_type.__name__}_{workload}_{SEED}"
+    worker = WorkerAdapter(cache, ROOT / "raw" / "worker_smoke_tuned" / policy_type.__name__,
                            SEED, config.memory_limit_bytes, run_tag=tag)
     runner = policy_type(SampleProvider(stream), worker, theoretical, config,
                          is_valid=is_valid, available_processors=16)
@@ -60,7 +60,7 @@ def run_one(workload, policy_type):
 def main():
     rows = [run_one(workload, policy)
             for workload in WORKLOADS for policy in POLICIES]
-    path = ROOT / "raw" / "baseline_smoke.json"
+    path = ROOT / "raw" / "baseline_smoke_tuned.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(rows, indent=2, allow_nan=False))
     print(json.dumps({"smoke_runs": len(rows),

@@ -1,0 +1,959 @@
+{
+  "experiment": "focused_baseline_benchmark_v1",
+  "scope": "hypothesis-driven selected workload benchmark",
+  "workloads": [
+    "hf_sto",
+    "n2_stretched_sto",
+    "c2h2_sto",
+    "h12_sto"
+  ],
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "strategies": [
+    "tuned_fixed_allocation",
+    "stage_balanced_allocation",
+    "cpu_adaptive_fixed_sampling",
+    "qonductor_inspired_allocation",
+    "ibm_sqd_workflow_inspired",
+    "pollux_progress_inspired",
+    "dds_basic",
+    "dds_sampling",
+    "dds_batch",
+    "dds_full"
+  ],
+  "primary_expected": 120,
+  "compatible_historical_expected": 84,
+  "staged_completed_records": 102,
+  "staged_historical_strategy_records": 84,
+  "staged_new_baseline_records": 18,
+  "remaining_primary_records": 18,
+  "hashes": {
+    "policy_hash": "d61b218ffd273389af8f9d900a4f1edbfce37682e18a5cbd2822626d834183d1",
+    "worker_source_hash": "4798a1e89e47cc7c640fa5cfb042e48f506297ec93680f43c27e63a96ecaf0be",
+    "manifest_hash": "2bf7b9a784c79704ed7211cd2d555786c1670ef60bf0b250acc1c0f50b17ebb2"
+  },
+  "preserved_broad_checkpoint_root": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark",
+  "staged_records": [
+    {
+      "key": [
+        "c2h2_sto",
+        7,
+        "cpu_adaptive_fixed_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\e0a59d205c8448c65b83.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\e0a59d205c8448c65b83.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        7,
+        "dds_basic"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\cab2ff1cc5bef79a1d96.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\cab2ff1cc5bef79a1d96.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        7,
+        "dds_batch"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\da9997f5bbe180a0a14a.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\da9997f5bbe180a0a14a.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        7,
+        "dds_full"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\80bc38b8a84746977ff1.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\80bc38b8a84746977ff1.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        7,
+        "dds_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\525926c6346a1c1a037c.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\525926c6346a1c1a037c.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        7,
+        "stage_balanced_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\7d02755b736e2e441d2d.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\7d02755b736e2e441d2d.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        7,
+        "tuned_fixed_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\14ff2b8252d791dda3c7.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\14ff2b8252d791dda3c7.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        11,
+        "cpu_adaptive_fixed_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\6e7b59c9c70efc8eb614.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\6e7b59c9c70efc8eb614.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        11,
+        "dds_basic"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\ce2c25418c0afa098267.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\ce2c25418c0afa098267.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        11,
+        "dds_batch"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\d1652b266a2d200a0267.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\d1652b266a2d200a0267.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        11,
+        "dds_full"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\8253f0465d4c99094bdb.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\8253f0465d4c99094bdb.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        11,
+        "dds_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\c499c94160c907eb07cc.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\c499c94160c907eb07cc.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        11,
+        "stage_balanced_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\7f12ed54b8920dd3807c.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\7f12ed54b8920dd3807c.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        11,
+        "tuned_fixed_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\4d0388254d5f14d1d944.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\4d0388254d5f14d1d944.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        19,
+        "cpu_adaptive_fixed_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\b5972dcbe8addfb13a09.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\b5972dcbe8addfb13a09.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        19,
+        "dds_basic"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\ce09b4d607bd71165ff9.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\ce09b4d607bd71165ff9.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        19,
+        "dds_batch"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\1d2eeeabd40fd82e5bc9.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\1d2eeeabd40fd82e5bc9.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        19,
+        "dds_full"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\26bef87797e85a9e2a7d.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\26bef87797e85a9e2a7d.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        19,
+        "dds_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\6c46390d2aa187b83b19.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\6c46390d2aa187b83b19.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        19,
+        "stage_balanced_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\521dc01ba569ea7758a4.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\521dc01ba569ea7758a4.json"
+    },
+    {
+      "key": [
+        "c2h2_sto",
+        19,
+        "tuned_fixed_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\4cec79c993cd117a70c6.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\4cec79c993cd117a70c6.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        7,
+        "cpu_adaptive_fixed_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\c6dcf914d2ac30629e1e.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\c6dcf914d2ac30629e1e.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        7,
+        "dds_basic"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\0ab806ec41bc2d713d28.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\0ab806ec41bc2d713d28.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        7,
+        "dds_batch"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\b28603e557c86c9b06f8.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\b28603e557c86c9b06f8.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        7,
+        "dds_full"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\fe1015d63d030b343abf.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\fe1015d63d030b343abf.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        7,
+        "dds_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\b2c355f8a44ab9709bfd.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\b2c355f8a44ab9709bfd.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        7,
+        "stage_balanced_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\e6f55659e9fa31660671.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\e6f55659e9fa31660671.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        7,
+        "tuned_fixed_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\36b2edc76ea11ba48cd5.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\36b2edc76ea11ba48cd5.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        11,
+        "cpu_adaptive_fixed_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\b13aeda45e67af6ac427.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\b13aeda45e67af6ac427.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        11,
+        "dds_basic"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\c4563453eaf5b773b7d0.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\c4563453eaf5b773b7d0.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        11,
+        "dds_batch"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\e48fbb67bf4bad682849.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\e48fbb67bf4bad682849.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        11,
+        "dds_full"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\a6124ca2d88af01d522a.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\a6124ca2d88af01d522a.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        11,
+        "dds_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\81fa3950358b3f357e1c.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\81fa3950358b3f357e1c.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        11,
+        "stage_balanced_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\a6a962fbdb8d584aacd8.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\a6a962fbdb8d584aacd8.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        11,
+        "tuned_fixed_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\6cc6d6abc9440ffca96b.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\6cc6d6abc9440ffca96b.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        19,
+        "cpu_adaptive_fixed_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\4c7d9b3ccd09b283c05f.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\4c7d9b3ccd09b283c05f.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        19,
+        "dds_basic"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\7aadceffb571cced30ac.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\7aadceffb571cced30ac.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        19,
+        "dds_batch"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\6b1de2319959f565db45.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\6b1de2319959f565db45.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        19,
+        "dds_full"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\d40eacc6a8c475ae66ad.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\d40eacc6a8c475ae66ad.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        19,
+        "dds_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\5853b6cd9629b29c60c0.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\5853b6cd9629b29c60c0.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        19,
+        "stage_balanced_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\21abaaee9a4e0d33184a.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\21abaaee9a4e0d33184a.json"
+    },
+    {
+      "key": [
+        "h12_sto",
+        19,
+        "tuned_fixed_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\03f6e17cff334ed97d88.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\03f6e17cff334ed97d88.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        7,
+        "cpu_adaptive_fixed_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\e556031efca07743d3bc.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\e556031efca07743d3bc.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        7,
+        "dds_basic"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\e306bdecee98382d375d.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\e306bdecee98382d375d.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        7,
+        "dds_batch"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\f5b695c4b89e32cae4fa.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\f5b695c4b89e32cae4fa.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        7,
+        "dds_full"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\355ce08c53ca854d7c58.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\355ce08c53ca854d7c58.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        7,
+        "dds_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\90a97f297d4e4e351fcb.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\90a97f297d4e4e351fcb.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        7,
+        "ibm_sqd_workflow_inspired"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\a29e24ddf238e18a7a75.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\a29e24ddf238e18a7a75.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        7,
+        "pollux_progress_inspired"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\2e475da474cbeeebaf18.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\2e475da474cbeeebaf18.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        7,
+        "qonductor_inspired_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\da26de45c7df9e1703eb.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\da26de45c7df9e1703eb.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        7,
+        "stage_balanced_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\354a6c88dca3b8d73d58.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\354a6c88dca3b8d73d58.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        7,
+        "tuned_fixed_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\981d7ba91fa59772c3c0.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\981d7ba91fa59772c3c0.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        11,
+        "cpu_adaptive_fixed_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\39893926915fd2fd19f5.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\39893926915fd2fd19f5.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        11,
+        "dds_basic"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\b242821512377357ee6d.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\b242821512377357ee6d.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        11,
+        "dds_batch"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\da1dd8cbc64a5d4337a1.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\da1dd8cbc64a5d4337a1.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        11,
+        "dds_full"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\71b246d5c098cd64c055.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\71b246d5c098cd64c055.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        11,
+        "dds_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\b9d0869b06e07bbe6255.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\b9d0869b06e07bbe6255.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        11,
+        "ibm_sqd_workflow_inspired"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\c18c93f527ed95556f31.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\c18c93f527ed95556f31.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        11,
+        "pollux_progress_inspired"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\f43f9edf6a4c5a81c584.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\f43f9edf6a4c5a81c584.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        11,
+        "qonductor_inspired_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\92a8d689e52578a7f584.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\92a8d689e52578a7f584.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        11,
+        "stage_balanced_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\fbb621bcc6a50fee895d.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\fbb621bcc6a50fee895d.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        11,
+        "tuned_fixed_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\f214e8898c382bf7accf.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\f214e8898c382bf7accf.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        19,
+        "cpu_adaptive_fixed_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\9e67766fad33639d3fad.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\9e67766fad33639d3fad.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        19,
+        "dds_basic"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\d35e0fa549e2ebe29b37.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\d35e0fa549e2ebe29b37.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        19,
+        "dds_batch"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\c249a6bcdd4a33c20ecb.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\c249a6bcdd4a33c20ecb.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        19,
+        "dds_full"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\8bb38c24c1c915577bae.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\8bb38c24c1c915577bae.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        19,
+        "dds_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\15386aaad669ad99ba77.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\15386aaad669ad99ba77.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        19,
+        "ibm_sqd_workflow_inspired"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\6059ac636f19b65626dc.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\6059ac636f19b65626dc.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        19,
+        "pollux_progress_inspired"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\0202d79e5a72a7ae5cc2.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\0202d79e5a72a7ae5cc2.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        19,
+        "qonductor_inspired_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\f619dce9aa7330252605.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\f619dce9aa7330252605.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        19,
+        "stage_balanced_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\011d07cd825712aa5775.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\011d07cd825712aa5775.json"
+    },
+    {
+      "key": [
+        "hf_sto",
+        19,
+        "tuned_fixed_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\a011a1ff9a3a17db7726.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\a011a1ff9a3a17db7726.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        7,
+        "cpu_adaptive_fixed_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\a2999d433a11bd0464f5.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\a2999d433a11bd0464f5.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        7,
+        "dds_basic"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\8c71521ada075c9a6439.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\8c71521ada075c9a6439.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        7,
+        "dds_batch"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\45b507270d072a0466aa.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\45b507270d072a0466aa.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        7,
+        "dds_full"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\de7882adf3cf962e3a4c.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\de7882adf3cf962e3a4c.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        7,
+        "dds_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\d4c6f80f4d8423139551.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\d4c6f80f4d8423139551.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        7,
+        "ibm_sqd_workflow_inspired"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\c54be7e04fbfdfb4df2b.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\c54be7e04fbfdfb4df2b.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        7,
+        "pollux_progress_inspired"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\ae3b05a95be49a5f3551.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\ae3b05a95be49a5f3551.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        7,
+        "qonductor_inspired_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\b6bfadbe45af24bf8f1c.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\b6bfadbe45af24bf8f1c.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        7,
+        "stage_balanced_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\ff5bfbc68af55d9c45f1.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\ff5bfbc68af55d9c45f1.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        7,
+        "tuned_fixed_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\81b4a4800324729475a9.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\81b4a4800324729475a9.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        11,
+        "cpu_adaptive_fixed_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\997d50b9a183635aa331.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\997d50b9a183635aa331.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        11,
+        "dds_basic"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\954b2c77bb5c4c39a9cb.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\954b2c77bb5c4c39a9cb.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        11,
+        "dds_batch"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\dc1bb6aef88cce2013e9.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\dc1bb6aef88cce2013e9.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        11,
+        "dds_full"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\d4b4f5e43bf8148e55d2.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\d4b4f5e43bf8148e55d2.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        11,
+        "dds_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\f0622d01dd6070f7c880.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\f0622d01dd6070f7c880.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        11,
+        "ibm_sqd_workflow_inspired"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\ab1a0d34d417f9f21463.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\ab1a0d34d417f9f21463.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        11,
+        "pollux_progress_inspired"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\8cb754f483648302062e.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\8cb754f483648302062e.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        11,
+        "qonductor_inspired_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\a8d685f7ebf88d9bb7e2.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\a8d685f7ebf88d9bb7e2.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        11,
+        "stage_balanced_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\944ca107df5d016604c3.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\944ca107df5d016604c3.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        11,
+        "tuned_fixed_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\786d134d33245d31f757.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\786d134d33245d31f757.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        19,
+        "cpu_adaptive_fixed_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\ff07d7e43520b318717f.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\ff07d7e43520b318717f.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        19,
+        "dds_basic"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\99fbd08dccfa0df34ab8.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\99fbd08dccfa0df34ab8.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        19,
+        "dds_batch"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\f0173dc8bb3ba364cf52.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\f0173dc8bb3ba364cf52.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        19,
+        "dds_full"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\93cbe76abc41e050394c.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\93cbe76abc41e050394c.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        19,
+        "dds_sampling"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\e3d304c99ab3e60b2456.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\e3d304c99ab3e60b2456.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        19,
+        "ibm_sqd_workflow_inspired"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\eceaed0fad381cfc5946.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\eceaed0fad381cfc5946.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        19,
+        "pollux_progress_inspired"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\d8461808e5bbbc47e4e0.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\d8461808e5bbbc47e4e0.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        19,
+        "qonductor_inspired_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\c211ac754b1e0a0f84ce.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\c211ac754b1e0a0f84ce.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        19,
+        "stage_balanced_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\fe6cf4cb8239c19f4ca7.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\fe6cf4cb8239c19f4ca7.json"
+    },
+    {
+      "key": [
+        "n2_stretched_sto",
+        19,
+        "tuned_fixed_allocation"
+      ],
+      "source": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\benchmark\\runs\\965bf296cf40fb175c8e.json",
+      "destination": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\965bf296cf40fb175c8e.json"
+    }
+  ]
+}

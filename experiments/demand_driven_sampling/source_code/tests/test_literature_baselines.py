@@ -27,6 +27,15 @@ class LiteratureBaselineTests(unittest.TestCase):
             {"dds_basic", "dds_sampling", "dds_batch", "dds_full"},
         )
 
+    def test_tuned_parameters_match_development_freeze(self):
+        self.assertEqual(QonductorInspiredRunner.quantum_chunk, 5000)
+        self.assertEqual(QonductorInspiredRunner.expansion_factor, 1.25)
+        self.assertEqual(IBMWorkflowInspiredRunner.quantum_stage_shots, 5000)
+        self.assertEqual(IBMWorkflowInspiredRunner.batch_growth, 1.5)
+        self.assertEqual(IBMWorkflowInspiredRunner.classical_processors, 1)
+        self.assertEqual(PolluxInspiredRunner.sample_chunk, 5000)
+        self.assertEqual(PolluxInspiredRunner.max_processors, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

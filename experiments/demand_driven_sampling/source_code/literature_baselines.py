@@ -41,6 +41,15 @@ class _AdaptiveRunner(BaselineRunner):
                 return candidate
         return None
 
+    def _sampling_can_help(self, previous):
+        """Whether unseen valid samples can still enlarge the determinant space."""
+        if previous is None:
+            return self.remaining_shots > 0
+        if previous.dimension >= self.theoretical_configurations:
+            return False
+        return (self.remaining_shots > 0
+                and self.pool.unique_valid < self.theoretical_configurations)
+
     def _solve(self, candidate, reason, processors):
         row = self.solve_candidate(candidate, reason, processors)
         if row is None or not row.get("converged"):
@@ -58,6 +67,8 @@ class QonductorInspiredRunner(_AdaptiveRunner):
     """
 
     policy_name = "qonductor_inspired_allocation"
+    quantum_chunk = 5000
+    expansion_factor = 1.25
 
     def run(self):
         self.sample(self.config.initial_shots, "qonductor_quantum_stage")
@@ -66,18 +77,18 @@ class QonductorInspiredRunner(_AdaptiveRunner):
         while self.remaining_solves > 0:
             candidate = self.build_candidate(batch, previous)
             if candidate is None:
-                if self.remaining_shots > 0:
+                if self._sampling_can_help(previous):
                     self.sample(min(self.config.max_chunk,
-                                   max(self.config.min_chunk, 2 * batch)),
+                                   max(self.config.min_chunk, self.quantum_chunk)),
                                 "qonductor_resource_estimator_sampling")
                     continue
                 return self.finish("configuration_space_exhausted")
             if candidate.signature in self.state.solved_signatures:
                 candidate = self._larger_nested(previous)
                 if candidate is None:
-                    if self.remaining_shots > 0:
+                    if self._sampling_can_help(previous):
                         self.sample(min(self.config.max_chunk,
-                                       max(self.config.min_chunk, 2 * batch)),
+                                       max(self.config.min_chunk, self.quantum_chunk)),
                                     "qonductor_resource_estimator_sampling")
                         continue
                     return self.finish("configuration_space_exhausted")
@@ -86,12 +97,13 @@ class QonductorInspiredRunner(_AdaptiveRunner):
             if row is None:
                 return self.finish("solver_failure")
             previous = candidate
-            batch = max(batch + 1, math.ceil(candidate.selected_count * 1.5))
+            batch = max(batch + 1, math.ceil(candidate.selected_count * self.expansion_factor))
             estimated_classical = max(float(row.get("worker_wall_seconds") or 0.0), 1e-6)
             quantum_slice = min(self.config.max_chunk,
                                 max(self.config.min_chunk, batch)) * 10e-6 + .02
-            if quantum_slice <= estimated_classical and self.remaining_shots > 0:
-                self.sample(min(self.remaining_shots, max(self.config.min_chunk, batch)),
+            if quantum_slice <= estimated_classical and self._sampling_can_help(previous):
+                self.sample(min(self.remaining_shots,
+                                max(self.config.min_chunk, self.quantum_chunk)),
                             "qonductor_quantum_stage")
         return self.finish("iteration_budget_exhausted")
 
@@ -107,6 +119,9 @@ class IBMWorkflowInspiredRunner(_AdaptiveRunner):
     """
 
     policy_name = "ibm_sqd_workflow_inspired"
+    quantum_stage_shots = 5000
+    batch_growth = 1.5
+    classical_processors = 1
 
     def run(self):
         self.sample(self.config.initial_shots, "ibm_quantum_stage")
@@ -115,35 +130,35 @@ class IBMWorkflowInspiredRunner(_AdaptiveRunner):
         while self.remaining_solves > 0:
             # Quantum stage: keep a fixed dependency-aware stage slice.
             if self.pool.unique_valid <= (previous.selected_count if previous else 0):
-                if self.remaining_shots <= 0:
+                if self._sampling_can_help(previous):
+                    self.sample(min(self.config.max_chunk,
+                                   max(self.config.min_chunk, self.quantum_stage_shots)),
+                                "ibm_quantum_stage")
+                else:
                     candidate = self._larger_nested(previous)
                     if candidate is None:
                         return self.finish("configuration_space_exhausted")
-                else:
-                    self.sample(min(self.config.max_chunk,
-                                   max(self.config.min_chunk, 1000)),
-                                "ibm_quantum_stage")
             candidate = self.build_candidate(batch, previous)
             if candidate is None or candidate.signature in self.state.solved_signatures:
                 expanded = self._larger_nested(previous)
                 if expanded is not None:
                     candidate = expanded
-                elif self.remaining_shots > 0:
+                elif self._sampling_can_help(previous):
                     self.sample(min(self.config.max_chunk,
-                                   max(self.config.min_chunk, 1000)),
+                                   max(self.config.min_chunk, self.quantum_stage_shots)),
                                 "ibm_quantum_stage")
                     continue
                 else:
                     return self.finish("configuration_space_exhausted")
-            processors = min(self.available_processors, 2)
+            processors = min(self.available_processors, self.classical_processors)
             row = self._solve(candidate, "ibm_dependent_classical_stage", processors)
             if row is None:
                 return self.finish("solver_failure")
             previous = candidate
-            batch = max(batch + 1, math.ceil(candidate.selected_count * 2))
-            if self.remaining_shots > 0:
+            batch = max(batch + 1, math.ceil(candidate.selected_count * self.batch_growth))
+            if self._sampling_can_help(previous):
                 self.sample(min(self.config.max_chunk,
-                               max(self.config.min_chunk, 1000)),
+                               max(self.config.min_chunk, self.quantum_stage_shots)),
                             "ibm_quantum_stage")
         return self.finish("iteration_budget_exhausted")
 
@@ -160,6 +175,8 @@ class PolluxInspiredRunner(_AdaptiveRunner):
     """
 
     policy_name = "pollux_progress_inspired"
+    sample_chunk = 5000
+    max_processors = 2
 
     def run(self):
         self.sample(self.config.initial_shots, "pollux_pilot_sampling")
@@ -172,10 +189,10 @@ class PolluxInspiredRunner(_AdaptiveRunner):
             actions = []
             for shots, requested_batch, processors, name in (
                 (0, max(batch + 1, math.ceil(batch * 1.5)), 1, "expand"),
-                (min(self.config.max_chunk, max(self.config.min_chunk, batch)),
+                (min(self.config.max_chunk, max(self.config.min_chunk, self.sample_chunk)),
                  batch, 1, "sample"),
-                (min(self.config.max_chunk, max(self.config.min_chunk, batch)),
-                 batch, min(4, self.available_processors), "reallocate_cpu"),
+                (min(self.config.max_chunk, max(self.config.min_chunk, self.sample_chunk)),
+                 batch, min(self.max_processors, self.available_processors), "reallocate_cpu"),
             ):
                 expected_discovery = discovery * shots / max(self.theoretical_configurations, 1)
                 expected_progress = expected_discovery + (last_progress if shots == 0 else .5 * last_progress)
@@ -185,15 +202,15 @@ class PolluxInspiredRunner(_AdaptiveRunner):
             decision_started = time.perf_counter()
             _, shots, requested_batch, processors, action = max(actions, key=lambda x: x[0])
             self.controller_seconds += time.perf_counter() - decision_started
-            if shots:
+            if shots and self._sampling_can_help(previous):
                 self.sample(shots, "pollux_progress_sampling")
             candidate = self.build_candidate(requested_batch, previous)
             if candidate is None or candidate.signature in self.state.solved_signatures:
                 candidate = self._larger_nested(previous)
             if candidate is None:
-                if self.remaining_shots > 0:
+                if self._sampling_can_help(previous):
                     self.sample(min(self.config.max_chunk,
-                                   max(self.config.min_chunk, batch)),
+                                   max(self.config.min_chunk, self.sample_chunk)),
                                 "pollux_progress_sampling")
                     continue
                 return self.finish("configuration_space_exhausted")

@@ -35,7 +35,7 @@ from .shared.sampling import SampleProvider
 from .shared.worker_adapter import WorkerAdapter
 
 
-SEEDS = (7, 11, 19, 23, 31)
+ALL_SEEDS = (7, 11, 19, 23, 31)
 QUANTUM_COSTS = (1e-6, 10e-6, 100e-6)
 SUBMISSION_OVERHEAD = 0.02
 ACCURACY_THRESHOLDS_HA = (0.0016, 0.005, 0.010, 0.025, 0.050)
@@ -45,12 +45,28 @@ STRATEGIES = (
     "dds_batch", "dds_full", "qonductor_inspired_allocation",
     "ibm_sqd_workflow_inspired", "pollux_progress_inspired",
 )
-HELDOUT = (
+ALL_HELDOUT = (
     "hf_sto", "hf_stretched_sto", "nh3_sto", "ch4_sto", "n2_sto",
     "n2_stretched_sto", "co2_sto", "c2h2_sto", "c2h4_sto", "h12_sto",
     "h14_sto", "hf_631", "nh3_631", "ch4_631", "n2_631", "co2_631",
     "c2h2_631", "c2h4_631",
 )
+
+
+def _configured_names(variable, default):
+    value = os.environ.get(variable)
+    if not value:
+        return tuple(default)
+    return tuple(item.strip() for item in value.split(",") if item.strip())
+
+
+SEEDS = tuple(int(item) for item in _configured_names(
+    "DDS_BENCHMARK_SEEDS", ALL_SEEDS
+))
+HELDOUT = _configured_names("DDS_BENCHMARK_WORKLOADS", ALL_HELDOUT)
+RUN_SENSITIVITY = os.environ.get(
+    "DDS_BENCHMARK_RUN_SENSITIVITY", "1"
+) not in {"0", "false", "False"}
 
 ROOT = Path(__file__).resolve().parents[3]
 WORKER_SOURCE = ROOT / "experiments" / "chemistry_marginal_progress" / "source_code" / "validated" / "worker.py"
@@ -87,8 +103,8 @@ def policy_and_manifest():
     manifest = json.loads(MANIFEST_PATH.read_text())
     heldout = [row for row in manifest["workloads"] if row["split"] == "held_out"]
     names = tuple(row["name"] for row in heldout)
-    if names != HELDOUT:
-        raise RuntimeError(f"held-out manifest mismatch: {names}")
+    if not set(HELDOUT).issubset(names):
+        raise RuntimeError(f"requested workload missing from manifest: {HELDOUT}")
     return policy, manifest, {
         "policy_hash": sha256(POLICY_PATH),
         "worker_source_hash": sha256(WORKER_SOURCE),
@@ -465,7 +481,7 @@ def write_outputs(records, policy, hashes):
     atomic_json(report_dir / "FAILURES_AND_INCOMPLETE.json", failed)
     (report_dir / "BENCHMARK_EXECUTION.md").write_text(
         "# Held-out DDS benchmark\n\n"
-        f"Primary completion: {sum(r['identity']['scenario'] == 'primary_10us' for r in records)} / 630.\n"
+        f"Primary completion: {sum(r['identity']['scenario'] == 'primary_10us' for r in records)} / {len(HELDOUT) * len(SEEDS) * len(STRATEGIES)}.\n"
         f"All stored records including sensitivity: {len(records)}.\n"
         f"Failed/incomplete records: {len(failed)}.\n\n"
         "Development workloads were excluded from primary aggregates. Approximate CCSD(T) discrepancies are reported separately from exact FCI errors. Sensitivity replays are labeled and do not claim fresh numerical execution.\n"
@@ -597,22 +613,23 @@ def main():
                 if len(primary_records) % 20 == 0 or len(primary_records) == 1:
                     progress(primary_records, started, f"{name}/{strategy}")
     records = list(primary_keys.values())
-    # Sensitivity records reuse identical numerical traces except where the
-    # frozen stage-balanced allocation changes and therefore requires a run.
-    for scenario in ("sensitivity_1us", "sensitivity_100us"):
-        for name in HELDOUT:
-            for seed in SEEDS:
-                for strategy in STRATEGIES:
-                    identity = base_identity(name, seed, strategy, scenario, hashes)
-                    record = load_completed(identity)
-                    if record is None:
-                        source = primary_keys[(name, seed, strategy)]
-                        if strategy == "stage_balanced_allocation":
-                            record = actual_run(name, seed, strategy, scenario, policy, hashes, profile)
-                        else:
-                            record = replay_record(source, scenario, policy, hashes)
-                        checkpoint(identity, record)
-                    records.append(record)
+    if RUN_SENSITIVITY:
+        # Sensitivity records reuse identical numerical traces except where the
+        # frozen stage-balanced allocation changes and therefore requires a run.
+        for scenario in ("sensitivity_1us", "sensitivity_100us"):
+            for name in HELDOUT:
+                for seed in SEEDS:
+                    for strategy in STRATEGIES:
+                        identity = base_identity(name, seed, strategy, scenario, hashes)
+                        record = load_completed(identity)
+                        if record is None:
+                            source = primary_keys[(name, seed, strategy)]
+                            if strategy == "stage_balanced_allocation":
+                                record = actual_run(name, seed, strategy, scenario, policy, hashes, profile)
+                            else:
+                                record = replay_record(source, scenario, policy, hashes)
+                            checkpoint(identity, record)
+                        records.append(record)
     write_outputs(records, policy, hashes)
     progress(primary_records, started, "complete")
 

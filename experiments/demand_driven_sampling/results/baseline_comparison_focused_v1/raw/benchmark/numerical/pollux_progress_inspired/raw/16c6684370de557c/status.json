@@ -1,0 +1,120 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "memory_termination_reason": null,
+  "memory_poll_interval_seconds": 0.02,
+  "host_memory_reserve_bytes": 536870912,
+  "task": {
+    "operation": "solve_explicit_subspace",
+    "protocol_version": "explicit_subspace_v1",
+    "name": "c2h2_sto",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\numerical\\pollux_progress_inspired\\cache\\c2h2_sto_11",
+    "alpha_strings": [
+      127,
+      191,
+      223,
+      319,
+      351,
+      379,
+      415,
+      575,
+      607,
+      623,
+      631,
+      635,
+      1135,
+      1143,
+      2159
+    ],
+    "beta_strings": [
+      127,
+      191,
+      223,
+      251,
+      319,
+      351,
+      379,
+      415,
+      575,
+      607,
+      623,
+      631,
+      1135,
+      1143,
+      2171
+    ],
+    "expected_dimension": 225,
+    "expected_signature": "022139e2c8dcfa911717c39e6e6287d798a56511fab2b56ac89a161449e7402d",
+    "threads": 1,
+    "memory_limit_bytes": 8589934592,
+    "solver_settings": {
+      "max_cycle": 100,
+      "tol": 1e-09
+    },
+    "run_identifier": "benchmark_v1_primary_10us_pollux_progress_inspired_c2h2_sto_11_d61b218ffd27",
+    "timing_repetition_identifier": "default",
+    "profile_tag": "benchmark_v1_primary_10us_pollux_progress_inspired_c2h2_sto_11_d61b218ffd27",
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\numerical\\pollux_progress_inspired\\raw\\16c6684370de557c\\measurement.json",
+    "cache_identity": {
+      "hamiltonian_fingerprint": "b5b236926ee9f9ce9149a7af2d5c15795f4aa6b20682d4b77600b53f95e62946",
+      "subspace_signature": "022139e2c8dcfa911717c39e6e6287d798a56511fab2b56ac89a161449e7402d",
+      "processors": 1,
+      "solver_settings": {
+        "max_cycle": 100,
+        "tol": 1e-09
+      },
+      "worker_source_hash": "4798a1e89e47cc7c640fa5cfb042e48f506297ec93680f43c27e63a96ecaf0be",
+      "run_identifier": "benchmark_v1_primary_10us_pollux_progress_inspired_c2h2_sto_11_d61b218ffd27",
+      "timing_repetition_identifier": "default",
+      "protocol_version": "explicit_subspace_v1",
+      "fresh_retry_identifier": null
+    }
+  },
+  "wall_seconds": 1.5952778999999282,
+  "aggregate_peak_rss_bytes": 422477824,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\numerical\\pollux_progress_inspired\\raw\\16c6684370de557c",
+  "measurement": {
+    "energy": -75.98114013533481,
+    "classical_seconds": 0.04345090000424534,
+    "postprocessing_seconds": 0.0012408000038703904,
+    "cpu_seconds": 0.046875,
+    "processor_seconds": 0.04345090000424534,
+    "utilization_percent": 107.88038911833843,
+    "determinant_dimension": 225,
+    "subspace_signature": "022139e2c8dcfa911717c39e6e6287d798a56511fab2b56ac89a161449e7402d",
+    "actual_pyscf_threads": 1,
+    "convergence": true,
+    "occupations": [
+      [
+        1.0000000000000004,
+        1.0000000000000004,
+        0.9958715161033551,
+        0.9944154480646294,
+        0.9931767851082575,
+        0.9637116112558055,
+        0.9637122983896698,
+        0.034983338793529745,
+        0.036353038426901914,
+        0.010186730936805125,
+        0.006001346690361052,
+        0.0015878862306868686
+      ],
+      [
+        1.0000000000000004,
+        1.0000000000000004,
+        0.9972135694064099,
+        0.9942041888613422,
+        0.994587334289356,
+        0.9633353714970958,
+        0.963037462856629,
+        0.03695337793975735,
+        0.03701439487572065,
+        0.006483501246072068,
+        0.006266116047115617,
+        0.0009046829805035056
+      ]
+    ],
+    "residual": null,
+    "convergence_note": "Explicit determinant strings"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "primary_records": 120,
+  "all_records": 120,
+  "strategies": [
+    "tuned_fixed_allocation",
+    "stage_balanced_allocation",
+    "cpu_adaptive_fixed_sampling",
+    "qonductor_inspired_allocation",
+    "ibm_sqd_workflow_inspired",
+    "pollux_progress_inspired",
+    "dds_basic",
+    "dds_sampling",
+    "dds_batch",
+    "dds_full"
+  ],
+  "thresholds_ha": [
+    0.0016,
+    0.005,
+    0.01,
+    0.025,
+    0.05
+  ],
+  "failed_primary_records": 0,
+  "historical_original_seven_primary_records": 84,
+  "compatible_new_baseline_records_reused": 18,
+  "fresh_new_baseline_primary_records": 18
+}
