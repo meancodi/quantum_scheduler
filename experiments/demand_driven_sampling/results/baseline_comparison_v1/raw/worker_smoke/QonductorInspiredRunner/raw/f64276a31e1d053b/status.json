@@ -1,0 +1,74 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "memory_termination_reason": null,
+  "memory_poll_interval_seconds": 0.02,
+  "host_memory_reserve_bytes": 536870912,
+  "task": {
+    "operation": "solve_explicit_subspace",
+    "protocol_version": "explicit_subspace_v1",
+    "name": "h2_sto",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\worker_smoke\\QonductorInspiredRunner\\cache\\h2_sto_7",
+    "alpha_strings": [
+      1,
+      2
+    ],
+    "beta_strings": [
+      1,
+      2
+    ],
+    "expected_dimension": 4,
+    "expected_signature": "e19ce9c0de1715ea8676b54f164a1ca6961c438ee5e47af202b9e35cdbfa42a5",
+    "threads": 1,
+    "memory_limit_bytes": 8589934592,
+    "solver_settings": {
+      "max_cycle": 100,
+      "tol": 1e-09
+    },
+    "run_identifier": "baseline_smoke_QonductorInspiredRunner_h2_sto_7",
+    "timing_repetition_identifier": "default",
+    "profile_tag": "baseline_smoke_QonductorInspiredRunner_h2_sto_7",
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\worker_smoke\\QonductorInspiredRunner\\raw\\f64276a31e1d053b\\measurement.json",
+    "cache_identity": {
+      "hamiltonian_fingerprint": "8321ba84cb9ca31e470f7ecf077f72c4a82fcf5145bc05a2728ccbdebc84f19b",
+      "subspace_signature": "e19ce9c0de1715ea8676b54f164a1ca6961c438ee5e47af202b9e35cdbfa42a5",
+      "processors": 1,
+      "solver_settings": {
+        "max_cycle": 100,
+        "tol": 1e-09
+      },
+      "worker_source_hash": "4798a1e89e47cc7c640fa5cfb042e48f506297ec93680f43c27e63a96ecaf0be",
+      "run_identifier": "baseline_smoke_QonductorInspiredRunner_h2_sto_7",
+      "timing_repetition_identifier": "default",
+      "protocol_version": "explicit_subspace_v1",
+      "fresh_retry_identifier": null
+    }
+  },
+  "wall_seconds": 2.3740191999968374,
+  "aggregate_peak_rss_bytes": 405479424,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\worker_smoke\\QonductorInspiredRunner\\raw\\f64276a31e1d053b",
+  "measurement": {
+    "energy": -1.1372838344885023,
+    "classical_seconds": 0.015326799999456853,
+    "postprocessing_seconds": 0.0011863999970955774,
+    "cpu_seconds": 0.015625,
+    "processor_seconds": 0.015326799999456853,
+    "utilization_percent": 101.94561161203718,
+    "determinant_dimension": 4,
+    "subspace_signature": "e19ce9c0de1715ea8676b54f164a1ca6961c438ee5e47af202b9e35cdbfa42a5",
+    "actual_pyscf_threads": 1,
+    "convergence": true,
+    "occupations": [
+      [
+        0.9873338735229796,
+        0.012666126477020442
+      ],
+      [
+        0.9873338735229796,
+        0.012666126477020442
+      ]
+    ],
+    "residual": null,
+    "convergence_note": "Explicit determinant strings"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "energy": -4.298772968315077,
+  "classical_seconds": 0.014691999997012317,
+  "postprocessing_seconds": 0.0011512999990372919,
+  "cpu_seconds": 0.015625,
+  "processor_seconds": 0.029383999994024634,
+  "utilization_percent": 106.35039479429221,
+  "determinant_dimension": 624,
+  "subspace_signature": "a2be798ff63fc2b47ed024aa20e16fa3a7ecffe8921862b8a8352b41f0cac68d",
+  "actual_pyscf_threads": 2,
+  "convergence": true,
+  "occupations": [
+    [
+      0.9897731253047451,
+      0.9849159120111047,
+      0.9724973573701374,
+      0.9369261330371867,
+      0.06722065899763308,
+      0.027117934326475385,
+      0.013496852318887172,
+      0.00805202663383017
+    ],
+    [
+      0.9900575381835399,
+      0.9848571584376775,
+      0.9727069528235237,
+      0.9370646905992601,
+      0.06735338767253453,
+      0.026851087069911562,
+      0.01292969505683427,
+      0.008179490156718304
+    ]
+  ],
+  "residual": null,
+  "convergence_note": "Explicit determinant strings"
+}

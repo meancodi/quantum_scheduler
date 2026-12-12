@@ -39,3 +39,17 @@ venv\Scripts\python.exe -m experiments.demand_driven_sampling.source_code.charac
 
 Sampling and classical records are saved under `results/reports`; numerical attempt
 artifacts are under `results/raw/characterization_classical`.
+
+Prepare and smoke-test the six-baseline comparison package without launching
+the held-out benchmark:
+
+```powershell
+venv\Scripts\python.exe -m experiments.demand_driven_sampling.source_code.prepare_baseline_comparison
+venv\Scripts\python.exe -m experiments.demand_driven_sampling.source_code.run_literature_baseline_smoke
+```
+
+The versioned review package is in `results/baseline_comparison_v1`. It adds
+Qonductor-inspired, IBM SQD workflow-inspired, and Pollux-inspired
+single-workload adaptations while preserving the four DDS variants and the
+historical benchmark. The held-out 900-run extension is intentionally gated
+until explicit approval; see `results/baseline_comparison_v1/reports`.

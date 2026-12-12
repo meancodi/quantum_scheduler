@@ -1,0 +1,119 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "memory_termination_reason": null,
+  "memory_poll_interval_seconds": 0.02,
+  "host_memory_reserve_bytes": 536870912,
+  "task": {
+    "operation": "solve_explicit_subspace",
+    "protocol_version": "explicit_subspace_v1",
+    "name": "h8_sto",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\worker_smoke\\PolluxInspiredRunner\\cache\\h8_sto_7",
+    "alpha_strings": [
+      15,
+      23,
+      27,
+      29,
+      30,
+      39,
+      43,
+      45,
+      46,
+      51,
+      71,
+      75,
+      77,
+      85,
+      90,
+      105,
+      116,
+      135,
+      139,
+      141,
+      142,
+      150,
+      165
+    ],
+    "beta_strings": [
+      15,
+      23,
+      27,
+      29,
+      30,
+      39,
+      43,
+      45,
+      46,
+      51,
+      57,
+      71,
+      77,
+      135
+    ],
+    "expected_dimension": 322,
+    "expected_signature": "ebe5ac9c031bf22e883c96b44598b8265280d7bc23bad4e865c5ffd2761ef858",
+    "threads": 1,
+    "memory_limit_bytes": 8589934592,
+    "solver_settings": {
+      "max_cycle": 100,
+      "tol": 1e-09
+    },
+    "run_identifier": "baseline_smoke_PolluxInspiredRunner_h8_sto_7",
+    "timing_repetition_identifier": "default",
+    "profile_tag": "baseline_smoke_PolluxInspiredRunner_h8_sto_7",
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\worker_smoke\\PolluxInspiredRunner\\raw\\774af90b6c9fc226\\measurement.json",
+    "cache_identity": {
+      "hamiltonian_fingerprint": "a944ad6d24ab84e0bde67252bb8c3470f8fc06402268927b8eb7ffefbb57b475",
+      "subspace_signature": "ebe5ac9c031bf22e883c96b44598b8265280d7bc23bad4e865c5ffd2761ef858",
+      "processors": 1,
+      "solver_settings": {
+        "max_cycle": 100,
+        "tol": 1e-09
+      },
+      "worker_source_hash": "4798a1e89e47cc7c640fa5cfb042e48f506297ec93680f43c27e63a96ecaf0be",
+      "run_identifier": "baseline_smoke_PolluxInspiredRunner_h8_sto_7",
+      "timing_repetition_identifier": "default",
+      "protocol_version": "explicit_subspace_v1",
+      "fresh_retry_identifier": null
+    }
+  },
+  "wall_seconds": 1.4099792999986676,
+  "aggregate_peak_rss_bytes": 407343104,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_v1\\raw\\worker_smoke\\PolluxInspiredRunner\\raw\\774af90b6c9fc226",
+  "measurement": {
+    "energy": -4.277398130252702,
+    "classical_seconds": 0.01065319999906933,
+    "postprocessing_seconds": 0.0011659000010695308,
+    "cpu_seconds": 0.015625,
+    "processor_seconds": 0.01065319999906933,
+    "utilization_percent": 146.66954531375558,
+    "determinant_dimension": 322,
+    "subspace_signature": "ebe5ac9c031bf22e883c96b44598b8265280d7bc23bad4e865c5ffd2761ef858",
+    "actual_pyscf_threads": 1,
+    "convergence": true,
+    "occupations": [
+      [
+        0.993763269896499,
+        0.9877289709189695,
+        0.9743149736558203,
+        0.9387975981536472,
+        0.06473329598766446,
+        0.023690320530922977,
+        0.010778105866846719,
+        0.006193464989626697
+      ],
+      [
+        0.9938262705452177,
+        0.9871489693534984,
+        0.9777043665917756,
+        0.9385709546133124,
+        0.0660897465975162,
+        0.02597637612812605,
+        0.007549547837505516,
+        0.0031337683330453308
+      ]
+    ],
+    "residual": null,
+    "convergence_note": "Explicit determinant strings"
+  }
+}

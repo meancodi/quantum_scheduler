@@ -1,0 +1,237 @@
+{
+  "development_workloads": [
+    "h2_sto",
+    "lih_sto",
+    "lih_stretched_sto",
+    "beh2_sto",
+    "h2o_sto",
+    "co_sto",
+    "co_stretched_sto",
+    "h8_sto",
+    "h10_sto"
+  ],
+  "development_seeds": [
+    7,
+    11
+  ],
+  "characterization_rows_available": 188,
+  "characterization_converged_rows": 69,
+  "candidate_configurations": {
+    "qonductor_inspired_allocation": [
+      {
+        "quantum_chunk": 500,
+        "expansion_factor": 1.25,
+        "processor_source": "cpu_profile"
+      },
+      {
+        "quantum_chunk": 500,
+        "expansion_factor": 1.5,
+        "processor_source": "cpu_profile"
+      },
+      {
+        "quantum_chunk": 500,
+        "expansion_factor": 2.0,
+        "processor_source": "cpu_profile"
+      },
+      {
+        "quantum_chunk": 1000,
+        "expansion_factor": 1.25,
+        "processor_source": "cpu_profile"
+      },
+      {
+        "quantum_chunk": 1000,
+        "expansion_factor": 1.5,
+        "processor_source": "cpu_profile"
+      },
+      {
+        "quantum_chunk": 1000,
+        "expansion_factor": 2.0,
+        "processor_source": "cpu_profile"
+      },
+      {
+        "quantum_chunk": 5000,
+        "expansion_factor": 1.25,
+        "processor_source": "cpu_profile"
+      },
+      {
+        "quantum_chunk": 5000,
+        "expansion_factor": 1.5,
+        "processor_source": "cpu_profile"
+      },
+      {
+        "quantum_chunk": 5000,
+        "expansion_factor": 2.0,
+        "processor_source": "cpu_profile"
+      }
+    ],
+    "ibm_sqd_workflow_inspired": [
+      {
+        "quantum_stage_shots": 500,
+        "batch_growth": 1.5,
+        "classical_processors": 1
+      },
+      {
+        "quantum_stage_shots": 500,
+        "batch_growth": 1.5,
+        "classical_processors": 2
+      },
+      {
+        "quantum_stage_shots": 500,
+        "batch_growth": 1.5,
+        "classical_processors": 4
+      },
+      {
+        "quantum_stage_shots": 500,
+        "batch_growth": 2.0,
+        "classical_processors": 1
+      },
+      {
+        "quantum_stage_shots": 500,
+        "batch_growth": 2.0,
+        "classical_processors": 2
+      },
+      {
+        "quantum_stage_shots": 500,
+        "batch_growth": 2.0,
+        "classical_processors": 4
+      },
+      {
+        "quantum_stage_shots": 1000,
+        "batch_growth": 1.5,
+        "classical_processors": 1
+      },
+      {
+        "quantum_stage_shots": 1000,
+        "batch_growth": 1.5,
+        "classical_processors": 2
+      },
+      {
+        "quantum_stage_shots": 1000,
+        "batch_growth": 1.5,
+        "classical_processors": 4
+      },
+      {
+        "quantum_stage_shots": 1000,
+        "batch_growth": 2.0,
+        "classical_processors": 1
+      },
+      {
+        "quantum_stage_shots": 1000,
+        "batch_growth": 2.0,
+        "classical_processors": 2
+      },
+      {
+        "quantum_stage_shots": 1000,
+        "batch_growth": 2.0,
+        "classical_processors": 4
+      },
+      {
+        "quantum_stage_shots": 5000,
+        "batch_growth": 1.5,
+        "classical_processors": 1
+      },
+      {
+        "quantum_stage_shots": 5000,
+        "batch_growth": 1.5,
+        "classical_processors": 2
+      },
+      {
+        "quantum_stage_shots": 5000,
+        "batch_growth": 1.5,
+        "classical_processors": 4
+      },
+      {
+        "quantum_stage_shots": 5000,
+        "batch_growth": 2.0,
+        "classical_processors": 1
+      },
+      {
+        "quantum_stage_shots": 5000,
+        "batch_growth": 2.0,
+        "classical_processors": 2
+      },
+      {
+        "quantum_stage_shots": 5000,
+        "batch_growth": 2.0,
+        "classical_processors": 4
+      }
+    ],
+    "pollux_progress_inspired": [
+      {
+        "sample_chunk": 500,
+        "max_processors": 2,
+        "discovery_weight": 0.5,
+        "energy_weight": 0.5
+      },
+      {
+        "sample_chunk": 500,
+        "max_processors": 4,
+        "discovery_weight": 0.5,
+        "energy_weight": 0.5
+      },
+      {
+        "sample_chunk": 500,
+        "max_processors": 8,
+        "discovery_weight": 0.5,
+        "energy_weight": 0.5
+      },
+      {
+        "sample_chunk": 1000,
+        "max_processors": 2,
+        "discovery_weight": 0.5,
+        "energy_weight": 0.5
+      },
+      {
+        "sample_chunk": 1000,
+        "max_processors": 4,
+        "discovery_weight": 0.5,
+        "energy_weight": 0.5
+      },
+      {
+        "sample_chunk": 1000,
+        "max_processors": 8,
+        "discovery_weight": 0.5,
+        "energy_weight": 0.5
+      },
+      {
+        "sample_chunk": 5000,
+        "max_processors": 2,
+        "discovery_weight": 0.5,
+        "energy_weight": 0.5
+      },
+      {
+        "sample_chunk": 5000,
+        "max_processors": 4,
+        "discovery_weight": 0.5,
+        "energy_weight": 0.5
+      },
+      {
+        "sample_chunk": 5000,
+        "max_processors": 8,
+        "discovery_weight": 0.5,
+        "energy_weight": 0.5
+      }
+    ]
+  },
+  "selected": {
+    "qonductor_inspired_allocation": {
+      "quantum_chunk": 1000,
+      "expansion_factor": 1.5,
+      "processor_source": "cpu_profile"
+    },
+    "ibm_sqd_workflow_inspired": {
+      "quantum_stage_shots": 1000,
+      "batch_growth": 2.0,
+      "classical_processors": 2
+    },
+    "pollux_progress_inspired": {
+      "sample_chunk": 1000,
+      "max_processors": 4,
+      "discovery_weight": 0.5,
+      "energy_weight": 0.5
+    }
+  },
+  "selection_objective": "development-only stage-cost proxy; no held-out accuracy or references exposed at runtime",
+  "frozen_before_heldout": true,
+  "runtime_reference_energy_access": false
+}

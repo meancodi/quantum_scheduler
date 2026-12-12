@@ -21,6 +21,11 @@ from .baselines import (
     StageBalancedAllocationRunner,
     TunedFixedAllocationRunner,
 )
+from .literature_baselines import (
+    IBMWorkflowInspiredRunner,
+    PolluxInspiredRunner,
+    QonductorInspiredRunner,
+)
 from .prepare_workload_suite import CHECKPOINTS, OUT
 from .run_integration import load_profile, variants as legacy_variants
 from .shared.config import DDSConfig
@@ -37,7 +42,8 @@ ACCURACY_THRESHOLDS_HA = (0.0016, 0.005, 0.010, 0.025, 0.050)
 STRATEGIES = (
     "tuned_fixed_allocation", "stage_balanced_allocation",
     "cpu_adaptive_fixed_sampling", "dds_basic", "dds_sampling",
-    "dds_batch", "dds_full",
+    "dds_batch", "dds_full", "qonductor_inspired_allocation",
+    "ibm_sqd_workflow_inspired", "pollux_progress_inspired",
 )
 HELDOUT = (
     "hf_sto", "hf_stretched_sto", "nh3_sto", "ch4_sto", "n2_sto",
@@ -48,9 +54,11 @@ HELDOUT = (
 
 ROOT = Path(__file__).resolve().parents[3]
 WORKER_SOURCE = ROOT / "experiments" / "chemistry_marginal_progress" / "source_code" / "validated" / "worker.py"
-BENCH = OUT / "raw" / "benchmark"
+BENCH = Path(os.environ.get(
+    "DDS_BENCHMARK_ROOT", str(OUT / "raw" / "benchmark")
+))
 RUNS = BENCH / "runs"
-PROGRESS_PATH = OUT / "reports" / "benchmark" / "PROGRESS.md"
+PROGRESS_PATH = BENCH / "PROGRESS.md"
 POLICY_PATH = OUT / "raw" / "frozen_policy.json"
 MANIFEST_PATH = OUT / "reports" / "DDS_WORKLOAD_MANIFEST.json"
 
@@ -215,6 +223,22 @@ def actual_run(name, seed, strategy, scenario, policy, hashes, profile):
             SampleProvider(stream), worker, theoretical, config,
             is_valid=is_valid, cpu_profile=profile
         )
+    elif strategy in ("qonductor_inspired_allocation",
+                      "ibm_sqd_workflow_inspired",
+                      "pollux_progress_inspired"):
+        config = replace(config, max_shots=int(policy["all_dds_parameters"]["max_shots"]))
+        worker = WorkerAdapter(cache, BENCH / "numerical" / strategy, seed,
+                               config.memory_limit_bytes, run_tag=run_tag)
+        runner_type = {
+            "qonductor_inspired_allocation": QonductorInspiredRunner,
+            "ibm_sqd_workflow_inspired": IBMWorkflowInspiredRunner,
+            "pollux_progress_inspired": PolluxInspiredRunner,
+        }[strategy]
+        runner = runner_type(
+            SampleProvider(stream), worker, theoretical, config,
+            is_valid=is_valid, cpu_profile=profile,
+            available_processors=16,
+        )
     else:
         flags = {
             "dds_basic": (False, False, False),
@@ -325,16 +349,17 @@ def progress(primary_records, started, current=""):
     failed = sum(r.get("execution_status") == "failed" for r in primary_records)
     elapsed = time.perf_counter() - started
     rate = elapsed / complete if complete else 0.0
-    remaining = max(0, 630 - complete)
+    expected = len(HELDOUT) * len(SEEDS) * len(STRATEGIES)
+    remaining = max(0, expected - complete)
     print(json.dumps({"event": "benchmark_progress", "completed_primary_runs": complete,
-                      "primary_total": 630, "actual_numerical_runs": actual,
+                      "primary_total": expected, "actual_numerical_runs": actual,
                       "failed_runs": failed, "current": current,
                       "elapsed_wall_seconds": elapsed,
                       "estimated_remaining_seconds": remaining * rate}), flush=True)
     PROGRESS_PATH.parent.mkdir(parents=True, exist_ok=True)
     PROGRESS_PATH.write_text(
         "# Held-out DDS benchmark progress\n\n"
-        f"- Completed primary runs: {complete} / 630\n"
+        f"- Completed primary runs: {complete} / {expected}\n"
         f"- Actual numerical executions: {actual}\n"
         f"- Failed primary runs: {failed}\n"
         f"- Current workload/strategy: {current}\n"
@@ -387,13 +412,13 @@ def consolidate(records):
 
 
 def write_outputs(records, policy, hashes):
-    report_dir = OUT / "reports" / "benchmark"
-    image_dir = OUT / "images" / "benchmark"
+    report_dir = BENCH / "reports"
+    image_dir = BENCH / "plots"
     report_dir.mkdir(parents=True, exist_ok=True)
     image_dir.mkdir(parents=True, exist_ok=True)
     all_rows = consolidate(records)
     atomic_json(BENCH / "benchmark_manifest.json", {
-        "primary_runs": 630, "heldout_workloads": list(HELDOUT),
+        "primary_runs": len(HELDOUT) * len(SEEDS) * len(STRATEGIES), "heldout_workloads": list(HELDOUT),
         "seeds": list(SEEDS), "strategies": list(STRATEGIES),
         "quantum_costs": list(QUANTUM_COSTS),
         "submission_overhead_seconds": SUBMISSION_OVERHEAD,
@@ -428,7 +453,7 @@ def write_outputs(records, policy, hashes):
             writer.writeheader(); writer.writerows(all_rows)
     atomic_json(report_dir / "benchmark_completeness.json", {
         "primary_completed": sum(r["identity"]["scenario"] == "primary_10us" for r in records),
-        "primary_expected": 630, "all_record_count": len(records),
+        "primary_expected": len(HELDOUT) * len(SEEDS) * len(STRATEGIES), "all_record_count": len(records),
         "failed_records": sum(r["execution_status"] == "failed" for r in records),
         "actual_numerical_solves": sum(
             sum(h.get("status") == "completed" for h in r.get("history", []))
