@@ -113,7 +113,7 @@ class WorkerAdapter:
         self.last_preflight_reason = None
         return True
 
-    def solve(self, subspace, processors, pool=None):
+    def solve(self, subspace, processors, pool=None, fresh_retry=False):
         task = {
             "operation": "solve_explicit_subspace", "protocol_version": "explicit_subspace_v1",
             "name": self.cache.name, "cache": str(self.work_cache),
@@ -126,7 +126,9 @@ class WorkerAdapter:
         }
         if self.run_tag is not None:
             task["profile_tag"] = str(self.run_tag)
-        status = self._execute(task)
+        if fresh_retry:
+            task["fresh_retry_identifier"] = str(time.time_ns())
+        status = self._execute(task, fresh_retry=fresh_retry)
         self.last_status = status
         if status["status"] != "completed":
             return SolveResult(float("nan"), False, None, processors,
@@ -143,7 +145,7 @@ class WorkerAdapter:
                            worker_wall_seconds=float(status.get("wall_seconds", 0.0)),
                            status="completed")
 
-    def _execute(self, task):
+    def _execute(self, task, fresh_retry=False):
         identity = self._cache_identity(task)
         key = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:16]
         directory = self.output_root / "raw" / key
@@ -161,10 +163,13 @@ class WorkerAdapter:
                 # Do not reuse an artifact whose identity is inconsistent.
                 directory = self.output_root / "raw" / f"{key}-invalidated-{time.time_ns()}"
                 directory.mkdir(parents=True, exist_ok=True)
-            else:
+            elif not fresh_retry:
                 # A failed attempt is an attempt, even when a stale measurement
                 # file happens to be present beside it.
                 return saved
+            else:
+                directory = self.output_root / "raw" / f"{key}-retry-{time.time_ns()}"
+                directory.mkdir(parents=True, exist_ok=True)
         task = dict(task, output=str(directory / "measurement.json"), cache_identity=identity)
         (directory / "task.json").write_text(json.dumps(task, indent=2))
         env = dict(os.environ)
@@ -172,8 +177,18 @@ class WorkerAdapter:
             env[name] = str(task["threads"])
         start = time.perf_counter()
         log_handle = (directory / "worker.log").open("w")
-        proc = subprocess.Popen([sys.executable, str(self.worker_source), str(directory / "task.json")], env=env,
-                                stdout=log_handle, stderr=subprocess.STDOUT)
+        proc = None
+        try:
+            proc = subprocess.Popen([sys.executable, str(self.worker_source), str(directory / "task.json")], env=env,
+                                    stdout=log_handle, stderr=subprocess.STDOUT)
+        except Exception as exc:
+            log_handle.close()
+            result = {"status": "failed", "error": repr(exc),
+                      "wall_seconds": time.perf_counter() - start,
+                      "aggregate_peak_rss_bytes": 0, "output": str(directory),
+                      "task": task}
+            status_path.write_text(json.dumps(result, indent=2))
+            return result
         peak = 0
         memory_limited = False
         memory_termination_reason = None
@@ -237,6 +252,7 @@ class WorkerAdapter:
             "run_identifier": task.get("run_identifier", str(self.run_tag or "default")),
             "timing_repetition_identifier": task.get("timing_repetition_identifier", str(self.timing_repetition_id)),
             "protocol_version": task.get("protocol_version"),
+            "fresh_retry_identifier": task.get("fresh_retry_identifier"),
         }
 
     @staticmethod

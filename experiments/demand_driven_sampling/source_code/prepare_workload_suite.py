@@ -63,9 +63,11 @@ WORKLOADS = [
     workload("beh2_sto", "development", "Be 0 0 0; H 0 1.326 0; H 0 -1.326 0", "sto-3g"),
     workload("h2o_sto", "development", "O 0 0 0; H 0.758 0.584 0; H -0.758 0.584 0", "sto-3g"),
     workload("co_sto", "development", "C 0 0 0; O 0 0 1.128", "sto-3g"),
+    workload("h10_sto", "development", chain(10, 1.2), "sto-3g", notes="validated hydrogen-chain geometry"),
     workload("co_stretched_sto", "development", "C 0 0 0; O 0 0 1.692", "sto-3g", notes="1.5x CO equilibrium bond"),
     workload("h8_sto", "development", chain(8, 1.0), "sto-3g", notes="validated hydrogen-chain geometry"),
     workload("h2o_631", "development", "O 0 0 0; H 0.758 0.584 0; H -0.758 0.584 0", "6-31g"),
+    workload("co_631", "development", "C 0 0 0; O 0 0 1.128", "6-31g", 14),
     workload("hf_sto", "held_out", "H 0 0 0; F 0 0 0.917", "sto-3g"),
     workload("hf_631", "held_out", "H 0 0 0; F 0 0 0.917", "6-31g"),
     workload("hf_stretched_sto", "held_out", "H 0 0 0; F 0 0 1.3755", "sto-3g", notes="1.5x HF equilibrium bond"),
@@ -223,6 +225,9 @@ def main():
     requested = set(sys.argv[1:])
     workload_list = [spec for spec in ORDERED_WORKLOADS if not requested or spec["name"] in requested]
     rows = []
+    existing_summary = OUT / "reports" / "DDS_WORKLOAD_SUMMARY.json"
+    if requested and existing_summary.exists():
+        rows = [row for row in json.loads(existing_summary.read_text()) if row.get("name") not in requested]
     for index, spec in enumerate(workload_list, 1):
         result = execute(spec)
         measurement = result.get("measurement", {})

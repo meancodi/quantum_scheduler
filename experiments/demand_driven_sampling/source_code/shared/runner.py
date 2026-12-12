@@ -85,6 +85,7 @@ class DDSRunner:
             return None
         processors = 1 if initial else choose_processors(candidate.dimension, self.cpu_profile,
                                                          self.available_processors, self.config)
+        worker_started = time.perf_counter()
         try:
             result = self.worker.solve(candidate, processors, self.pool)
         except Exception as exc:
@@ -95,7 +96,7 @@ class DDSRunner:
             # the worker wall time is zero only because no worker result was
             # returned to the controller.
             failed = SolveResult(float("nan"), False, None, processors, 0,
-                                 worker_wall_seconds=0.0, status="failed",
+                                 worker_wall_seconds=time.perf_counter() - worker_started, status="failed",
                                  error=repr(exc))
             return observe_solve(self.state, failed, candidate, self.pool,
                                  self.discovery, self.config, reason)

@@ -1591,5 +1591,123 @@
     "reference_method": "CCSD(T)",
     "reference_exact": false,
     "reference_path": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\h14_sto\\evaluation.json"
+  },
+  {
+    "name": "h10_sto",
+    "status": "valid",
+    "determinant_dimension": 63504,
+    "runtime_dimension": 63504,
+    "seed_checks": [
+      {
+        "seed": 7,
+        "shape": [
+          1000000,
+          20
+        ],
+        "shots": 1000000,
+        "particle_numbers_valid": true
+      },
+      {
+        "seed": 11,
+        "shape": [
+          1000000,
+          20
+        ],
+        "shots": 1000000,
+        "particle_numbers_valid": true
+      },
+      {
+        "seed": 19,
+        "shape": [
+          1000000,
+          20
+        ],
+        "shots": 1000000,
+        "particle_numbers_valid": true
+      },
+      {
+        "seed": 23,
+        "shape": [
+          1000000,
+          20
+        ],
+        "shots": 1000000,
+        "particle_numbers_valid": true
+      },
+      {
+        "seed": 31,
+        "shape": [
+          1000000,
+          20
+        ],
+        "shots": 1000000,
+        "particle_numbers_valid": true
+      }
+    ],
+    "hf_energy_from_runtime": -5.015986456446917,
+    "hf_energy_from_molecule": -5.015986456446923,
+    "active_offset_error_ha": 5.329070518200751e-15,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "reference_path": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\h10_sto\\evaluation.json"
+  },
+  {
+    "name": "co_631",
+    "status": "valid",
+    "determinant_dimension": 11778624,
+    "runtime_dimension": 11778624,
+    "seed_checks": [
+      {
+        "seed": 7,
+        "shape": [
+          1000000,
+          28
+        ],
+        "shots": 1000000,
+        "particle_numbers_valid": true
+      },
+      {
+        "seed": 11,
+        "shape": [
+          1000000,
+          28
+        ],
+        "shots": 1000000,
+        "particle_numbers_valid": true
+      },
+      {
+        "seed": 19,
+        "shape": [
+          1000000,
+          28
+        ],
+        "shots": 1000000,
+        "particle_numbers_valid": true
+      },
+      {
+        "seed": 23,
+        "shape": [
+          1000000,
+          28
+        ],
+        "shots": 1000000,
+        "particle_numbers_valid": true
+      },
+      {
+        "seed": 31,
+        "shape": [
+          1000000,
+          28
+        ],
+        "shots": 1000000,
+        "particle_numbers_valid": true
+      }
+    ],
+    "hf_energy_from_runtime": -112.66720455887572,
+    "hf_energy_from_molecule": -112.66720455887564,
+    "active_offset_error_ha": 8.526512829121202e-14,
+    "reference_method": "CCSD(T)",
+    "reference_exact": false,
+    "reference_path": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\co_631\\evaluation.json"
   }
 ]

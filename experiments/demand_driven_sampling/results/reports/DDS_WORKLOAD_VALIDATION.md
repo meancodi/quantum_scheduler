@@ -1,6 +1,6 @@
 # DDS workload validation
 
-Validated 27/27 workloads. Every checkpoint has five memory-mapped sample streams of 1,000,000 shots, validated particle counts, and a separate evaluation reference.
+Validated 29/29 workloads. Every checkpoint has five memory-mapped sample streams of 1,000,000 shots, validated particle counts, and a separate evaluation reference.
 
 The active/runtime Hamiltonian offset check compares the runtime active-space HF determinant energy with an independently recomputed PySCF RHF energy; acceptance tolerance is 1e-7 Ha.
 
@@ -33,3 +33,5 @@ The active/runtime Hamiltonian offset check compares the runtime active-space HF
 | c2h4_631 | valid | 11778624 | 0.000e+00 | CCSD(T) |
 | h12_sto | valid | 853776 | 3.553e-15 | FCI |
 | h14_sto | valid | 11778624 | 3.553e-15 | CCSD(T) |
+| h10_sto | valid | 63504 | 5.329e-15 | FCI |
+| co_631 | valid | 11778624 | 8.527e-14 | CCSD(T) |

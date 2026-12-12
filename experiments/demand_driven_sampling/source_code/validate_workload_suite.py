@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -23,8 +24,12 @@ def hf_determinant_energy(h1, h2, n, nelec, offset):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--names", nargs="*", default=None)
+    args = parser.parse_args()
+    selected = [spec for spec in WORKLOADS if not args.names or spec["name"] in set(args.names)]
     rows = []
-    for spec in WORKLOADS:
+    for spec in selected:
         cache = CHECKPOINTS / spec["name"]
         runtime = np.load(cache / "runtime.npz", mmap_mode="r")
         n = int(runtime["norb"]); nelec = tuple(map(int, runtime["nelec"]))
@@ -53,6 +58,9 @@ def main():
         print(json.dumps({"name": spec["name"], "status": rows[-1]["status"],
                           "dimension": dimension, "offset_error_ha": offset_error}), flush=True)
     report = OUT / "reports" / "DDS_WORKLOAD_VALIDATION.json"
+    if args.names and report.exists():
+        prior = json.loads(report.read_text())
+        rows = [row for row in prior if row.get("name") not in set(args.names)] + rows
     report.write_text(json.dumps(rows, indent=2))
     valid = sum(row["status"] == "valid" for row in rows)
     (OUT / "reports" / "DDS_WORKLOAD_VALIDATION.md").write_text(

@@ -10,6 +10,8 @@ try:
     from ..shared.subspace import Subspace
     from ..shared.worker_adapter import WorkerAdapter
     from ..shared.resources import calculate_resources
+    from ..shared.runner import DDSRunner
+    from ..shared.sampling import SampleProvider
 except ImportError:
     from experiments.demand_driven_sampling.source_code.shared.state import RunState, SolveResult, observe_solve
     from experiments.demand_driven_sampling.source_code.shared.config import DDSConfig
@@ -17,6 +19,8 @@ except ImportError:
     from experiments.demand_driven_sampling.source_code.shared.subspace import Subspace
     from experiments.demand_driven_sampling.source_code.shared.worker_adapter import WorkerAdapter
     from experiments.demand_driven_sampling.source_code.shared.resources import calculate_resources
+    from experiments.demand_driven_sampling.source_code.shared.runner import DDSRunner
+    from experiments.demand_driven_sampling.source_code.shared.sampling import SampleProvider
 
 
 class ResourceSafetyTests(unittest.TestCase):
@@ -50,6 +54,7 @@ class ResourceSafetyTests(unittest.TestCase):
             self.assertNotEqual(base, changed)
         self.assertNotEqual(base, adapter._cache_identity(dict(task, expected_signature="sub-b")))
         self.assertNotEqual(base, adapter._cache_identity(dict(task, threads=2)))
+        self.assertNotEqual(base, adapter._cache_identity(dict(task, fresh_retry_identifier="retry-1")))
 
     def test_failed_status_is_not_upgraded_by_measurement_file(self):
         adapter = WorkerAdapter.__new__(WorkerAdapter)
@@ -86,6 +91,27 @@ class ResourceSafetyTests(unittest.TestCase):
         row = calculate_resources(state, 100, 0.0, 0.0, 1.0, 2.0,
                                   sample_ingestion_seconds=0.5)
         self.assertAlmostEqual(row["modeled_completion_seconds"], 8.5)
+
+    def test_controller_exception_retains_elapsed_worker_time(self):
+        class RaisingWorker:
+            def build_subspace(self, pool, requested_batch, previous_subspace=None):
+                return Subspace(((0,),), (0,), (0,))
+
+            def memory_feasible(self, subspace):
+                return True
+
+            def solve(self, subspace, processors, pool):
+                import time
+                time.sleep(0.01)
+                raise RuntimeError("synthetic worker failure")
+
+        runner = DDSRunner(SampleProvider([(0,)]), RaisingWorker(), 1,
+                           DDSConfig(max_iterations=1), is_valid=lambda sample: True)
+        runner.sample(1, "test")
+        candidate = runner.build_candidate(1)
+        row = runner.solve_candidate(candidate, "test", initial=True)
+        self.assertIsNone(row["solver_seconds"])
+        self.assertGreaterEqual(row["worker_wall_seconds"], 0.01)
 
 
 if __name__ == "__main__":
