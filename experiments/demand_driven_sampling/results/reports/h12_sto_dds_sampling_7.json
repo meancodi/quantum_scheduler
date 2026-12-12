@@ -1,0 +1,132 @@
+{
+  "name": "h12_sto",
+  "variant": "dds_sampling",
+  "seed": 7,
+  "history": [
+    {
+      "iteration": 1,
+      "cumulative_shots": 2205,
+      "unique_valid": 150,
+      "requested_batch": 100,
+      "selected_count": 100,
+      "determinant_dimension": 2156,
+      "configuration_surplus": 50,
+      "pool_utilization": 0.6666666666666666,
+      "discovery_rate": 0.06802721088435375,
+      "energy": -6.3898841813259,
+      "best_energy": -6.3898841813259,
+      "gain_mha": null,
+      "converged": true,
+      "processors": 1,
+      "solver_seconds": 0.09099539999988338,
+      "processor_seconds": 0.09099539999988338,
+      "cumulative_solver_seconds": 0.09099539999988338,
+      "cumulative_processor_seconds": 0.09099539999988338,
+      "peak_memory_bytes": 198053888,
+      "expansion_efficiency": null,
+      "resource_efficiency": null,
+      "decision_reason": "initial_classical_solve"
+    },
+    {
+      "iteration": 2,
+      "cumulative_shots": 4162,
+      "unique_valid": 225,
+      "requested_batch": 150,
+      "selected_count": 150,
+      "determinant_dimension": 3416,
+      "configuration_surplus": 75,
+      "pool_utilization": 0.6666666666666666,
+      "discovery_rate": 0.03907203907203907,
+      "energy": null,
+      "best_energy": -6.3898841813259,
+      "gain_mha": null,
+      "converged": false,
+      "processors": 1,
+      "solver_seconds": 1.4196974000005866,
+      "processor_seconds": 1.4196974000005866,
+      "cumulative_solver_seconds": 1.51069280000047,
+      "cumulative_processor_seconds": 1.51069280000047,
+      "peak_memory_bytes": 197791744,
+      "expansion_efficiency": null,
+      "resource_efficiency": null,
+      "decision_reason": "normal_subspace_expansion"
+    }
+  ],
+  "events": [
+    {
+      "event": "sampling",
+      "reason": "initial_sampling",
+      "requested_shots": 1000,
+      "new_valid_unique": 88,
+      "total_valid_unique": 88,
+      "total_shots": 1000,
+      "valid_samples": 1000,
+      "discovery_rate": 0.088,
+      "duplicate_ratio": 0.912
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 705,
+      "new_valid_unique": 41,
+      "total_valid_unique": 129,
+      "total_shots": 1705,
+      "valid_samples": 1705,
+      "discovery_rate": 0.05815602836879433,
+      "duplicate_ratio": 0.9243401759530792
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 500,
+      "new_valid_unique": 21,
+      "total_valid_unique": 150,
+      "total_shots": 2205,
+      "valid_samples": 2205,
+      "discovery_rate": 0.042,
+      "duplicate_ratio": 0.9319727891156463
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1103,
+      "new_valid_unique": 38,
+      "total_valid_unique": 188,
+      "total_shots": 3308,
+      "valid_samples": 3308,
+      "discovery_rate": 0.03445149592021759,
+      "duplicate_ratio": 0.9431680773881499
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 854,
+      "new_valid_unique": 37,
+      "total_valid_unique": 225,
+      "total_shots": 4162,
+      "valid_samples": 4162,
+      "discovery_rate": 0.04332552693208431,
+      "duplicate_ratio": 0.9459394521864488
+    },
+    {
+      "event": "termination",
+      "reason": "solver_failure",
+      "elapsed_seconds": 2.8800712000002022
+    }
+  ],
+  "resources": {
+    "requested_shots": 4162,
+    "quantum_submissions": 5,
+    "modeled_quantum_seconds": 0.14162000000000002,
+    "measured_solver_seconds": 1.51069280000047,
+    "allocated_processor_seconds": 1.51069280000047,
+    "allocated_processor_hours": 0.00041963688888901944,
+    "peak_memory_bytes": 198053888,
+    "modeled_completion_seconds": 3.0168675000010237,
+    "classical_solves": 2,
+    "best_energy": -6.3898841813259,
+    "termination_reason": "solver_failure"
+  },
+  "termination_reason": "solver_failure",
+  "reference_location": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\results\\validated_v2\\checkpoints\\h12_sto\\evaluation.json"
+}

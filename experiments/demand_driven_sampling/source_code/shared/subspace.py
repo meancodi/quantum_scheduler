@@ -1,0 +1,33 @@
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Subspace:
+    selected_configurations: tuple
+    alpha_strings: tuple
+    beta_strings: tuple
+
+    @property
+    def selected_count(self):
+        return len(self.selected_configurations)
+
+    @property
+    def dimension(self):
+        return len(self.alpha_strings) * len(self.beta_strings)
+
+    @property
+    def signature(self):
+        return self.alpha_strings, self.beta_strings
+
+    def contains(self, other):
+        return set(other.alpha_strings).issubset(self.alpha_strings) and set(other.beta_strings).issubset(self.beta_strings)
+
+
+def find_feasible_subspace(requested_batch, pool, previous_subspace, build_subspace, memory_feasible):
+    k = min(requested_batch, pool.unique_valid)
+    while k > 0:
+        candidate = build_subspace(pool=pool, requested_batch=k, previous_subspace=previous_subspace)
+        if candidate is not None and memory_feasible(candidate):
+            return candidate
+        k //= 2
+    return None

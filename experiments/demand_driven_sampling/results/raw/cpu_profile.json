@@ -1,0 +1,481 @@
+{
+  "source": "validated_v2 actual measured solves",
+  "rows": [
+    {
+      "name": "h12_sto",
+      "dimension": 121,
+      "processors": 2,
+      "median_solver_seconds": 0.017521550000083153,
+      "repetitions": 2
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 144,
+      "processors": 2,
+      "median_solver_seconds": 0.017244099999970786,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 156,
+      "processors": 2,
+      "median_solver_seconds": 0.036792700000205514,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 196,
+      "processors": 2,
+      "median_solver_seconds": 0.02156360000026325,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 1804,
+      "processors": 2,
+      "median_solver_seconds": 0.05409460000009858,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 1806,
+      "processors": 2,
+      "median_solver_seconds": 0.05008535000001757,
+      "repetitions": 2
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 1974,
+      "processors": 2,
+      "median_solver_seconds": 0.059472399999776826,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 2352,
+      "processors": 2,
+      "median_solver_seconds": 0.06244399999968664,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 8272,
+      "processors": 2,
+      "median_solver_seconds": 0.13737360000004628,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 8930,
+      "processors": 2,
+      "median_solver_seconds": 0.1544466000000284,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 9310,
+      "processors": 2,
+      "median_solver_seconds": 0.18307670000012877,
+      "repetitions": 3
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 9900,
+      "processors": 2,
+      "median_solver_seconds": 0.15873469999996814,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 11448,
+      "processors": 2,
+      "median_solver_seconds": 0.2737088000003496,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 11648,
+      "processors": 2,
+      "median_solver_seconds": 0.312463199999911,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 12190,
+      "processors": 2,
+      "median_solver_seconds": 0.2096587000000909,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 12870,
+      "processors": 2,
+      "median_solver_seconds": 0.21005879999984245,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 14036,
+      "processors": 2,
+      "median_solver_seconds": 0.2560582000000977,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 62001,
+      "processors": 1,
+      "median_solver_seconds": 1.336288699999841,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 62001,
+      "processors": 2,
+      "median_solver_seconds": 0.7234060000000682,
+      "repetitions": 2
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 62001,
+      "processors": 4,
+      "median_solver_seconds": 0.409896099999969,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 63754,
+      "processors": 1,
+      "median_solver_seconds": 1.2114610000003267,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 63754,
+      "processors": 2,
+      "median_solver_seconds": 0.6962557499998638,
+      "repetitions": 2
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 63754,
+      "processors": 4,
+      "median_solver_seconds": 0.5929264999999759,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 68850,
+      "processors": 1,
+      "median_solver_seconds": 1.2637939999999617,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 68850,
+      "processors": 2,
+      "median_solver_seconds": 0.9744314499998836,
+      "repetitions": 2
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 68850,
+      "processors": 4,
+      "median_solver_seconds": 0.444944200000009,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 69954,
+      "processors": 1,
+      "median_solver_seconds": 1.3345963500000835,
+      "repetitions": 2
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 69954,
+      "processors": 2,
+      "median_solver_seconds": 1.2283597499999814,
+      "repetitions": 8
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 69954,
+      "processors": 4,
+      "median_solver_seconds": 0.518244299999651,
+      "repetitions": 2
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 69954,
+      "processors": 8,
+      "median_solver_seconds": 0.8304347000002963,
+      "repetitions": 3
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 70490,
+      "processors": 1,
+      "median_solver_seconds": 1.2990662000001976,
+      "repetitions": 1
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 70490,
+      "processors": 2,
+      "median_solver_seconds": 0.7563439000000471,
+      "repetitions": 2
+    },
+    {
+      "name": "h12_sto",
+      "dimension": 70490,
+      "processors": 4,
+      "median_solver_seconds": 0.44474499999978434,
+      "repetitions": 1
+    },
+    {
+      "name": "h2_sto",
+      "dimension": 4,
+      "processors": 2,
+      "median_solver_seconds": 0.002576399999725254,
+      "repetitions": 3
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 48,
+      "processors": 2,
+      "median_solver_seconds": 0.014448350000066057,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 56,
+      "processors": 2,
+      "median_solver_seconds": 0.016382949999979246,
+      "repetitions": 4
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 72,
+      "processors": 2,
+      "median_solver_seconds": 0.014023600000200531,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 90,
+      "processors": 2,
+      "median_solver_seconds": 0.010884150000038062,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 357,
+      "processors": 2,
+      "median_solver_seconds": 0.01580764999994244,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 399,
+      "processors": 2,
+      "median_solver_seconds": 0.0290400999999747,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 400,
+      "processors": 2,
+      "median_solver_seconds": 0.01591574999997647,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 460,
+      "processors": 2,
+      "median_solver_seconds": 0.029876150000063717,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 576,
+      "processors": 2,
+      "median_solver_seconds": 0.01573065000002316,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 1188,
+      "processors": 2,
+      "median_solver_seconds": 0.02103314999999384,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 1296,
+      "processors": 2,
+      "median_solver_seconds": 0.01978249999979198,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 1406,
+      "processors": 2,
+      "median_solver_seconds": 0.032666900000094756,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 1476,
+      "processors": 2,
+      "median_solver_seconds": 0.020817000000079133,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 1677,
+      "processors": 2,
+      "median_solver_seconds": 0.04522540000016306,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3190,
+      "processors": 1,
+      "median_solver_seconds": 0.035410049999882176,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3190,
+      "processors": 2,
+      "median_solver_seconds": 0.043064300000196454,
+      "repetitions": 6
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3190,
+      "processors": 4,
+      "median_solver_seconds": 0.050161549999984345,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3190,
+      "processors": 8,
+      "median_solver_seconds": 0.05993100000000595,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3192,
+      "processors": 1,
+      "median_solver_seconds": 0.033921800000143776,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3192,
+      "processors": 2,
+      "median_solver_seconds": 0.04306739999992715,
+      "repetitions": 6
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3192,
+      "processors": 4,
+      "median_solver_seconds": 0.06801210000026003,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3192,
+      "processors": 8,
+      "median_solver_seconds": 0.05464609999989989,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3306,
+      "processors": 1,
+      "median_solver_seconds": 0.03774780000003375,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3306,
+      "processors": 2,
+      "median_solver_seconds": 0.06077699999991637,
+      "repetitions": 6
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3306,
+      "processors": 4,
+      "median_solver_seconds": 0.04569854999999734,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3306,
+      "processors": 8,
+      "median_solver_seconds": 0.05839900000000853,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3363,
+      "processors": 1,
+      "median_solver_seconds": 0.03989999999998872,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3363,
+      "processors": 2,
+      "median_solver_seconds": 0.04193395000015698,
+      "repetitions": 6
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3363,
+      "processors": 4,
+      "median_solver_seconds": 0.04904620000002069,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3363,
+      "processors": 8,
+      "median_solver_seconds": 0.05259189999992486,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3480,
+      "processors": 1,
+      "median_solver_seconds": 0.020608199999969656,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3480,
+      "processors": 2,
+      "median_solver_seconds": 0.027637299999696552,
+      "repetitions": 7
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3480,
+      "processors": 4,
+      "median_solver_seconds": 0.02759644999991906,
+      "repetitions": 2
+    },
+    {
+      "name": "h8_sto",
+      "dimension": 3480,
+      "processors": 8,
+      "median_solver_seconds": 0.02881694999996398,
+      "repetitions": 2
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "status": "completed",
+  "task": {
+    "operation": "solve",
+    "name": "h12_sto",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_full\\cache\\h12_sto_7",
+    "seed": 7,
+    "shots": 100000,
+    "batch": 1200,
+    "threads": 1,
+    "memory_limit_bytes": 8589934592,
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_full\\raw\\f8b74fe0669808ff\\measurement.json"
+  },
+  "wall_seconds": 3.0087595999993937,
+  "aggregate_peak_rss_bytes": 215355392,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_full\\raw\\f8b74fe0669808ff",
+  "measurement": {
+    "energy": -6.448276859259813,
+    "classical_seconds": 1.3246546000000308,
+    "postprocessing_seconds": 0.3677709000003233,
+    "cpu_seconds": 1.328125,
+    "processor_seconds": 1.3246546000000308,
+    "utilization_percent": 100.26198527525358,
+    "shots": 100000,
+    "unique": 1205,
+    "invalid": 0,
+    "duplicate_ratio": 0.98795,
+    "selected": 1200,
+    "determinant_dimension": 68380,
+    "coverage": 0.0014113772230655347,
+    "unseen_mass": 0.00583,
+    "entropy": 1.3837206286463872,
+    "represented_mass": 0.99995,
+    "occupations": [
+      [
+        0.9902481620619131,
+        0.9877967641000643,
+        0.9832633138864436,
+        0.9744305685680378,
+        0.9556597346364686,
+        0.9082687582487173,
+        0.09721898749903166,
+        0.045395808078801274,
+        0.024817419613583035,
+        0.015003379929001727,
+        0.010153126843080543,
+        0.007743976534878377
+      ],
+      [
+        0.9901260505793551,
+        0.9878457904938853,
+        0.9831907352397451,
+        0.9742822112607623,
+        0.95578611992663,
+        0.908280353203829,
+        0.09727949247919224,
+        0.045661643389334684,
+        0.0247128359737284,
+        0.015045237251517907,
+        0.010112832224690145,
+        0.007676697977348109
+      ]
+    ],
+    "convergence": true,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Captured PySCF kernel convergence; earlier measurements may have null"
+  }
+}

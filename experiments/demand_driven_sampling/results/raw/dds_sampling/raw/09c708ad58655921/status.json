@@ -1,0 +1,61 @@
+{
+  "status": "completed",
+  "task": {
+    "operation": "solve",
+    "name": "h8_sto",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_sampling\\cache\\h8_sto_7",
+    "seed": 7,
+    "shots": 45309,
+    "batch": 150,
+    "threads": 1,
+    "memory_limit_bytes": 8589934592,
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_sampling\\raw\\09c708ad58655921\\measurement.json"
+  },
+  "wall_seconds": 1.4692699999995966,
+  "aggregate_peak_rss_bytes": 197455872,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_sampling\\raw\\09c708ad58655921",
+  "measurement": {
+    "energy": -4.303881263851417,
+    "classical_seconds": 0.012701399999968999,
+    "postprocessing_seconds": 0.10923670000011043,
+    "cpu_seconds": 0.0,
+    "processor_seconds": 0.012701399999968999,
+    "utilization_percent": 0.0,
+    "shots": 45309,
+    "unique": 225,
+    "invalid": 0,
+    "duplicate_ratio": 0.9950340991855923,
+    "selected": 150,
+    "determinant_dimension": 1295,
+    "coverage": 0.04591836734693878,
+    "unseen_mass": 0.0014566642388929353,
+    "entropy": 0.8435112724970847,
+    "represented_mass": 0.9981460636959545,
+    "occupations": [
+      [
+        0.9892293045310884,
+        0.9835115174408489,
+        0.9696755787638315,
+        0.9300438717917245,
+        0.07503929166034981,
+        0.029673825462503623,
+        0.014253014351794956,
+        0.008573595997859087
+      ],
+      [
+        0.9892095267447931,
+        0.983506540225561,
+        0.9698774078014448,
+        0.9294917333826567,
+        0.07470458271255101,
+        0.0301084115680966,
+        0.014566886237109977,
+        0.008534911327788226
+      ]
+    ],
+    "convergence": true,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Captured PySCF kernel convergence; earlier measurements may have null"
+  }
+}

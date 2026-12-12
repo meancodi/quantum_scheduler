@@ -1,0 +1,11 @@
+{
+  "operation": "solve",
+  "name": "h2_sto",
+  "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_basic\\cache\\h2_sto_7",
+  "seed": 7,
+  "shots": 4000,
+  "batch": 2,
+  "threads": 1,
+  "memory_limit_bytes": 8589934592,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_basic\\raw\\773bd680cac1d661\\measurement.json"
+}

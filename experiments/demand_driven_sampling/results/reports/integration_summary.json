@@ -1,0 +1,30 @@
+[
+  {
+    "name": "h8_sto",
+    "variant": "dds_basic",
+    "solves": 4,
+    "shots": 85000,
+    "termination": "solver_failure"
+  },
+  {
+    "name": "h8_sto",
+    "variant": "dds_sampling",
+    "solves": 4,
+    "shots": 100000,
+    "termination": "shot_budget_exhausted"
+  },
+  {
+    "name": "h8_sto",
+    "variant": "dds_batch",
+    "solves": 4,
+    "shots": 100000,
+    "termination": "shot_budget_exhausted"
+  },
+  {
+    "name": "h8_sto",
+    "variant": "dds_full",
+    "solves": 4,
+    "shots": 100000,
+    "termination": "shot_budget_exhausted"
+  }
+]
