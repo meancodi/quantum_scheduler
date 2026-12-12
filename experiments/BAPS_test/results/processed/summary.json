@@ -1,0 +1,21 @@
+{
+  "workloads": [
+    "h10_sto",
+    "h12_sto",
+    "h14_sto"
+  ],
+  "seeds": [
+    7,
+    11
+  ],
+  "exact_target_attainment": 0.045454545454545456,
+  "oracle_headroom_mean_one_shot": -1.0077055198651932,
+  "oracle_headroom_mean_nested": null,
+  "scheduler_replay": {
+    "jobs": 6,
+    "fifo_serial_time": 12.485374900003663,
+    "perfect_information_four_slot_makespan": 4.027512900010624,
+    "ordering_policy": "FIFO versus duration-aware hindsight replay"
+  },
+  "cache_entries": 42
+}

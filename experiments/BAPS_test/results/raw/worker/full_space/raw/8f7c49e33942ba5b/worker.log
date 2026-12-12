@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "D:\quantum_scheduler\experiments\chemistry_marginal_progress\source_code\validated\worker.py", line 219, in <module>
+    result = solve_explicit_subspace(task)
+  File "D:\quantum_scheduler\experiments\chemistry_marginal_progress\source_code\validated\worker.py", line 175, in solve_explicit_subspace
+    raise ValueError('explicit subspace signature mismatch')
+ValueError: explicit subspace signature mismatch

@@ -1,0 +1,68 @@
+[
+  {
+    "workload": "h10_sto",
+    "seed": 7,
+    "reference_exact": true,
+    "fixed_cost": 2.2357437999951073,
+    "one_shot_oracle_cost": 4.760830600001208,
+    "nested_ladder_oracle_cost": null,
+    "fixed_error_ha": null,
+    "one_shot_headroom": -1.1294168857861204,
+    "nested_headroom": null
+  },
+  {
+    "workload": "h10_sto",
+    "seed": 11,
+    "reference_exact": true,
+    "fixed_cost": 2.2074368000004325,
+    "one_shot_oracle_cost": 4.163212900002254,
+    "nested_ladder_oracle_cost": null,
+    "fixed_error_ha": null,
+    "one_shot_headroom": -0.885994153944266,
+    "nested_headroom": null
+  },
+  {
+    "workload": "h12_sto",
+    "seed": 7,
+    "reference_exact": true,
+    "fixed_cost": 1.9951630000057048,
+    "one_shot_oracle_cost": null,
+    "nested_ladder_oracle_cost": null,
+    "fixed_error_ha": null,
+    "one_shot_headroom": null,
+    "nested_headroom": null
+  },
+  {
+    "workload": "h12_sto",
+    "seed": 11,
+    "reference_exact": true,
+    "fixed_cost": 1.9676964999950723,
+    "one_shot_oracle_cost": null,
+    "nested_ladder_oracle_cost": null,
+    "fixed_error_ha": null,
+    "one_shot_headroom": null,
+    "nested_headroom": null
+  },
+  {
+    "workload": "h14_sto",
+    "seed": 7,
+    "reference_exact": false,
+    "fixed_cost": 2.046984900002426,
+    "one_shot_oracle_cost": null,
+    "nested_ladder_oracle_cost": null,
+    "fixed_error_ha": null,
+    "one_shot_headroom": null,
+    "nested_headroom": null
+  },
+  {
+    "workload": "h14_sto",
+    "seed": 11,
+    "reference_exact": false,
+    "fixed_cost": 2.0323499000049194,
+    "one_shot_oracle_cost": null,
+    "nested_ladder_oracle_cost": null,
+    "fixed_error_ha": null,
+    "one_shot_headroom": null,
+    "nested_headroom": null
+  }
+]

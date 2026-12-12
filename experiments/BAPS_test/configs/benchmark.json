@@ -1,0 +1,11 @@
+{
+  "workloads": ["h10_sto", "h12_sto", "h14_sto"],
+  "seeds": [7, 11],
+  "processors": [1, 2, 4, 8],
+  "shot_grid": [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000],
+  "quantum_seconds_per_shot": [0.000001, 0.00001, 0.0001],
+  "submission_overhead_seconds": 0.02,
+  "memory_limit_bytes": 8589934592,
+  "host_reserve_bytes": 536870912,
+  "reference_policy": "offline_post_execution_only"
+}

@@ -1,0 +1,6 @@
+{
+  "jobs": 6,
+  "fifo_serial_time": 12.485374900003663,
+  "perfect_information_four_slot_makespan": 4.027512900010624,
+  "ordering_policy": "FIFO versus duration-aware hindsight replay"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "workload": "h10_sto",
+    "seed": 7,
+    "processors": 1,
+    "determinant_dimension": 63504,
+    "subspace_signature": "83d51520a36db0a4d4fe5c98adbc597e7127ef7b7ca7df196d0c6e086b7dc659",
+    "energy": -5.2527083337974165,
+    "converged": true,
+    "solver_seconds": 0.4857856000016909,
+    "worker_wall_seconds": 1.7512901000009151,
+    "peak_memory_bytes": 424030208,
+    "status": "completed",
+    "error": null,
+    "cache_hit": false,
+    "logical_execution_seconds": 1.7512901000009151,
+    "comparison": "direct_full_space_fci",
+    "sampling_bypassed": true
+  },
+  {
+    "workload": "h12_sto",
+    "seed": 7,
+    "processors": 1,
+    "determinant_dimension": 853776,
+    "subspace_signature": "9cab58b00cb0c68c556087578456d837dde2f9439a09c0b35f7054b84815d6cd",
+    "energy": -6.452815855316931,
+    "converged": true,
+    "solver_seconds": 9.595434900002147,
+    "worker_wall_seconds": 10.889305999997305,
+    "peak_memory_bytes": 608231424,
+    "status": "completed",
+    "error": null,
+    "cache_hit": false,
+    "logical_execution_seconds": 10.889305999997305,
+    "comparison": "direct_full_space_fci",
+    "sampling_bypassed": true
+  }
+]
