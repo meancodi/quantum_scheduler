@@ -1,0 +1,71 @@
+{
+  "status": "completed",
+  "isolated_wall_seconds": {
+    "hf_sto": 1.7582527999998092,
+    "h12_sto": 2.039526300000034
+  },
+  "concurrent_wall_seconds": 2.141818300000068,
+  "concurrent_results": [
+    {
+      "status": "completed",
+      "workload": "hf_sto",
+      "wall_seconds": 2.0476423999998588,
+      "peak_aggregate_rss_bytes": 385486848,
+      "energy": -98.59156626139003,
+      "converged": true,
+      "solver_seconds": 0.018256300000302872,
+      "processors": 2,
+      "source_trace": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\355ce08c53ca854d7c58.json",
+      "source_subspace_signature": "1a38cbad66748d1eb3613faaf5442aff434fa368328e692de3bf19caadcb37bb",
+      "determinant_dimension": 6
+    },
+    {
+      "status": "completed",
+      "workload": "h12_sto",
+      "wall_seconds": 2.1398446000002878,
+      "peak_aggregate_rss_bytes": 388853760,
+      "energy": -6.389974812336781,
+      "converged": true,
+      "solver_seconds": 0.11912519999987126,
+      "processors": 2,
+      "source_trace": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\fe1015d63d030b343abf.json",
+      "source_subspace_signature": "b6b0820cb491fb44d85ef1ecf9239d6870019aae141a945294a6945c56b73836",
+      "determinant_dimension": 1804
+    }
+  ],
+  "isolated_results": [
+    {
+      "status": "completed",
+      "workload": "hf_sto",
+      "wall_seconds": 1.7582527999998092,
+      "peak_aggregate_rss_bytes": 385802240,
+      "energy": -98.59156626139003,
+      "converged": true,
+      "solver_seconds": 0.01875479999989693,
+      "processors": 2,
+      "source_trace": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\355ce08c53ca854d7c58.json",
+      "source_subspace_signature": "1a38cbad66748d1eb3613faaf5442aff434fa368328e692de3bf19caadcb37bb",
+      "determinant_dimension": 6
+    },
+    {
+      "status": "completed",
+      "workload": "h12_sto",
+      "wall_seconds": 2.039526300000034,
+      "peak_aggregate_rss_bytes": 387993600,
+      "energy": -6.389974812336781,
+      "converged": true,
+      "solver_seconds": 0.08688960000017687,
+      "processors": 2,
+      "source_trace": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\fe1015d63d030b343abf.json",
+      "source_subspace_signature": "b6b0820cb491fb44d85ef1ecf9239d6870019aae141a945294a6945c56b73836",
+      "determinant_dimension": 1804
+    }
+  ],
+  "contention_slowdown": {
+    "hf_sto": 1.1645893013792334,
+    "h12_sto": 1.0491870587794097
+  },
+  "resource_limit_bytes": 8589934592,
+  "worker_source": "D:\\quantum_scheduler\\experiments\\chemistry_marginal_progress\\source_code\\validated\\worker.py",
+  "note": "Actual concurrent validated-worker subprocesses; quantum execution remains modeled in the scheduling experiment."
+}

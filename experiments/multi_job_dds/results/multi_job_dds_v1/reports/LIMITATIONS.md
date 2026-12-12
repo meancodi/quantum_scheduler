@@ -1,0 +1,3 @@
+# Limitations
+
+This is a small two-seed, four-workload, discrete-event replay. Quantum execution is modeled, and classical solver durations come from isolated numerical traces; no replay result claims real concurrent contention. The simplified one-quantum-resource model, fixed eight-processor capacity, trace compatibility limits and CPU prediction errors constrain interpretation. The three literature-inspired standalone baselines are local adaptations, not reproductions of their source systems.

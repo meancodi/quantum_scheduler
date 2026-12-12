@@ -1,0 +1,313 @@
+{
+  "strategy": "stage_balanced",
+  "makespan_seconds": 4.043212499996589,
+  "mean_job_completion_seconds": 3.210398749997257,
+  "median_job_completion_seconds": 4.043212499996589,
+  "maximum_job_completion_seconds": 4.043212499996589,
+  "total_requested_quantum_shots": 200000,
+  "total_allocated_processor_hours": 0.00671824999999242,
+  "quantum_resource_utilization": 0.5045492909417255,
+  "classical_processor_utilization": 0.7477253545291372,
+  "peak_aggregate_memory_bytes": 413233152,
+  "quantum_queue_idle_seconds": 2.0032124999965886,
+  "classical_resource_idle_processor_seconds": 8.16,
+  "total_numerical_solves": 2,
+  "completed_jobs": 2,
+  "chemical_accuracy_jobs": 1,
+  "decisions": [
+    {
+      "job_id": "hf_sto:11",
+      "workload": "hf_sto",
+      "seed": 11,
+      "strategy": "stage_balanced",
+      "action_index": 1,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 0.0,
+      "quantum_start_seconds": 0.0,
+      "quantum_end_seconds": 1.02,
+      "classical_start_seconds": 1.02,
+      "classical_end_seconds": 2.3775849999979255,
+      "quantum_wait_seconds": 0.0,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 100000,
+      "quantum_submissions": 1,
+      "quantum_seconds": 1.02,
+      "classical_seconds": 1.3575849999979255,
+      "solver_seconds": 0.012738199999148492,
+      "processors": 8,
+      "peak_memory_bytes": 413233152,
+      "cumulative_shots": 100000,
+      "cumulative_processor_seconds": 10.860679999983404,
+      "cumulative_quantum_seconds": 1.02,
+      "energy": -98.59660343692839,
+      "converged": true,
+      "selected_count": 9,
+      "determinant_dimension": 25,
+      "discovery_rate": 9e-05,
+      "gain_mha": null,
+      "decision_reason": "minimum_quantum_classical_stage_imbalance",
+      "decision_detail": {}
+    },
+    {
+      "job_id": "h12_sto:11",
+      "workload": "h12_sto",
+      "seed": 11,
+      "strategy": "stage_balanced",
+      "action_index": 1,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 0.0,
+      "quantum_start_seconds": 1.02,
+      "quantum_end_seconds": 2.04,
+      "classical_start_seconds": 2.3775849999979255,
+      "classical_end_seconds": 4.043212499996589,
+      "quantum_wait_seconds": 1.02,
+      "classical_wait_seconds": 0.33758499999792546,
+      "quantum_shots": 100000,
+      "quantum_submissions": 1,
+      "quantum_seconds": 1.02,
+      "classical_seconds": 1.6656274999986636,
+      "solver_seconds": 0.37744329999986803,
+      "processors": 8,
+      "peak_memory_bytes": 318865408,
+      "cumulative_shots": 100000,
+      "cumulative_processor_seconds": 13.325019999989308,
+      "cumulative_quantum_seconds": 1.02,
+      "energy": -6.447651788088464,
+      "converged": true,
+      "selected_count": 1209,
+      "determinant_dimension": 63754,
+      "discovery_rate": 0.01209,
+      "gain_mha": null,
+      "decision_reason": "minimum_quantum_classical_stage_imbalance",
+      "decision_detail": {}
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "hf_sto:11",
+      "workload": "hf_sto",
+      "seed": 11,
+      "strategy": "stage_balanced",
+      "arrival_seconds": 0.0,
+      "first_execution_seconds": 1.02,
+      "completion_seconds": 2.3775849999979255,
+      "response_seconds": 2.3775849999979255,
+      "quantum_queue_wait_seconds": 0.0,
+      "classical_resource_wait_seconds": 0.0,
+      "measured_classical_seconds": 1.3575849999979255,
+      "modeled_quantum_seconds": 1.02,
+      "requested_quantum_shots": 100000,
+      "allocated_processor_hours": 0.0030168555555509457,
+      "peak_memory_bytes": 413233152,
+      "final_energy_error_ha": 2.074305912458385e-05,
+      "best_energy_error_ha": 2.074305912458385e-05,
+      "reference_energy": -98.59662417998751,
+      "termination_reason": "replay_trace_completed",
+      "reference_exact": true,
+      "reference_method": "FCI",
+      "thresholds": {
+        "0.0016": {
+          "status": "successful",
+          "time_seconds": 2.3775849999979255,
+          "shots": 100000,
+          "processor_hours": 0.0030168555555509457,
+          "quantum_seconds": 1.02,
+          "action_index": 1
+        },
+        "0.005": {
+          "status": "successful",
+          "time_seconds": 2.3775849999979255,
+          "shots": 100000,
+          "processor_hours": 0.0030168555555509457,
+          "quantum_seconds": 1.02,
+          "action_index": 1
+        },
+        "0.01": {
+          "status": "successful",
+          "time_seconds": 2.3775849999979255,
+          "shots": 100000,
+          "processor_hours": 0.0030168555555509457,
+          "quantum_seconds": 1.02,
+          "action_index": 1
+        }
+      },
+      "history": [
+        {
+          "job_id": "hf_sto:11",
+          "workload": "hf_sto",
+          "seed": 11,
+          "strategy": "stage_balanced",
+          "action_index": 1,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 0.0,
+          "quantum_start_seconds": 0.0,
+          "quantum_end_seconds": 1.02,
+          "classical_start_seconds": 1.02,
+          "classical_end_seconds": 2.3775849999979255,
+          "quantum_wait_seconds": 0.0,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 100000,
+          "quantum_submissions": 1,
+          "quantum_seconds": 1.02,
+          "classical_seconds": 1.3575849999979255,
+          "solver_seconds": 0.012738199999148492,
+          "processors": 8,
+          "peak_memory_bytes": 413233152,
+          "cumulative_shots": 100000,
+          "cumulative_processor_seconds": 10.860679999983404,
+          "cumulative_quantum_seconds": 1.02,
+          "energy": -98.59660343692839,
+          "converged": true,
+          "selected_count": 9,
+          "determinant_dimension": 25,
+          "discovery_rate": 9e-05,
+          "gain_mha": null,
+          "decision_reason": "minimum_quantum_classical_stage_imbalance",
+          "decision_detail": {}
+        }
+      ],
+      "trace_provenance": {
+        "source_path": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\fbb621bcc6a50fee895d.json",
+        "source_strategy": "stage_balanced_allocation",
+        "policy_hash": "d61b218ffd273389af8f9d900a4f1edbfce37682e18a5cbd2822626d834183d1",
+        "worker_source_hash": "4798a1e89e47cc7c640fa5cfb042e48f506297ec93680f43c27e63a96ecaf0be",
+        "manifest_hash": "2bf7b9a784c79704ed7211cd2d555786c1670ef60bf0b250acc1c0f50b17ebb2",
+        "replay_model": "measured_isolated_worker_wall_time_plus_modeled_quantum_and_queue_time"
+      },
+      "isolated_response_seconds": 2.3775849999979255,
+      "slowdown": 1.0
+    },
+    {
+      "job_id": "h12_sto:11",
+      "workload": "h12_sto",
+      "seed": 11,
+      "strategy": "stage_balanced",
+      "arrival_seconds": 0.0,
+      "first_execution_seconds": 2.3775849999979255,
+      "completion_seconds": 4.043212499996589,
+      "response_seconds": 4.043212499996589,
+      "quantum_queue_wait_seconds": 1.02,
+      "classical_resource_wait_seconds": 0.33758499999792546,
+      "measured_classical_seconds": 1.6656274999986636,
+      "modeled_quantum_seconds": 1.02,
+      "requested_quantum_shots": 100000,
+      "allocated_processor_hours": 0.0037013944444414747,
+      "peak_memory_bytes": 318865408,
+      "final_energy_error_ha": 0.005164067302978026,
+      "best_energy_error_ha": 0.005164067302978026,
+      "reference_energy": -6.452815855391442,
+      "termination_reason": "replay_trace_completed",
+      "reference_exact": true,
+      "reference_method": "FCI",
+      "thresholds": {
+        "0.01": {
+          "status": "successful",
+          "time_seconds": 4.043212499996589,
+          "shots": 100000,
+          "processor_hours": 0.0037013944444414747,
+          "quantum_seconds": 1.02,
+          "action_index": 1
+        },
+        "0.0016": {
+          "status": "censored"
+        },
+        "0.005": {
+          "status": "censored"
+        }
+      },
+      "history": [
+        {
+          "job_id": "h12_sto:11",
+          "workload": "h12_sto",
+          "seed": 11,
+          "strategy": "stage_balanced",
+          "action_index": 1,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 0.0,
+          "quantum_start_seconds": 1.02,
+          "quantum_end_seconds": 2.04,
+          "classical_start_seconds": 2.3775849999979255,
+          "classical_end_seconds": 4.043212499996589,
+          "quantum_wait_seconds": 1.02,
+          "classical_wait_seconds": 0.33758499999792546,
+          "quantum_shots": 100000,
+          "quantum_submissions": 1,
+          "quantum_seconds": 1.02,
+          "classical_seconds": 1.6656274999986636,
+          "solver_seconds": 0.37744329999986803,
+          "processors": 8,
+          "peak_memory_bytes": 318865408,
+          "cumulative_shots": 100000,
+          "cumulative_processor_seconds": 13.325019999989308,
+          "cumulative_quantum_seconds": 1.02,
+          "energy": -6.447651788088464,
+          "converged": true,
+          "selected_count": 1209,
+          "determinant_dimension": 63754,
+          "discovery_rate": 0.01209,
+          "gain_mha": null,
+          "decision_reason": "minimum_quantum_classical_stage_imbalance",
+          "decision_detail": {}
+        }
+      ],
+      "trace_provenance": {
+        "source_path": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\a6a962fbdb8d584aacd8.json",
+        "source_strategy": "stage_balanced_allocation",
+        "policy_hash": "d61b218ffd273389af8f9d900a4f1edbfce37682e18a5cbd2822626d834183d1",
+        "worker_source_hash": "4798a1e89e47cc7c640fa5cfb042e48f506297ec93680f43c27e63a96ecaf0be",
+        "manifest_hash": "2bf7b9a784c79704ed7211cd2d555786c1670ef60bf0b250acc1c0f50b17ebb2",
+        "replay_model": "measured_isolated_worker_wall_time_plus_modeled_quantum_and_queue_time"
+      },
+      "isolated_response_seconds": 2.6856274999986636,
+      "slowdown": 1.5055001112397757
+    }
+  ],
+  "quantum_intervals": [
+    [
+      0.0,
+      1.02
+    ],
+    [
+      1.02,
+      2.04
+    ]
+  ],
+  "classical_intervals": [
+    {
+      "start": 1.02,
+      "end": 2.3775849999979255,
+      "processors": 8,
+      "memory_bytes": 413233152,
+      "job_id": "hf_sto:11"
+    },
+    {
+      "start": 2.3775849999979255,
+      "end": 4.043212499996589,
+      "processors": 8,
+      "memory_bytes": 318865408,
+      "job_id": "h12_sto:11"
+    }
+  ],
+  "experiment_id": "simultaneous__two_job_mixed__seed11__stage_balanced",
+  "scenario": "simultaneous",
+  "group": "two_job_mixed",
+  "seed": 11,
+  "workloads": [
+    "hf_sto",
+    "h12_sto"
+  ],
+  "arrivals": [
+    0.0,
+    0.0
+  ],
+  "resource_capacity": {
+    "processors": 8,
+    "memory_bytes": 8589934592,
+    "quantum_shot_seconds": 1e-05,
+    "quantum_submission_seconds": 0.02
+  },
+  "source": "compatible DDS standalone numerical traces",
+  "reference_energies_used_by_policy": false,
+  "mean_slowdown": 1.2527500556198878,
+  "maximum_slowdown": 1.5055001112397757
+}

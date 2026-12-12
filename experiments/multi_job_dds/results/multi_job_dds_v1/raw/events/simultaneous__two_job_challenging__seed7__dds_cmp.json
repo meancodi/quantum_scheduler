@@ -1,0 +1,1809 @@
+{
+  "strategy": "dds_cmp",
+  "makespan_seconds": 28.769711500001428,
+  "mean_job_completion_seconds": 20.686640400000613,
+  "median_job_completion_seconds": 28.769711500001428,
+  "maximum_job_completion_seconds": 28.769711500001428,
+  "total_requested_quantum_shots": 1300636,
+  "total_allocated_processor_hours": 0.021367886611112934,
+  "quantum_resource_utilization": 0.5598373831450899,
+  "classical_processor_utilization": 0.3342247271058086,
+  "peak_aggregate_memory_bytes": 730783744,
+  "quantum_queue_idle_seconds": 12.66335150000143,
+  "classical_resource_idle_processor_seconds": 153.23330020000486,
+  "total_numerical_solves": 14,
+  "completed_jobs": 2,
+  "chemical_accuracy_jobs": 2,
+  "decisions": [
+    {
+      "job_id": "c2h2_sto:7",
+      "workload": "c2h2_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 1,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 0.0,
+      "quantum_start_seconds": 0.0,
+      "quantum_end_seconds": 0.03,
+      "classical_start_seconds": 0.03,
+      "classical_end_seconds": 1.39705240000083,
+      "quantum_wait_seconds": 0.0,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 1000,
+      "quantum_submissions": 1,
+      "quantum_seconds": 0.03,
+      "classical_seconds": 1.36705240000083,
+      "solver_seconds": 0.034677100000408245,
+      "processors": 1,
+      "peak_memory_bytes": 407941120,
+      "cumulative_shots": 1000,
+      "cumulative_processor_seconds": 1.36705240000083,
+      "cumulative_quantum_seconds": 0.03,
+      "energy": -75.98885163790669,
+      "converged": true,
+      "selected_count": 44,
+      "determinant_dimension": 340,
+      "discovery_rate": 0.044,
+      "gain_mha": null,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 0.0,
+        "candidate_scores": [
+          {
+            "job_id": "c2h2_sto:7",
+            "progress": 0.0,
+            "cost": 1.39705240000083,
+            "progress_normalized": 0.0,
+            "cost_normalized": 0.0,
+            "aging": 0.0,
+            "score": 0.0
+          },
+          {
+            "job_id": "h12_sto:7",
+            "progress": 0.0,
+            "cost": 1.4452047999996285,
+            "progress_normalized": 0.0,
+            "cost_normalized": 1.0,
+            "aging": 0.0,
+            "score": -1.0
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "h12_sto:7",
+      "workload": "h12_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 1,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 0.0,
+      "quantum_start_seconds": 0.03,
+      "quantum_end_seconds": 0.06,
+      "classical_start_seconds": 0.06,
+      "classical_end_seconds": 1.4752047999996285,
+      "quantum_wait_seconds": 0.03,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 1000,
+      "quantum_submissions": 1,
+      "quantum_seconds": 0.03,
+      "classical_seconds": 1.4152047999996284,
+      "solver_seconds": 0.07963670000026468,
+      "processors": 1,
+      "peak_memory_bytes": 290246656,
+      "cumulative_shots": 1000,
+      "cumulative_processor_seconds": 1.4152047999996284,
+      "cumulative_quantum_seconds": 0.03,
+      "energy": -6.389974812336774,
+      "converged": true,
+      "selected_count": 88,
+      "determinant_dimension": 1804,
+      "discovery_rate": 0.088,
+      "gain_mha": null,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 0.49731835496633736,
+        "candidate_scores": [
+          {
+            "job_id": "c2h2_sto:7",
+            "progress": 0.5,
+            "cost": 2.809171199996015,
+            "progress_normalized": 1.0,
+            "cost_normalized": 1.0,
+            "aging": 0.0,
+            "score": 0.0
+          },
+          {
+            "job_id": "h12_sto:7",
+            "progress": 0.0,
+            "cost": 1.4452047999996285,
+            "progress_normalized": 0.0,
+            "cost_normalized": 0.0,
+            "aging": 0.49731835496633736,
+            "score": 0.49731835496633736
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "c2h2_sto:7",
+      "workload": "c2h2_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 2,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 1.39705240000083,
+      "quantum_start_seconds": 1.39705240000083,
+      "quantum_end_seconds": 1.44706240000083,
+      "classical_start_seconds": 1.44706240000083,
+      "classical_end_seconds": 2.8266429999988376,
+      "quantum_wait_seconds": 0.0,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 1001,
+      "quantum_submissions": 2,
+      "quantum_seconds": 0.05001,
+      "classical_seconds": 1.3795805999980075,
+      "solver_seconds": 0.03488579999975627,
+      "processors": 2,
+      "peak_memory_bytes": 408924160,
+      "cumulative_shots": 2001,
+      "cumulative_processor_seconds": 4.126213599996845,
+      "cumulative_quantum_seconds": 0.08001,
+      "energy": -75.99972002269163,
+      "converged": true,
+      "selected_count": 66,
+      "determinant_dimension": 696,
+      "discovery_rate": 0.03498250874562719,
+      "gain_mha": 10.868384784942009,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 0.013937898412602831,
+        "candidate_scores": [
+          {
+            "job_id": "c2h2_sto:7",
+            "progress": 0.5,
+            "cost": 2.809171199996015,
+            "progress_normalized": 0.0,
+            "cost_normalized": 0.0,
+            "aging": 0.013937898412602831,
+            "score": 0.013937898412602831
+          },
+          {
+            "job_id": "h12_sto:7",
+            "progress": 0.5,
+            "cost": 5.607186799993613,
+            "progress_normalized": 0.0,
+            "cost_normalized": 1.0,
+            "aging": 0.0,
+            "score": -1.0
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "c2h2_sto:7",
+      "workload": "c2h2_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 3,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 2.8266429999988376,
+      "quantum_start_seconds": 2.8266429999988376,
+      "quantum_end_seconds": 2.9805829999988376,
+      "classical_start_seconds": 2.9805829999988376,
+      "classical_end_seconds": 4.3924368999998435,
+      "quantum_wait_seconds": 0.0,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 5394,
+      "quantum_submissions": 5,
+      "quantum_seconds": 0.15394000000000002,
+      "classical_seconds": 1.411853900001006,
+      "solver_seconds": 0.06796660000327392,
+      "processors": 2,
+      "peak_memory_bytes": 409268224,
+      "cumulative_shots": 7395,
+      "cumulative_processor_seconds": 6.949921399998857,
+      "cumulative_quantum_seconds": 0.23395000000000002,
+      "energy": -76.0127347167633,
+      "converged": true,
+      "selected_count": 132,
+      "determinant_dimension": 2024,
+      "discovery_rate": 0.008845208845208846,
+      "gain_mha": 13.014694071671329,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 1.0,
+        "candidate_scores": [
+          {
+            "job_id": "c2h2_sto:7",
+            "progress": 1.0,
+            "cost": 2.977647800002012,
+            "progress_normalized": 1.0,
+            "cost_normalized": 0.0,
+            "aging": 0.0,
+            "score": 1.0
+          },
+          {
+            "job_id": "h12_sto:7",
+            "progress": 0.5,
+            "cost": 5.607186799993613,
+            "progress_normalized": 0.0,
+            "cost_normalized": 1.0,
+            "aging": 0.2410189366262505,
+            "score": -0.7589810633737495
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "h12_sto:7",
+      "workload": "h12_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 2,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 1.4752047999996285,
+      "quantum_start_seconds": 2.9805829999988376,
+      "quantum_end_seconds": 3.0305929999988375,
+      "classical_start_seconds": 3.0305929999988375,
+      "classical_end_seconds": 4.419887199997241,
+      "quantum_wait_seconds": 1.505378199999209,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 1001,
+      "quantum_submissions": 2,
+      "quantum_seconds": 0.05001,
+      "classical_seconds": 1.3892941999984032,
+      "solver_seconds": 0.049399499999708496,
+      "processors": 4,
+      "peak_memory_bytes": 293601280,
+      "cumulative_shots": 2001,
+      "cumulative_processor_seconds": 6.972381599993241,
+      "cumulative_quantum_seconds": 0.08001,
+      "energy": -6.410782188173112,
+      "converged": true,
+      "selected_count": 132,
+      "determinant_dimension": 2968,
+      "discovery_rate": 0.07196401799100449,
+      "gain_mha": 20.807375836337627,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 0.48396215315564883,
+        "candidate_scores": [
+          {
+            "job_id": "c2h2_sto:7",
+            "progress": 1.0,
+            "cost": 6.02781040000455,
+            "progress_normalized": 1.0,
+            "cost_normalized": 1.0,
+            "aging": 0.0,
+            "score": 0.0
+          },
+          {
+            "job_id": "h12_sto:7",
+            "progress": 0.5,
+            "cost": 5.607186799993613,
+            "progress_normalized": 0.0,
+            "cost_normalized": 0.0,
+            "aging": 0.48396215315564883,
+            "score": 0.48396215315564883
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "h12_sto:7",
+      "workload": "h12_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 3,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 4.419887199997241,
+      "quantum_start_seconds": 4.419887199997241,
+      "quantum_end_seconds": 4.5387071999972415,
+      "classical_start_seconds": 4.5387071999972415,
+      "classical_end_seconds": 5.954886799994363,
+      "quantum_wait_seconds": 0.0,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 3882,
+      "quantum_submissions": 4,
+      "quantum_seconds": 0.11882000000000001,
+      "classical_seconds": 1.4161795999971218,
+      "solver_seconds": 0.09214190000056988,
+      "processors": 4,
+      "peak_memory_bytes": 295686144,
+      "cumulative_shots": 5883,
+      "cumulative_processor_seconds": 12.637099999981729,
+      "cumulative_quantum_seconds": 0.19883,
+      "energy": -6.428662511538448,
+      "converged": true,
+      "selected_count": 264,
+      "determinant_dimension": 7744,
+      "discovery_rate": 0.03297199638663053,
+      "gain_mha": 17.88032336533618,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 0.0,
+        "candidate_scores": [
+          {
+            "job_id": "c2h2_sto:7",
+            "progress": 1.0,
+            "cost": 6.02781040000455,
+            "progress_normalized": 0.0,
+            "cost_normalized": 1.0,
+            "aging": 0.004553942173990218,
+            "score": -0.9954460578260098
+          },
+          {
+            "job_id": "h12_sto:7",
+            "progress": 1.0,
+            "cost": 5.783538399988488,
+            "progress_normalized": 0.0,
+            "cost_normalized": 0.0,
+            "aging": 0.0,
+            "score": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "c2h2_sto:7",
+      "workload": "c2h2_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 4,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 4.3924368999998435,
+      "quantum_start_seconds": 4.5387071999972415,
+      "quantum_end_seconds": 4.917527199997242,
+      "classical_start_seconds": 4.917527199997242,
+      "classical_end_seconds": 6.329774799998379,
+      "quantum_wait_seconds": 0.14627029999739793,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 25882,
+      "quantum_submissions": 6,
+      "quantum_seconds": 0.37882,
+      "classical_seconds": 1.4122476000011375,
+      "solver_seconds": 0.12015030000111437,
+      "processors": 4,
+      "peak_memory_bytes": 413343744,
+      "cumulative_shots": 33277,
+      "cumulative_processor_seconds": 12.598911800003407,
+      "cumulative_quantum_seconds": 0.61277,
+      "energy": -76.0202363188077,
+      "converged": true,
+      "selected_count": 264,
+      "determinant_dimension": 6160,
+      "discovery_rate": 0.00226904376012966,
+      "gain_mha": 7.501602044399647,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 0.25223826869520305,
+        "candidate_scores": [
+          {
+            "job_id": "c2h2_sto:7",
+            "progress": 1.0,
+            "cost": 6.02781040000455,
+            "progress_normalized": 0.0,
+            "cost_normalized": 0.0,
+            "aging": 0.25223826869520305,
+            "score": 0.25223826869520305
+          },
+          {
+            "job_id": "h12_sto:7",
+            "progress": 1.0,
+            "cost": 6.194341199996644,
+            "progress_normalized": 0.0,
+            "cost_normalized": 1.0,
+            "aging": 0.0,
+            "score": -1.0
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "h12_sto:7",
+      "workload": "h12_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 4,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 5.954886799994363,
+      "quantum_start_seconds": 5.954886799994363,
+      "quantum_end_seconds": 6.157516799994363,
+      "classical_start_seconds": 6.157516799994363,
+      "classical_end_seconds": 7.655444599993524,
+      "quantum_wait_seconds": 0.0,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 12263,
+      "quantum_submissions": 4,
+      "quantum_seconds": 0.20263000000000003,
+      "classical_seconds": 1.497927799999161,
+      "solver_seconds": 0.19436579999819514,
+      "processors": 4,
+      "peak_memory_bytes": 298962944,
+      "cumulative_shots": 18146,
+      "cumulative_processor_seconds": 18.628811199978372,
+      "cumulative_quantum_seconds": 0.40146000000000004,
+      "energy": -6.438473471544505,
+      "converged": true,
+      "selected_count": 528,
+      "determinant_dimension": 19458,
+      "discovery_rate": 0.015618492294877134,
+      "gain_mha": 9.810960006056746,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 0.050109353899906395,
+        "candidate_scores": [
+          {
+            "job_id": "c2h2_sto:7",
+            "progress": 1.0,
+            "cost": 7.481397599994121,
+            "progress_normalized": 0.0,
+            "cost_normalized": 1.0,
+            "aging": 0.0,
+            "score": -1.0
+          },
+          {
+            "job_id": "h12_sto:7",
+            "progress": 1.0,
+            "cost": 6.194341199996644,
+            "progress_normalized": 0.0,
+            "cost_normalized": 0.0,
+            "aging": 0.050109353899906395,
+            "score": 0.050109353899906395
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "c2h2_sto:7",
+      "workload": "c2h2_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 5,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 6.329774799998379,
+      "quantum_start_seconds": 6.329774799998379,
+      "quantum_end_seconds": 7.863364799998379,
+      "classical_start_seconds": 7.863364799998379,
+      "classical_end_seconds": 9.35031669999691,
+      "quantum_wait_seconds": 0.0,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 127359,
+      "quantum_submissions": 13,
+      "quantum_seconds": 1.53359,
+      "classical_seconds": 1.4869518999985303,
+      "solver_seconds": 0.17269069999747444,
+      "processors": 4,
+      "peak_memory_bytes": 418930688,
+      "cumulative_shots": 160636,
+      "cumulative_processor_seconds": 18.546719399997528,
+      "cumulative_quantum_seconds": 2.14636,
+      "energy": -76.02288621488678,
+      "converged": true,
+      "selected_count": 528,
+      "determinant_dimension": 13338,
+      "discovery_rate": 0.0016813480024854709,
+      "gain_mha": 2.6498960790775072,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 0.1698637711998802,
+        "candidate_scores": [
+          {
+            "job_id": "c2h2_sto:7",
+            "progress": 1.0,
+            "cost": 7.481397599994121,
+            "progress_normalized": 0.0,
+            "cost_normalized": 0.0,
+            "aging": 0.1698637711998802,
+            "score": 0.1698637711998802
+          },
+          {
+            "job_id": "h12_sto:7",
+            "progress": 1.0,
+            "cost": 7.804311600001026,
+            "progress_normalized": 0.0,
+            "cost_normalized": 1.0,
+            "aging": 0.0,
+            "score": -1.0
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "h12_sto:7",
+      "workload": "h12_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 5,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 7.655444599993524,
+      "quantum_start_seconds": 7.863364799998379,
+      "quantum_end_seconds": 8.599404799998378,
+      "classical_start_seconds": 8.599404799998378,
+      "classical_end_seconds": 10.366472699998635,
+      "quantum_wait_seconds": 0.207920200004855,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 59604,
+      "quantum_submissions": 7,
+      "quantum_seconds": 0.73604,
+      "classical_seconds": 1.7670679000002565,
+      "solver_seconds": 0.4144817000014882,
+      "processors": 4,
+      "peak_memory_bytes": 311853056,
+      "cumulative_shots": 77750,
+      "cumulative_processor_seconds": 25.6970827999794,
+      "cumulative_quantum_seconds": 1.1375000000000002,
+      "energy": -6.447233082545992,
+      "converged": true,
+      "selected_count": 1056,
+      "determinant_dimension": 55920,
+      "discovery_rate": 0.007090389716384412,
+      "gain_mha": 8.759611001487144,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 1.2125761807611501,
+        "candidate_scores": [
+          {
+            "job_id": "c2h2_sto:7",
+            "progress": 0.7649896079077507,
+            "cost": 7.973010400011553,
+            "progress_normalized": 0.0,
+            "cost_normalized": 1.0,
+            "aging": 0.0,
+            "score": -1.0
+          },
+          {
+            "job_id": "h12_sto:7",
+            "progress": 1.0,
+            "cost": 7.804311600001026,
+            "progress_normalized": 1.0,
+            "cost_normalized": 0.0,
+            "aging": 0.21257618076115006,
+            "score": 1.2125761807611501
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "c2h2_sto:7",
+      "workload": "c2h2_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 6,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 9.35031669999691,
+      "quantum_start_seconds": 9.35031669999691,
+      "quantum_end_seconds": 11.03031669999691,
+      "classical_start_seconds": 11.03031669999691,
+      "classical_end_seconds": 12.603569299999798,
+      "quantum_wait_seconds": 0.0,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 140000,
+      "quantum_submissions": 14,
+      "quantum_seconds": 1.6800000000000002,
+      "classical_seconds": 1.5732526000028884,
+      "solver_seconds": 0.21584380000058445,
+      "processors": 4,
+      "peak_memory_bytes": 423211008,
+      "cumulative_shots": 300636,
+      "cumulative_processor_seconds": 24.83972980000908,
+      "cumulative_quantum_seconds": 3.82636,
+      "energy": -76.02341072608638,
+      "converged": true,
+      "selected_count": 680,
+      "determinant_dimension": 17550,
+      "discovery_rate": 0.0009,
+      "gain_mha": 0.524511199600397,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 0.0985927196108614,
+        "candidate_scores": [
+          {
+            "job_id": "c2h2_sto:7",
+            "progress": 0.7649896079077507,
+            "cost": 7.973010400011553,
+            "progress_normalized": 0.0,
+            "cost_normalized": 0.0,
+            "aging": 0.0985927196108614,
+            "score": 0.0985927196108614
+          },
+          {
+            "job_id": "h12_sto:7",
+            "progress": 1.0,
+            "cost": 10.306602800008179,
+            "progress_normalized": 1.0,
+            "cost_normalized": 1.0,
+            "aging": 0.0,
+            "score": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "h12_sto:7",
+      "workload": "h12_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 6,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 10.366472699998635,
+      "quantum_start_seconds": 11.03031669999691,
+      "quantum_end_seconds": 13.464276699996908,
+      "classical_start_seconds": 13.464276699996908,
+      "classical_end_seconds": 15.432437399998953,
+      "quantum_wait_seconds": 0.6638439999982744,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 201396,
+      "quantum_submissions": 21,
+      "quantum_seconds": 2.43396,
+      "classical_seconds": 1.968160700002045,
+      "solver_seconds": 0.6679091000005428,
+      "processors": 4,
+      "peak_memory_bytes": 330330112,
+      "cumulative_shots": 279146,
+      "cumulative_processor_seconds": 33.56972559998758,
+      "cumulative_quantum_seconds": 3.57146,
+      "energy": -6.450588845669092,
+      "converged": true,
+      "selected_count": 2112,
+      "determinant_dimension": 114920,
+      "discovery_rate": 0.004533557674331651,
+      "gain_mha": 3.3557631230998197,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 0.21705470205947855,
+        "candidate_scores": [
+          {
+            "job_id": "h12_sto:7",
+            "progress": 1.0,
+            "cost": 10.306602800008179,
+            "progress_normalized": 0.0,
+            "cost_normalized": 0.0,
+            "aging": 0.21705470205947855,
+            "score": 0.21705470205947855
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "h12_sto:7",
+      "workload": "h12_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 7,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 15.432437399998953,
+      "quantum_start_seconds": 15.432437399998953,
+      "quantum_end_seconds": 18.940517399998953,
+      "classical_start_seconds": 18.940517399998953,
+      "classical_end_seconds": 21.14425330000131,
+      "quantum_wait_seconds": 0.0,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 288808,
+      "quantum_submissions": 31,
+      "quantum_seconds": 3.5080800000000005,
+      "classical_seconds": 2.203735900002357,
+      "solver_seconds": 0.8919182000026922,
+      "processors": 4,
+      "peak_memory_bytes": 349392896,
+      "cumulative_shots": 567954,
+      "cumulative_processor_seconds": 42.384669199997006,
+      "cumulative_quantum_seconds": 7.079540000000001,
+      "energy": -6.451597741359123,
+      "converged": true,
+      "selected_count": 3168,
+      "determinant_dimension": 169740,
+      "discovery_rate": 0.002838328792007266,
+      "gain_mha": 1.008895690031153,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 0.0,
+        "candidate_scores": [
+          {
+            "job_id": "h12_sto:7",
+            "progress": 0.835576312309982,
+            "cost": 12.323023600009428,
+            "progress_normalized": 0.0,
+            "cost_normalized": 0.0,
+            "aging": 0.0,
+            "score": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "h12_sto:7",
+      "workload": "h12_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "action_index": 8,
+      "arrival_seconds": 0.0,
+      "ready_seconds": 21.14425330000131,
+      "quantum_start_seconds": 21.14425330000131,
+      "quantum_end_seconds": 26.34471330000131,
+      "classical_start_seconds": 26.34471330000131,
+      "classical_end_seconds": 28.769711500001428,
+      "quantum_wait_seconds": 0.0,
+      "classical_wait_seconds": 0.0,
+      "quantum_shots": 432046,
+      "quantum_submissions": 44,
+      "quantum_seconds": 5.2004600000000005,
+      "classical_seconds": 2.4249982000001182,
+      "solver_seconds": 1.1149240999984613,
+      "processors": 4,
+      "peak_memory_bytes": 374173696,
+      "cumulative_shots": 1000000,
+      "cumulative_processor_seconds": 52.08466199999748,
+      "cumulative_quantum_seconds": 12.280000000000001,
+      "energy": -6.452058345048762,
+      "converged": true,
+      "selected_count": 4372,
+      "determinant_dimension": 226080,
+      "discovery_rate": 0.0023587045268983037,
+      "gain_mha": 0.46060368963907194,
+      "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+      "decision_detail": {
+        "selected_score": 0.0,
+        "candidate_scores": [
+          {
+            "job_id": "h12_sto:7",
+            "progress": 0.6008895690031153,
+            "cost": 14.900452800000473,
+            "progress_normalized": 0.0,
+            "cost_normalized": 0.0,
+            "aging": 0.0,
+            "score": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "c2h2_sto:7",
+      "workload": "c2h2_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "arrival_seconds": 0.0,
+      "first_execution_seconds": 0.03,
+      "completion_seconds": 12.603569299999798,
+      "response_seconds": 12.603569299999798,
+      "quantum_queue_wait_seconds": 0.14627029999739793,
+      "classical_resource_wait_seconds": 0.0,
+      "measured_classical_seconds": 8.6309390000024,
+      "modeled_quantum_seconds": 3.82636,
+      "requested_quantum_shots": 300636,
+      "allocated_processor_hours": 0.006899924944446967,
+      "peak_memory_bytes": 423211008,
+      "final_energy_error_ha": 0.001334080091410783,
+      "best_energy_error_ha": 0.001334080091410783,
+      "reference_energy": -76.0247448061778,
+      "termination_reason": "replay_trace_completed",
+      "reference_exact": true,
+      "reference_method": "FCI",
+      "thresholds": {
+        "0.005": {
+          "status": "successful",
+          "time_seconds": 6.329774799998379,
+          "shots": 33277,
+          "processor_hours": 0.0034996977222231684,
+          "quantum_seconds": 0.61277,
+          "action_index": 4
+        },
+        "0.01": {
+          "status": "successful",
+          "time_seconds": 6.329774799998379,
+          "shots": 33277,
+          "processor_hours": 0.0034996977222231684,
+          "quantum_seconds": 0.61277,
+          "action_index": 4
+        },
+        "0.0016": {
+          "status": "successful",
+          "time_seconds": 12.603569299999798,
+          "shots": 300636,
+          "processor_hours": 0.006899924944446967,
+          "quantum_seconds": 3.82636,
+          "action_index": 6
+        }
+      },
+      "history": [
+        {
+          "job_id": "c2h2_sto:7",
+          "workload": "c2h2_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 1,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 0.0,
+          "quantum_start_seconds": 0.0,
+          "quantum_end_seconds": 0.03,
+          "classical_start_seconds": 0.03,
+          "classical_end_seconds": 1.39705240000083,
+          "quantum_wait_seconds": 0.0,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 1000,
+          "quantum_submissions": 1,
+          "quantum_seconds": 0.03,
+          "classical_seconds": 1.36705240000083,
+          "solver_seconds": 0.034677100000408245,
+          "processors": 1,
+          "peak_memory_bytes": 407941120,
+          "cumulative_shots": 1000,
+          "cumulative_processor_seconds": 1.36705240000083,
+          "cumulative_quantum_seconds": 0.03,
+          "energy": -75.98885163790669,
+          "converged": true,
+          "selected_count": 44,
+          "determinant_dimension": 340,
+          "discovery_rate": 0.044,
+          "gain_mha": null,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 0.0,
+            "candidate_scores": [
+              {
+                "job_id": "c2h2_sto:7",
+                "progress": 0.0,
+                "cost": 1.39705240000083,
+                "progress_normalized": 0.0,
+                "cost_normalized": 0.0,
+                "aging": 0.0,
+                "score": 0.0
+              },
+              {
+                "job_id": "h12_sto:7",
+                "progress": 0.0,
+                "cost": 1.4452047999996285,
+                "progress_normalized": 0.0,
+                "cost_normalized": 1.0,
+                "aging": 0.0,
+                "score": -1.0
+              }
+            ]
+          }
+        },
+        {
+          "job_id": "c2h2_sto:7",
+          "workload": "c2h2_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 2,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 1.39705240000083,
+          "quantum_start_seconds": 1.39705240000083,
+          "quantum_end_seconds": 1.44706240000083,
+          "classical_start_seconds": 1.44706240000083,
+          "classical_end_seconds": 2.8266429999988376,
+          "quantum_wait_seconds": 0.0,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 1001,
+          "quantum_submissions": 2,
+          "quantum_seconds": 0.05001,
+          "classical_seconds": 1.3795805999980075,
+          "solver_seconds": 0.03488579999975627,
+          "processors": 2,
+          "peak_memory_bytes": 408924160,
+          "cumulative_shots": 2001,
+          "cumulative_processor_seconds": 4.126213599996845,
+          "cumulative_quantum_seconds": 0.08001,
+          "energy": -75.99972002269163,
+          "converged": true,
+          "selected_count": 66,
+          "determinant_dimension": 696,
+          "discovery_rate": 0.03498250874562719,
+          "gain_mha": 10.868384784942009,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 0.013937898412602831,
+            "candidate_scores": [
+              {
+                "job_id": "c2h2_sto:7",
+                "progress": 0.5,
+                "cost": 2.809171199996015,
+                "progress_normalized": 0.0,
+                "cost_normalized": 0.0,
+                "aging": 0.013937898412602831,
+                "score": 0.013937898412602831
+              },
+              {
+                "job_id": "h12_sto:7",
+                "progress": 0.5,
+                "cost": 5.607186799993613,
+                "progress_normalized": 0.0,
+                "cost_normalized": 1.0,
+                "aging": 0.0,
+                "score": -1.0
+              }
+            ]
+          }
+        },
+        {
+          "job_id": "c2h2_sto:7",
+          "workload": "c2h2_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 3,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 2.8266429999988376,
+          "quantum_start_seconds": 2.8266429999988376,
+          "quantum_end_seconds": 2.9805829999988376,
+          "classical_start_seconds": 2.9805829999988376,
+          "classical_end_seconds": 4.3924368999998435,
+          "quantum_wait_seconds": 0.0,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 5394,
+          "quantum_submissions": 5,
+          "quantum_seconds": 0.15394000000000002,
+          "classical_seconds": 1.411853900001006,
+          "solver_seconds": 0.06796660000327392,
+          "processors": 2,
+          "peak_memory_bytes": 409268224,
+          "cumulative_shots": 7395,
+          "cumulative_processor_seconds": 6.949921399998857,
+          "cumulative_quantum_seconds": 0.23395000000000002,
+          "energy": -76.0127347167633,
+          "converged": true,
+          "selected_count": 132,
+          "determinant_dimension": 2024,
+          "discovery_rate": 0.008845208845208846,
+          "gain_mha": 13.014694071671329,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 1.0,
+            "candidate_scores": [
+              {
+                "job_id": "c2h2_sto:7",
+                "progress": 1.0,
+                "cost": 2.977647800002012,
+                "progress_normalized": 1.0,
+                "cost_normalized": 0.0,
+                "aging": 0.0,
+                "score": 1.0
+              },
+              {
+                "job_id": "h12_sto:7",
+                "progress": 0.5,
+                "cost": 5.607186799993613,
+                "progress_normalized": 0.0,
+                "cost_normalized": 1.0,
+                "aging": 0.2410189366262505,
+                "score": -0.7589810633737495
+              }
+            ]
+          }
+        },
+        {
+          "job_id": "c2h2_sto:7",
+          "workload": "c2h2_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 4,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 4.3924368999998435,
+          "quantum_start_seconds": 4.5387071999972415,
+          "quantum_end_seconds": 4.917527199997242,
+          "classical_start_seconds": 4.917527199997242,
+          "classical_end_seconds": 6.329774799998379,
+          "quantum_wait_seconds": 0.14627029999739793,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 25882,
+          "quantum_submissions": 6,
+          "quantum_seconds": 0.37882,
+          "classical_seconds": 1.4122476000011375,
+          "solver_seconds": 0.12015030000111437,
+          "processors": 4,
+          "peak_memory_bytes": 413343744,
+          "cumulative_shots": 33277,
+          "cumulative_processor_seconds": 12.598911800003407,
+          "cumulative_quantum_seconds": 0.61277,
+          "energy": -76.0202363188077,
+          "converged": true,
+          "selected_count": 264,
+          "determinant_dimension": 6160,
+          "discovery_rate": 0.00226904376012966,
+          "gain_mha": 7.501602044399647,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 0.25223826869520305,
+            "candidate_scores": [
+              {
+                "job_id": "c2h2_sto:7",
+                "progress": 1.0,
+                "cost": 6.02781040000455,
+                "progress_normalized": 0.0,
+                "cost_normalized": 0.0,
+                "aging": 0.25223826869520305,
+                "score": 0.25223826869520305
+              },
+              {
+                "job_id": "h12_sto:7",
+                "progress": 1.0,
+                "cost": 6.194341199996644,
+                "progress_normalized": 0.0,
+                "cost_normalized": 1.0,
+                "aging": 0.0,
+                "score": -1.0
+              }
+            ]
+          }
+        },
+        {
+          "job_id": "c2h2_sto:7",
+          "workload": "c2h2_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 5,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 6.329774799998379,
+          "quantum_start_seconds": 6.329774799998379,
+          "quantum_end_seconds": 7.863364799998379,
+          "classical_start_seconds": 7.863364799998379,
+          "classical_end_seconds": 9.35031669999691,
+          "quantum_wait_seconds": 0.0,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 127359,
+          "quantum_submissions": 13,
+          "quantum_seconds": 1.53359,
+          "classical_seconds": 1.4869518999985303,
+          "solver_seconds": 0.17269069999747444,
+          "processors": 4,
+          "peak_memory_bytes": 418930688,
+          "cumulative_shots": 160636,
+          "cumulative_processor_seconds": 18.546719399997528,
+          "cumulative_quantum_seconds": 2.14636,
+          "energy": -76.02288621488678,
+          "converged": true,
+          "selected_count": 528,
+          "determinant_dimension": 13338,
+          "discovery_rate": 0.0016813480024854709,
+          "gain_mha": 2.6498960790775072,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 0.1698637711998802,
+            "candidate_scores": [
+              {
+                "job_id": "c2h2_sto:7",
+                "progress": 1.0,
+                "cost": 7.481397599994121,
+                "progress_normalized": 0.0,
+                "cost_normalized": 0.0,
+                "aging": 0.1698637711998802,
+                "score": 0.1698637711998802
+              },
+              {
+                "job_id": "h12_sto:7",
+                "progress": 1.0,
+                "cost": 7.804311600001026,
+                "progress_normalized": 0.0,
+                "cost_normalized": 1.0,
+                "aging": 0.0,
+                "score": -1.0
+              }
+            ]
+          }
+        },
+        {
+          "job_id": "c2h2_sto:7",
+          "workload": "c2h2_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 6,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 9.35031669999691,
+          "quantum_start_seconds": 9.35031669999691,
+          "quantum_end_seconds": 11.03031669999691,
+          "classical_start_seconds": 11.03031669999691,
+          "classical_end_seconds": 12.603569299999798,
+          "quantum_wait_seconds": 0.0,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 140000,
+          "quantum_submissions": 14,
+          "quantum_seconds": 1.6800000000000002,
+          "classical_seconds": 1.5732526000028884,
+          "solver_seconds": 0.21584380000058445,
+          "processors": 4,
+          "peak_memory_bytes": 423211008,
+          "cumulative_shots": 300636,
+          "cumulative_processor_seconds": 24.83972980000908,
+          "cumulative_quantum_seconds": 3.82636,
+          "energy": -76.02341072608638,
+          "converged": true,
+          "selected_count": 680,
+          "determinant_dimension": 17550,
+          "discovery_rate": 0.0009,
+          "gain_mha": 0.524511199600397,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 0.0985927196108614,
+            "candidate_scores": [
+              {
+                "job_id": "c2h2_sto:7",
+                "progress": 0.7649896079077507,
+                "cost": 7.973010400011553,
+                "progress_normalized": 0.0,
+                "cost_normalized": 0.0,
+                "aging": 0.0985927196108614,
+                "score": 0.0985927196108614
+              },
+              {
+                "job_id": "h12_sto:7",
+                "progress": 1.0,
+                "cost": 10.306602800008179,
+                "progress_normalized": 1.0,
+                "cost_normalized": 1.0,
+                "aging": 0.0,
+                "score": 0.0
+              }
+            ]
+          }
+        }
+      ],
+      "trace_provenance": {
+        "source_path": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\80bc38b8a84746977ff1.json",
+        "source_strategy": "dds_full",
+        "policy_hash": "d61b218ffd273389af8f9d900a4f1edbfce37682e18a5cbd2822626d834183d1",
+        "worker_source_hash": "4798a1e89e47cc7c640fa5cfb042e48f506297ec93680f43c27e63a96ecaf0be",
+        "manifest_hash": "2bf7b9a784c79704ed7211cd2d555786c1670ef60bf0b250acc1c0f50b17ebb2",
+        "replay_model": "measured_isolated_worker_wall_time_plus_modeled_quantum_and_queue_time"
+      },
+      "isolated_response_seconds": 12.4572990000024,
+      "slowdown": 1.01174173470488
+    },
+    {
+      "job_id": "h12_sto:7",
+      "workload": "h12_sto",
+      "seed": 7,
+      "strategy": "dds_cmp",
+      "arrival_seconds": 0.0,
+      "first_execution_seconds": 0.06,
+      "completion_seconds": 28.769711500001428,
+      "response_seconds": 28.769711500001428,
+      "quantum_queue_wait_seconds": 2.4071424000023383,
+      "classical_resource_wait_seconds": 0.0,
+      "measured_classical_seconds": 14.082569099999091,
+      "modeled_quantum_seconds": 12.280000000000001,
+      "requested_quantum_shots": 1000000,
+      "allocated_processor_hours": 0.014467961666665967,
+      "peak_memory_bytes": 374173696,
+      "final_energy_error_ha": 0.0007575103426802343,
+      "best_energy_error_ha": 0.0007575103426802343,
+      "reference_energy": -6.452815855391442,
+      "termination_reason": "replay_trace_completed",
+      "reference_exact": true,
+      "reference_method": "FCI",
+      "thresholds": {
+        "0.01": {
+          "status": "successful",
+          "time_seconds": 10.366472699998635,
+          "shots": 77750,
+          "processor_hours": 0.007138078555549833,
+          "quantum_seconds": 1.1375000000000002,
+          "action_index": 5
+        },
+        "0.005": {
+          "status": "successful",
+          "time_seconds": 15.432437399998953,
+          "shots": 279146,
+          "processor_hours": 0.009324923777774326,
+          "quantum_seconds": 3.57146,
+          "action_index": 6
+        },
+        "0.0016": {
+          "status": "successful",
+          "time_seconds": 21.14425330000131,
+          "shots": 567954,
+          "processor_hours": 0.01177351922222139,
+          "quantum_seconds": 7.079540000000001,
+          "action_index": 7
+        }
+      },
+      "history": [
+        {
+          "job_id": "h12_sto:7",
+          "workload": "h12_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 1,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 0.0,
+          "quantum_start_seconds": 0.03,
+          "quantum_end_seconds": 0.06,
+          "classical_start_seconds": 0.06,
+          "classical_end_seconds": 1.4752047999996285,
+          "quantum_wait_seconds": 0.03,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 1000,
+          "quantum_submissions": 1,
+          "quantum_seconds": 0.03,
+          "classical_seconds": 1.4152047999996284,
+          "solver_seconds": 0.07963670000026468,
+          "processors": 1,
+          "peak_memory_bytes": 290246656,
+          "cumulative_shots": 1000,
+          "cumulative_processor_seconds": 1.4152047999996284,
+          "cumulative_quantum_seconds": 0.03,
+          "energy": -6.389974812336774,
+          "converged": true,
+          "selected_count": 88,
+          "determinant_dimension": 1804,
+          "discovery_rate": 0.088,
+          "gain_mha": null,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 0.49731835496633736,
+            "candidate_scores": [
+              {
+                "job_id": "c2h2_sto:7",
+                "progress": 0.5,
+                "cost": 2.809171199996015,
+                "progress_normalized": 1.0,
+                "cost_normalized": 1.0,
+                "aging": 0.0,
+                "score": 0.0
+              },
+              {
+                "job_id": "h12_sto:7",
+                "progress": 0.0,
+                "cost": 1.4452047999996285,
+                "progress_normalized": 0.0,
+                "cost_normalized": 0.0,
+                "aging": 0.49731835496633736,
+                "score": 0.49731835496633736
+              }
+            ]
+          }
+        },
+        {
+          "job_id": "h12_sto:7",
+          "workload": "h12_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 2,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 1.4752047999996285,
+          "quantum_start_seconds": 2.9805829999988376,
+          "quantum_end_seconds": 3.0305929999988375,
+          "classical_start_seconds": 3.0305929999988375,
+          "classical_end_seconds": 4.419887199997241,
+          "quantum_wait_seconds": 1.505378199999209,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 1001,
+          "quantum_submissions": 2,
+          "quantum_seconds": 0.05001,
+          "classical_seconds": 1.3892941999984032,
+          "solver_seconds": 0.049399499999708496,
+          "processors": 4,
+          "peak_memory_bytes": 293601280,
+          "cumulative_shots": 2001,
+          "cumulative_processor_seconds": 6.972381599993241,
+          "cumulative_quantum_seconds": 0.08001,
+          "energy": -6.410782188173112,
+          "converged": true,
+          "selected_count": 132,
+          "determinant_dimension": 2968,
+          "discovery_rate": 0.07196401799100449,
+          "gain_mha": 20.807375836337627,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 0.48396215315564883,
+            "candidate_scores": [
+              {
+                "job_id": "c2h2_sto:7",
+                "progress": 1.0,
+                "cost": 6.02781040000455,
+                "progress_normalized": 1.0,
+                "cost_normalized": 1.0,
+                "aging": 0.0,
+                "score": 0.0
+              },
+              {
+                "job_id": "h12_sto:7",
+                "progress": 0.5,
+                "cost": 5.607186799993613,
+                "progress_normalized": 0.0,
+                "cost_normalized": 0.0,
+                "aging": 0.48396215315564883,
+                "score": 0.48396215315564883
+              }
+            ]
+          }
+        },
+        {
+          "job_id": "h12_sto:7",
+          "workload": "h12_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 3,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 4.419887199997241,
+          "quantum_start_seconds": 4.419887199997241,
+          "quantum_end_seconds": 4.5387071999972415,
+          "classical_start_seconds": 4.5387071999972415,
+          "classical_end_seconds": 5.954886799994363,
+          "quantum_wait_seconds": 0.0,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 3882,
+          "quantum_submissions": 4,
+          "quantum_seconds": 0.11882000000000001,
+          "classical_seconds": 1.4161795999971218,
+          "solver_seconds": 0.09214190000056988,
+          "processors": 4,
+          "peak_memory_bytes": 295686144,
+          "cumulative_shots": 5883,
+          "cumulative_processor_seconds": 12.637099999981729,
+          "cumulative_quantum_seconds": 0.19883,
+          "energy": -6.428662511538448,
+          "converged": true,
+          "selected_count": 264,
+          "determinant_dimension": 7744,
+          "discovery_rate": 0.03297199638663053,
+          "gain_mha": 17.88032336533618,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 0.0,
+            "candidate_scores": [
+              {
+                "job_id": "c2h2_sto:7",
+                "progress": 1.0,
+                "cost": 6.02781040000455,
+                "progress_normalized": 0.0,
+                "cost_normalized": 1.0,
+                "aging": 0.004553942173990218,
+                "score": -0.9954460578260098
+              },
+              {
+                "job_id": "h12_sto:7",
+                "progress": 1.0,
+                "cost": 5.783538399988488,
+                "progress_normalized": 0.0,
+                "cost_normalized": 0.0,
+                "aging": 0.0,
+                "score": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "job_id": "h12_sto:7",
+          "workload": "h12_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 4,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 5.954886799994363,
+          "quantum_start_seconds": 5.954886799994363,
+          "quantum_end_seconds": 6.157516799994363,
+          "classical_start_seconds": 6.157516799994363,
+          "classical_end_seconds": 7.655444599993524,
+          "quantum_wait_seconds": 0.0,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 12263,
+          "quantum_submissions": 4,
+          "quantum_seconds": 0.20263000000000003,
+          "classical_seconds": 1.497927799999161,
+          "solver_seconds": 0.19436579999819514,
+          "processors": 4,
+          "peak_memory_bytes": 298962944,
+          "cumulative_shots": 18146,
+          "cumulative_processor_seconds": 18.628811199978372,
+          "cumulative_quantum_seconds": 0.40146000000000004,
+          "energy": -6.438473471544505,
+          "converged": true,
+          "selected_count": 528,
+          "determinant_dimension": 19458,
+          "discovery_rate": 0.015618492294877134,
+          "gain_mha": 9.810960006056746,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 0.050109353899906395,
+            "candidate_scores": [
+              {
+                "job_id": "c2h2_sto:7",
+                "progress": 1.0,
+                "cost": 7.481397599994121,
+                "progress_normalized": 0.0,
+                "cost_normalized": 1.0,
+                "aging": 0.0,
+                "score": -1.0
+              },
+              {
+                "job_id": "h12_sto:7",
+                "progress": 1.0,
+                "cost": 6.194341199996644,
+                "progress_normalized": 0.0,
+                "cost_normalized": 0.0,
+                "aging": 0.050109353899906395,
+                "score": 0.050109353899906395
+              }
+            ]
+          }
+        },
+        {
+          "job_id": "h12_sto:7",
+          "workload": "h12_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 5,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 7.655444599993524,
+          "quantum_start_seconds": 7.863364799998379,
+          "quantum_end_seconds": 8.599404799998378,
+          "classical_start_seconds": 8.599404799998378,
+          "classical_end_seconds": 10.366472699998635,
+          "quantum_wait_seconds": 0.207920200004855,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 59604,
+          "quantum_submissions": 7,
+          "quantum_seconds": 0.73604,
+          "classical_seconds": 1.7670679000002565,
+          "solver_seconds": 0.4144817000014882,
+          "processors": 4,
+          "peak_memory_bytes": 311853056,
+          "cumulative_shots": 77750,
+          "cumulative_processor_seconds": 25.6970827999794,
+          "cumulative_quantum_seconds": 1.1375000000000002,
+          "energy": -6.447233082545992,
+          "converged": true,
+          "selected_count": 1056,
+          "determinant_dimension": 55920,
+          "discovery_rate": 0.007090389716384412,
+          "gain_mha": 8.759611001487144,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 1.2125761807611501,
+            "candidate_scores": [
+              {
+                "job_id": "c2h2_sto:7",
+                "progress": 0.7649896079077507,
+                "cost": 7.973010400011553,
+                "progress_normalized": 0.0,
+                "cost_normalized": 1.0,
+                "aging": 0.0,
+                "score": -1.0
+              },
+              {
+                "job_id": "h12_sto:7",
+                "progress": 1.0,
+                "cost": 7.804311600001026,
+                "progress_normalized": 1.0,
+                "cost_normalized": 0.0,
+                "aging": 0.21257618076115006,
+                "score": 1.2125761807611501
+              }
+            ]
+          }
+        },
+        {
+          "job_id": "h12_sto:7",
+          "workload": "h12_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 6,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 10.366472699998635,
+          "quantum_start_seconds": 11.03031669999691,
+          "quantum_end_seconds": 13.464276699996908,
+          "classical_start_seconds": 13.464276699996908,
+          "classical_end_seconds": 15.432437399998953,
+          "quantum_wait_seconds": 0.6638439999982744,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 201396,
+          "quantum_submissions": 21,
+          "quantum_seconds": 2.43396,
+          "classical_seconds": 1.968160700002045,
+          "solver_seconds": 0.6679091000005428,
+          "processors": 4,
+          "peak_memory_bytes": 330330112,
+          "cumulative_shots": 279146,
+          "cumulative_processor_seconds": 33.56972559998758,
+          "cumulative_quantum_seconds": 3.57146,
+          "energy": -6.450588845669092,
+          "converged": true,
+          "selected_count": 2112,
+          "determinant_dimension": 114920,
+          "discovery_rate": 0.004533557674331651,
+          "gain_mha": 3.3557631230998197,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 0.21705470205947855,
+            "candidate_scores": [
+              {
+                "job_id": "h12_sto:7",
+                "progress": 1.0,
+                "cost": 10.306602800008179,
+                "progress_normalized": 0.0,
+                "cost_normalized": 0.0,
+                "aging": 0.21705470205947855,
+                "score": 0.21705470205947855
+              }
+            ]
+          }
+        },
+        {
+          "job_id": "h12_sto:7",
+          "workload": "h12_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 7,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 15.432437399998953,
+          "quantum_start_seconds": 15.432437399998953,
+          "quantum_end_seconds": 18.940517399998953,
+          "classical_start_seconds": 18.940517399998953,
+          "classical_end_seconds": 21.14425330000131,
+          "quantum_wait_seconds": 0.0,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 288808,
+          "quantum_submissions": 31,
+          "quantum_seconds": 3.5080800000000005,
+          "classical_seconds": 2.203735900002357,
+          "solver_seconds": 0.8919182000026922,
+          "processors": 4,
+          "peak_memory_bytes": 349392896,
+          "cumulative_shots": 567954,
+          "cumulative_processor_seconds": 42.384669199997006,
+          "cumulative_quantum_seconds": 7.079540000000001,
+          "energy": -6.451597741359123,
+          "converged": true,
+          "selected_count": 3168,
+          "determinant_dimension": 169740,
+          "discovery_rate": 0.002838328792007266,
+          "gain_mha": 1.008895690031153,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 0.0,
+            "candidate_scores": [
+              {
+                "job_id": "h12_sto:7",
+                "progress": 0.835576312309982,
+                "cost": 12.323023600009428,
+                "progress_normalized": 0.0,
+                "cost_normalized": 0.0,
+                "aging": 0.0,
+                "score": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "job_id": "h12_sto:7",
+          "workload": "h12_sto",
+          "seed": 7,
+          "strategy": "dds_cmp",
+          "action_index": 8,
+          "arrival_seconds": 0.0,
+          "ready_seconds": 21.14425330000131,
+          "quantum_start_seconds": 21.14425330000131,
+          "quantum_end_seconds": 26.34471330000131,
+          "classical_start_seconds": 26.34471330000131,
+          "classical_end_seconds": 28.769711500001428,
+          "quantum_wait_seconds": 0.0,
+          "classical_wait_seconds": 0.0,
+          "quantum_shots": 432046,
+          "quantum_submissions": 44,
+          "quantum_seconds": 5.2004600000000005,
+          "classical_seconds": 2.4249982000001182,
+          "solver_seconds": 1.1149240999984613,
+          "processors": 4,
+          "peak_memory_bytes": 374173696,
+          "cumulative_shots": 1000000,
+          "cumulative_processor_seconds": 52.08466199999748,
+          "cumulative_quantum_seconds": 12.280000000000001,
+          "energy": -6.452058345048762,
+          "converged": true,
+          "selected_count": 4372,
+          "determinant_dimension": 226080,
+          "discovery_rate": 0.0023587045268983037,
+          "gain_mha": 0.46060368963907194,
+          "decision_reason": "cmp_normalized_progress_minus_cost_plus_aging",
+          "decision_detail": {
+            "selected_score": 0.0,
+            "candidate_scores": [
+              {
+                "job_id": "h12_sto:7",
+                "progress": 0.6008895690031153,
+                "cost": 14.900452800000473,
+                "progress_normalized": 0.0,
+                "cost_normalized": 0.0,
+                "aging": 0.0,
+                "score": 0.0
+              }
+            ]
+          }
+        }
+      ],
+      "trace_provenance": {
+        "source_path": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\baseline_comparison_focused_v1\\raw\\benchmark\\runs\\fe1015d63d030b343abf.json",
+        "source_strategy": "dds_full",
+        "policy_hash": "d61b218ffd273389af8f9d900a4f1edbfce37682e18a5cbd2822626d834183d1",
+        "worker_source_hash": "4798a1e89e47cc7c640fa5cfb042e48f506297ec93680f43c27e63a96ecaf0be",
+        "manifest_hash": "2bf7b9a784c79704ed7211cd2d555786c1670ef60bf0b250acc1c0f50b17ebb2",
+        "replay_model": "measured_isolated_worker_wall_time_plus_modeled_quantum_and_queue_time"
+      },
+      "isolated_response_seconds": 26.36256909999909,
+      "slowdown": 1.091309097792082
+    }
+  ],
+  "quantum_intervals": [
+    [
+      0.0,
+      0.03
+    ],
+    [
+      0.03,
+      0.06
+    ],
+    [
+      1.39705240000083,
+      1.44706240000083
+    ],
+    [
+      2.8266429999988376,
+      2.9805829999988376
+    ],
+    [
+      2.9805829999988376,
+      3.0305929999988375
+    ],
+    [
+      4.419887199997241,
+      4.5387071999972415
+    ],
+    [
+      4.5387071999972415,
+      4.917527199997242
+    ],
+    [
+      5.954886799994363,
+      6.157516799994363
+    ],
+    [
+      6.329774799998379,
+      7.863364799998379
+    ],
+    [
+      7.863364799998379,
+      8.599404799998378
+    ],
+    [
+      9.35031669999691,
+      11.03031669999691
+    ],
+    [
+      11.03031669999691,
+      13.464276699996908
+    ],
+    [
+      15.432437399998953,
+      18.940517399998953
+    ],
+    [
+      21.14425330000131,
+      26.34471330000131
+    ]
+  ],
+  "classical_intervals": [
+    {
+      "start": 0.03,
+      "end": 1.39705240000083,
+      "processors": 1,
+      "memory_bytes": 407941120,
+      "job_id": "c2h2_sto:7"
+    },
+    {
+      "start": 0.06,
+      "end": 1.4752047999996285,
+      "processors": 1,
+      "memory_bytes": 290246656,
+      "job_id": "h12_sto:7"
+    },
+    {
+      "start": 1.44706240000083,
+      "end": 2.8266429999988376,
+      "processors": 2,
+      "memory_bytes": 408924160,
+      "job_id": "c2h2_sto:7"
+    },
+    {
+      "start": 2.9805829999988376,
+      "end": 4.3924368999998435,
+      "processors": 2,
+      "memory_bytes": 409268224,
+      "job_id": "c2h2_sto:7"
+    },
+    {
+      "start": 3.0305929999988375,
+      "end": 4.419887199997241,
+      "processors": 4,
+      "memory_bytes": 293601280,
+      "job_id": "h12_sto:7"
+    },
+    {
+      "start": 4.5387071999972415,
+      "end": 5.954886799994363,
+      "processors": 4,
+      "memory_bytes": 295686144,
+      "job_id": "h12_sto:7"
+    },
+    {
+      "start": 4.917527199997242,
+      "end": 6.329774799998379,
+      "processors": 4,
+      "memory_bytes": 413343744,
+      "job_id": "c2h2_sto:7"
+    },
+    {
+      "start": 6.157516799994363,
+      "end": 7.655444599993524,
+      "processors": 4,
+      "memory_bytes": 298962944,
+      "job_id": "h12_sto:7"
+    },
+    {
+      "start": 7.863364799998379,
+      "end": 9.35031669999691,
+      "processors": 4,
+      "memory_bytes": 418930688,
+      "job_id": "c2h2_sto:7"
+    },
+    {
+      "start": 8.599404799998378,
+      "end": 10.366472699998635,
+      "processors": 4,
+      "memory_bytes": 311853056,
+      "job_id": "h12_sto:7"
+    },
+    {
+      "start": 11.03031669999691,
+      "end": 12.603569299999798,
+      "processors": 4,
+      "memory_bytes": 423211008,
+      "job_id": "c2h2_sto:7"
+    },
+    {
+      "start": 13.464276699996908,
+      "end": 15.432437399998953,
+      "processors": 4,
+      "memory_bytes": 330330112,
+      "job_id": "h12_sto:7"
+    },
+    {
+      "start": 18.940517399998953,
+      "end": 21.14425330000131,
+      "processors": 4,
+      "memory_bytes": 349392896,
+      "job_id": "h12_sto:7"
+    },
+    {
+      "start": 26.34471330000131,
+      "end": 28.769711500001428,
+      "processors": 4,
+      "memory_bytes": 374173696,
+      "job_id": "h12_sto:7"
+    }
+  ],
+  "experiment_id": "simultaneous__two_job_challenging__seed7__dds_cmp",
+  "scenario": "simultaneous",
+  "group": "two_job_challenging",
+  "seed": 7,
+  "workloads": [
+    "c2h2_sto",
+    "h12_sto"
+  ],
+  "arrivals": [
+    0.0,
+    0.0
+  ],
+  "resource_capacity": {
+    "processors": 8,
+    "memory_bytes": 8589934592,
+    "quantum_shot_seconds": 1e-05,
+    "quantum_submission_seconds": 0.02
+  },
+  "source": "compatible DDS standalone numerical traces",
+  "reference_energies_used_by_policy": false,
+  "mean_slowdown": 1.051525416248481,
+  "maximum_slowdown": 1.091309097792082
+}

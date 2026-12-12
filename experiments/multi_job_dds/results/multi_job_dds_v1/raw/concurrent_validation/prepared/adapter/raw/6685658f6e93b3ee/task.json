@@ -1,0 +1,42 @@
+{
+  "operation": "solve_explicit_subspace",
+  "protocol_version": "explicit_subspace_v1",
+  "name": "hf_sto",
+  "cache": "D:\\quantum_scheduler\\experiments\\multi_job_dds\\results\\multi_job_dds_v1\\raw\\concurrent_validation\\prepared\\adapter\\cache\\hf_sto_7",
+  "alpha_strings": [
+    31,
+    59,
+    61
+  ],
+  "beta_strings": [
+    31,
+    59
+  ],
+  "expected_dimension": 6,
+  "expected_signature": "1a38cbad66748d1eb3613faaf5442aff434fa368328e692de3bf19caadcb37bb",
+  "threads": 2,
+  "memory_limit_bytes": 8589934592,
+  "solver_settings": {
+    "max_cycle": 100,
+    "tol": 1e-09
+  },
+  "run_identifier": "multi_job_dds_concurrent_validation_hf_sto",
+  "timing_repetition_identifier": "actual_concurrent",
+  "profile_tag": "multi_job_dds_concurrent_validation_hf_sto",
+  "fresh_retry_identifier": "1797110283128924700",
+  "output": "D:\\quantum_scheduler\\experiments\\multi_job_dds\\results\\multi_job_dds_v1\\raw\\concurrent_validation\\prepared\\adapter\\raw\\6685658f6e93b3ee\\measurement.json",
+  "cache_identity": {
+    "hamiltonian_fingerprint": "a3046636adb4a117c061a2d0fae9d590f8bb40b7fe7015e08d5240b25fbcfd41",
+    "subspace_signature": "1a38cbad66748d1eb3613faaf5442aff434fa368328e692de3bf19caadcb37bb",
+    "processors": 2,
+    "solver_settings": {
+      "max_cycle": 100,
+      "tol": 1e-09
+    },
+    "worker_source_hash": "4798a1e89e47cc7c640fa5cfb042e48f506297ec93680f43c27e63a96ecaf0be",
+    "run_identifier": "multi_job_dds_concurrent_validation_hf_sto",
+    "timing_repetition_identifier": "actual_concurrent",
+    "protocol_version": "explicit_subspace_v1",
+    "fresh_retry_identifier": "1797110283128924700"
+  }
+}

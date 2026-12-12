@@ -1,0 +1,84 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "memory_termination_reason": null,
+  "memory_poll_interval_seconds": 0.02,
+  "host_memory_reserve_bytes": 536870912,
+  "task": {
+    "operation": "solve_explicit_subspace",
+    "protocol_version": "explicit_subspace_v1",
+    "name": "hf_sto",
+    "cache": "D:\\quantum_scheduler\\experiments\\multi_job_dds\\results\\multi_job_dds_v1\\raw\\concurrent_validation\\prepared\\adapter\\cache\\hf_sto_7",
+    "alpha_strings": [
+      31,
+      59,
+      61
+    ],
+    "beta_strings": [
+      31,
+      59
+    ],
+    "expected_dimension": 6,
+    "expected_signature": "1a38cbad66748d1eb3613faaf5442aff434fa368328e692de3bf19caadcb37bb",
+    "threads": 2,
+    "memory_limit_bytes": 8589934592,
+    "solver_settings": {
+      "max_cycle": 100,
+      "tol": 1e-09
+    },
+    "run_identifier": "multi_job_dds_concurrent_validation_hf_sto",
+    "timing_repetition_identifier": "actual_concurrent",
+    "profile_tag": "multi_job_dds_concurrent_validation_hf_sto",
+    "fresh_retry_identifier": "1797110283128924700",
+    "output": "D:\\quantum_scheduler\\experiments\\multi_job_dds\\results\\multi_job_dds_v1\\raw\\concurrent_validation\\prepared\\adapter\\raw\\6685658f6e93b3ee\\measurement.json",
+    "cache_identity": {
+      "hamiltonian_fingerprint": "a3046636adb4a117c061a2d0fae9d590f8bb40b7fe7015e08d5240b25fbcfd41",
+      "subspace_signature": "1a38cbad66748d1eb3613faaf5442aff434fa368328e692de3bf19caadcb37bb",
+      "processors": 2,
+      "solver_settings": {
+        "max_cycle": 100,
+        "tol": 1e-09
+      },
+      "worker_source_hash": "4798a1e89e47cc7c640fa5cfb042e48f506297ec93680f43c27e63a96ecaf0be",
+      "run_identifier": "multi_job_dds_concurrent_validation_hf_sto",
+      "timing_repetition_identifier": "actual_concurrent",
+      "protocol_version": "explicit_subspace_v1",
+      "fresh_retry_identifier": "1797110283128924700"
+    }
+  },
+  "wall_seconds": 3.6876336000000265,
+  "aggregate_peak_rss_bytes": 383258624,
+  "output": "D:\\quantum_scheduler\\experiments\\multi_job_dds\\results\\multi_job_dds_v1\\raw\\concurrent_validation\\prepared\\adapter\\raw\\6685658f6e93b3ee",
+  "measurement": {
+    "energy": -98.59156626139003,
+    "classical_seconds": 0.015961699999934353,
+    "postprocessing_seconds": 0.001147200000104931,
+    "cpu_seconds": 0.015625,
+    "processor_seconds": 0.03192339999986871,
+    "utilization_percent": 97.89057556566193,
+    "determinant_dimension": 6,
+    "subspace_signature": "1a38cbad66748d1eb3613faaf5442aff434fa368328e692de3bf19caadcb37bb",
+    "actual_pyscf_threads": 2,
+    "convergence": true,
+    "occupations": [
+      [
+        0.9999999999999998,
+        0.9990714284963653,
+        0.9877147462702727,
+        0.9999999999999998,
+        0.9999999999999998,
+        0.013213825233361561
+      ],
+      [
+        0.9999999999999998,
+        0.9999999999999998,
+        0.9867071377323604,
+        0.9999999999999998,
+        0.9999999999999998,
+        0.01329286226763939
+      ]
+    ],
+    "residual": null,
+    "convergence_note": "Explicit determinant strings"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "primary_experiments": 36,
+  "staggered_replays": 12,
+  "completed_experiments": 48,
+  "workloads": [
+    "hf_sto",
+    "n2_stretched_sto",
+    "c2h2_sto",
+    "h12_sto"
+  ],
+  "seeds": [
+    7,
+    11
+  ],
+  "strategies": [
+    "fixed_fifo",
+    "stage_balanced",
+    "cpu_adaptive",
+    "dds_fifo",
+    "dds_fair",
+    "dds_cmp"
+  ],
+  "thresholds_ha": [
+    0.0016,
+    0.005,
+    0.01
+  ],
+  "elapsed_seconds": 22.02176419999978,
+  "numerical_execution": "compatible_isolated_trace_replay",
+  "quantum_execution": "modeled_single_shared_resource",
+  "processor_capacity": 8,
+  "memory_capacity_bytes": 8589934592
+}
