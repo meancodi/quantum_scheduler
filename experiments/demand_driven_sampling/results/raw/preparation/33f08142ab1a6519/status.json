@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "task": {
+    "operation": "prepare",
+    "name": "nh3_sto",
+    "geometry": "N 0 0 0.116; H 0 0.939 -0.272; H 0.813 -0.470 -0.272; H -0.813 -0.470 -0.272",
+    "basis": "sto-3g",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\cache\\nh3_sto",
+    "threads": 2,
+    "shots": 100000,
+    "seeds": [
+      7
+    ],
+    "memory_bytes": 8589934592,
+    "memory_limit_bytes": 8589934592,
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\33f08142ab1a6519\\measurement.json"
+  },
+  "wall_seconds": 1.8489813999995022,
+  "aggregate_peak_rss_bytes": 250904576,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\33f08142ab1a6519",
+  "exit_code": 0,
+  "measurement": {
+    "norb": 8,
+    "nelec": [
+      5,
+      5
+    ],
+    "qubits": 16,
+    "valid_space": 3136,
+    "statevector_bytes": 50176,
+    "estimated_working_bytes": 537272320,
+    "preparation_seconds": 0.48956949999956123,
+    "sampling": [
+      {
+        "seed": 7,
+        "seconds": 0.13742569999976695,
+        "shots": 100000
+      }
+    ],
+    "basis": "sto-3g",
+    "geometry": "N 0 0 0.116; H 0 0.939 -0.272; H 0.813 -0.470 -0.272; H -0.813 -0.470 -0.272"
+  }
+}

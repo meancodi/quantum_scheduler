@@ -1,0 +1,15 @@
+{
+  "operation": "prepare",
+  "name": "nh3_sto",
+  "geometry": "N 0 0 0.116; H 0 0.939 -0.272; H 0.813 -0.470 -0.272; H -0.813 -0.470 -0.272",
+  "basis": "sto-3g",
+  "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\cache\\nh3_sto",
+  "threads": 2,
+  "shots": 100000,
+  "seeds": [
+    7
+  ],
+  "memory_bytes": 8589934592,
+  "memory_limit_bytes": 8589934592,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\33f08142ab1a6519\\measurement.json"
+}

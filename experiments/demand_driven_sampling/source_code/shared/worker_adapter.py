@@ -39,10 +39,11 @@ class CPUProfileTable:
 
 class WorkerAdapter:
     """Run the existing validated worker with only cumulative revealed shots."""
-    def __init__(self, cache, output_root, seed, memory_limit_bytes):
+    def __init__(self, cache, output_root, seed, memory_limit_bytes, run_tag=None):
         self.cache = Path(cache)
         self.output_root = Path(output_root)
         self.seed = int(seed)
+        self.run_tag = run_tag
         self.memory_limit_bytes = int(memory_limit_bytes)
         self.work_cache = self.output_root / "cache" / f"{self.cache.name}_{self.seed}"
         self.work_cache.mkdir(parents=True, exist_ok=True)
@@ -80,6 +81,8 @@ class WorkerAdapter:
             "seed": self.seed, "shots": int(pool.total_shots), "batch": int(subspace.selected_count),
             "threads": int(processors), "memory_limit_bytes": self.memory_limit_bytes,
         }
+        if self.run_tag is not None:
+            task["profile_tag"] = str(self.run_tag)
         status = self._execute(task)
         self.last_status = status
         if status["status"] != "completed":

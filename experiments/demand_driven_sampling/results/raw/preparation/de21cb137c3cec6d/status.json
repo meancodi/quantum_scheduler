@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "task": {
+    "operation": "prepare",
+    "name": "n2_sto",
+    "geometry": "N 0 0 -0.5488; N 0 0 0.5488",
+    "basis": "sto-3g",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\cache\\n2_sto",
+    "threads": 2,
+    "shots": 100000,
+    "seeds": [
+      7
+    ],
+    "memory_bytes": 8589934592,
+    "memory_limit_bytes": 8589934592,
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\de21cb137c3cec6d\\measurement.json"
+  },
+  "wall_seconds": 1.8690120999999635,
+  "aggregate_peak_rss_bytes": 257519616,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\de21cb137c3cec6d",
+  "exit_code": 0,
+  "measurement": {
+    "norb": 10,
+    "nelec": [
+      7,
+      7
+    ],
+    "qubits": 20,
+    "valid_space": 14400,
+    "statevector_bytes": 230400,
+    "estimated_working_bytes": 538714112,
+    "preparation_seconds": 0.5299935000002733,
+    "sampling": [
+      {
+        "seed": 7,
+        "seconds": 0.17622080000001006,
+        "shots": 100000
+      }
+    ],
+    "basis": "sto-3g",
+    "geometry": "N 0 0 -0.5488; N 0 0 0.5488"
+  }
+}

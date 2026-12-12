@@ -1,0 +1,301 @@
+{
+  "name": "h2o_sto",
+  "variant": "dds_basic",
+  "seed": 7,
+  "history": [
+    {
+      "iteration": 1,
+      "cumulative_shots": 17000,
+      "unique_valid": 25,
+      "requested_batch": 100,
+      "selected_count": 25,
+      "determinant_dimension": 110,
+      "configuration_surplus": 0,
+      "pool_utilization": 1.0,
+      "discovery_rate": 0.0,
+      "energy": -75.01155105039877,
+      "best_energy": -75.01155105039877,
+      "gain_mha": null,
+      "converged": true,
+      "processors": 1,
+      "solver_seconds": 0.007997300000170071,
+      "processor_seconds": 0.007997300000170071,
+      "cumulative_solver_seconds": 0.007997300000170071,
+      "cumulative_processor_seconds": 0.007997300000170071,
+      "peak_memory_bytes": 197713920,
+      "expansion_efficiency": null,
+      "resource_efficiency": null,
+      "decision_reason": "initial_classical_solve"
+    },
+    {
+      "iteration": 2,
+      "cumulative_shots": 27000,
+      "unique_valid": 27,
+      "requested_batch": 27,
+      "selected_count": 27,
+      "determinant_dimension": 121,
+      "configuration_surplus": 0,
+      "pool_utilization": 1.0,
+      "discovery_rate": 0.00016666666666666666,
+      "energy": -75.0120056596509,
+      "best_energy": -75.0120056596509,
+      "gain_mha": 0.45460925213092196,
+      "converged": true,
+      "processors": 1,
+      "solver_seconds": 0.007433900000251015,
+      "processor_seconds": 0.007433900000251015,
+      "cumulative_solver_seconds": 0.015431200000421086,
+      "cumulative_processor_seconds": 0.015431200000421086,
+      "peak_memory_bytes": 196329472,
+      "expansion_efficiency": null,
+      "resource_efficiency": 0.06115353342331367,
+      "decision_reason": "diagnostic_fresh_pool"
+    }
+  ],
+  "events": [
+    {
+      "event": "sampling",
+      "reason": "initial_sampling",
+      "requested_shots": 1000,
+      "new_valid_unique": 11,
+      "total_valid_unique": 11,
+      "total_shots": 1000,
+      "valid_samples": 1000,
+      "discovery_rate": 0.011,
+      "duplicate_ratio": 0.989
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 5,
+      "total_valid_unique": 16,
+      "total_shots": 2000,
+      "valid_samples": 2000,
+      "discovery_rate": 0.005,
+      "duplicate_ratio": 0.992
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 3,
+      "total_valid_unique": 19,
+      "total_shots": 3000,
+      "valid_samples": 3000,
+      "discovery_rate": 0.003,
+      "duplicate_ratio": 0.9936666666666667
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 20,
+      "total_shots": 4000,
+      "valid_samples": 4000,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.995
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 20,
+      "total_shots": 5000,
+      "valid_samples": 5000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.996
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 20,
+      "total_shots": 6000,
+      "valid_samples": 6000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9966666666666667
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 21,
+      "total_shots": 7000,
+      "valid_samples": 7000,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.997
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 22,
+      "total_shots": 8000,
+      "valid_samples": 8000,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.99725
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 22,
+      "total_shots": 9000,
+      "valid_samples": 9000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9975555555555555
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 22,
+      "total_shots": 10000,
+      "valid_samples": 10000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9978
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 23,
+      "total_shots": 11000,
+      "valid_samples": 11000,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.9979090909090909
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 23,
+      "total_shots": 12000,
+      "valid_samples": 12000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9980833333333333
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 24,
+      "total_shots": 13000,
+      "valid_samples": 13000,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.9981538461538462
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 25,
+      "total_shots": 14000,
+      "valid_samples": 14000,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.9982142857142857
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 25,
+      "total_shots": 15000,
+      "valid_samples": 15000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9983333333333333
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 25,
+      "total_shots": 16000,
+      "valid_samples": 16000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9984375
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 25,
+      "total_shots": 17000,
+      "valid_samples": 17000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9985294117647059
+    },
+    {
+      "event": "probe_skipped",
+      "probe": "existing_pool",
+      "reason": "no_new_feasible_subspace"
+    },
+    {
+      "event": "sampling",
+      "reason": "diagnostic_fresh_sampling",
+      "requested_shots": 10000,
+      "new_valid_unique": 2,
+      "total_valid_unique": 27,
+      "total_shots": 27000,
+      "valid_samples": 27000,
+      "discovery_rate": 0.0002,
+      "duplicate_ratio": 0.999
+    },
+    {
+      "event": "probe_skipped",
+      "probe": "existing_pool",
+      "reason": "no_new_feasible_subspace"
+    },
+    {
+      "event": "sampling",
+      "reason": "diagnostic_fresh_sampling",
+      "requested_shots": 10000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 27,
+      "total_shots": 37000,
+      "valid_samples": 37000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9992702702702703
+    },
+    {
+      "event": "probe_skipped",
+      "probe": "fresh_pool",
+      "reason": "no_new_feasible_subspace"
+    },
+    {
+      "event": "termination",
+      "reason": "no_feasible_expansion",
+      "elapsed_seconds": 2.8188006000000314
+    }
+  ],
+  "resources": {
+    "requested_shots": 37000,
+    "quantum_submissions": 19,
+    "modeled_quantum_seconds": 0.75,
+    "measured_solver_seconds": 0.015431200000421086,
+    "allocated_processor_seconds": 0.015431200000421086,
+    "allocated_processor_hours": 4.286444444561413e-06,
+    "peak_memory_bytes": 197713920,
+    "modeled_completion_seconds": 3.530079900000601,
+    "classical_solves": 2,
+    "best_energy": -75.0120056596509,
+    "termination_reason": "no_feasible_expansion"
+  },
+  "termination_reason": "no_feasible_expansion",
+  "reference_location": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\cache\\h2o_sto\\evaluation.json"
+}

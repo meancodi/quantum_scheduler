@@ -1,0 +1,17 @@
+{
+  "status": "failed",
+  "task": {
+    "operation": "solve",
+    "name": "beh2_sto",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_full\\cache\\beh2_sto_7",
+    "seed": 7,
+    "shots": 31000,
+    "batch": 17,
+    "threads": 1,
+    "memory_limit_bytes": 8589934592,
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_full\\raw\\1d88b0b6b43d81e8\\measurement.json"
+  },
+  "wall_seconds": 1.394312199999149,
+  "aggregate_peak_rss_bytes": 197615616,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_full\\raw\\1d88b0b6b43d81e8"
+}

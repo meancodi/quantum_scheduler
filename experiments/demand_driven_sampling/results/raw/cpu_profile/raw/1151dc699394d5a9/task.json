@@ -1,0 +1,12 @@
+{
+  "operation": "solve",
+  "name": "h12_sto",
+  "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\cpu_profile\\cache\\h12_sto_7",
+  "seed": 7,
+  "shots": 100000,
+  "batch": 600,
+  "threads": 1,
+  "memory_limit_bytes": 8589934592,
+  "profile_tag": "dim_600_cpu_1_rep_0",
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\cpu_profile\\raw\\1151dc699394d5a9\\measurement.json"
+}

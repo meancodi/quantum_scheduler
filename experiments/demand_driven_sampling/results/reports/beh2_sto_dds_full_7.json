@@ -1,0 +1,97 @@
+{
+  "name": "beh2_sto",
+  "variant": "dds_full",
+  "seed": 7,
+  "history": [
+    {
+      "iteration": 1,
+      "cumulative_shots": 31000,
+      "unique_valid": 17,
+      "requested_batch": 100,
+      "selected_count": 17,
+      "determinant_dimension": 64,
+      "configuration_surplus": 0,
+      "pool_utilization": 1.0,
+      "discovery_rate": 0.0002666666666666667,
+      "energy": null,
+      "best_energy": null,
+      "gain_mha": null,
+      "converged": false,
+      "processors": 1,
+      "solver_seconds": 1.394312199999149,
+      "processor_seconds": 1.394312199999149,
+      "cumulative_solver_seconds": 1.394312199999149,
+      "cumulative_processor_seconds": 1.394312199999149,
+      "peak_memory_bytes": 197615616,
+      "expansion_efficiency": null,
+      "resource_efficiency": null,
+      "decision_reason": "initial_classical_solve"
+    }
+  ],
+  "events": [
+    {
+      "event": "sampling",
+      "reason": "initial_sampling",
+      "requested_shots": 1000,
+      "new_valid_unique": 9,
+      "total_valid_unique": 9,
+      "total_shots": 1000,
+      "valid_samples": 1000,
+      "discovery_rate": 0.009,
+      "duplicate_ratio": 0.991
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 4,
+      "total_valid_unique": 13,
+      "total_shots": 11000,
+      "valid_samples": 11000,
+      "discovery_rate": 0.0004,
+      "duplicate_ratio": 0.9988181818181818
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 3,
+      "total_valid_unique": 16,
+      "total_shots": 21000,
+      "valid_samples": 21000,
+      "discovery_rate": 0.0003,
+      "duplicate_ratio": 0.9992380952380953
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 17,
+      "total_shots": 31000,
+      "valid_samples": 31000,
+      "discovery_rate": 0.0001,
+      "duplicate_ratio": 0.9994516129032258
+    },
+    {
+      "event": "termination",
+      "reason": "solver_failure",
+      "elapsed_seconds": 1.4370212000003448
+    }
+  ],
+  "resources": {
+    "requested_shots": 31000,
+    "quantum_submissions": 4,
+    "modeled_quantum_seconds": 0.39,
+    "measured_solver_seconds": 1.394312199999149,
+    "allocated_processor_seconds": 1.394312199999149,
+    "allocated_processor_hours": 0.00038730894444420806,
+    "peak_memory_bytes": 197615616,
+    "modeled_completion_seconds": 1.7982135999997264,
+    "classical_solves": 1,
+    "best_energy": null,
+    "termination_reason": "solver_failure"
+  },
+  "termination_reason": "solver_failure",
+  "reference_location": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\cache\\beh2_sto\\evaluation.json"
+}

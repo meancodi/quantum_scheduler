@@ -1,0 +1,11 @@
+{
+  "operation": "solve",
+  "name": "nh3_sto",
+  "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_full\\cache\\nh3_sto_7",
+  "seed": 7,
+  "shots": 47895,
+  "batch": 81,
+  "threads": 1,
+  "memory_limit_bytes": 8589934592,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_full\\raw\\066074f4b68f91f0\\measurement.json"
+}

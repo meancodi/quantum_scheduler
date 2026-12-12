@@ -1,0 +1,108 @@
+{
+  "name": "h2o_sto",
+  "variant": "dds_full",
+  "seed": 7,
+  "history": [
+    {
+      "iteration": 1,
+      "cumulative_shots": 41000,
+      "unique_valid": 27,
+      "requested_batch": 100,
+      "selected_count": 27,
+      "determinant_dimension": 121,
+      "configuration_surplus": 0,
+      "pool_utilization": 1.0,
+      "discovery_rate": 0.00013333333333333334,
+      "energy": null,
+      "best_energy": null,
+      "gain_mha": null,
+      "converged": false,
+      "processors": 1,
+      "solver_seconds": 1.3738358999999036,
+      "processor_seconds": 1.3738358999999036,
+      "cumulative_solver_seconds": 1.3738358999999036,
+      "cumulative_processor_seconds": 1.3738358999999036,
+      "peak_memory_bytes": 197640192,
+      "expansion_efficiency": null,
+      "resource_efficiency": null,
+      "decision_reason": "initial_classical_solve"
+    }
+  ],
+  "events": [
+    {
+      "event": "sampling",
+      "reason": "initial_sampling",
+      "requested_shots": 1000,
+      "new_valid_unique": 11,
+      "total_valid_unique": 11,
+      "total_shots": 1000,
+      "valid_samples": 1000,
+      "discovery_rate": 0.011,
+      "duplicate_ratio": 0.989
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 12,
+      "total_valid_unique": 23,
+      "total_shots": 11000,
+      "valid_samples": 11000,
+      "discovery_rate": 0.0012,
+      "duplicate_ratio": 0.9979090909090909
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 4,
+      "total_valid_unique": 27,
+      "total_shots": 21000,
+      "valid_samples": 21000,
+      "discovery_rate": 0.0004,
+      "duplicate_ratio": 0.9987142857142857
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 27,
+      "total_shots": 31000,
+      "valid_samples": 31000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9991290322580645
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 27,
+      "total_shots": 41000,
+      "valid_samples": 41000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9993414634146341
+    },
+    {
+      "event": "termination",
+      "reason": "solver_failure",
+      "elapsed_seconds": 1.4475397999995039
+    }
+  ],
+  "resources": {
+    "requested_shots": 41000,
+    "quantum_submissions": 5,
+    "modeled_quantum_seconds": 0.51,
+    "measured_solver_seconds": 1.3738358999999036,
+    "allocated_processor_seconds": 1.3738358999999036,
+    "allocated_processor_hours": 0.0003816210833333066,
+    "peak_memory_bytes": 197640192,
+    "modeled_completion_seconds": 1.906324999999706,
+    "classical_solves": 1,
+    "best_energy": null,
+    "termination_reason": "solver_failure"
+  },
+  "termination_reason": "solver_failure",
+  "reference_location": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\cache\\h2o_sto\\evaluation.json"
+}

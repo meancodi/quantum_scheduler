@@ -1,0 +1,15 @@
+{
+  "operation": "prepare",
+  "name": "n2_sto",
+  "geometry": "N 0 0 -0.5488; N 0 0 0.5488",
+  "basis": "sto-3g",
+  "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\cache\\n2_sto",
+  "threads": 2,
+  "shots": 100000,
+  "seeds": [
+    7
+  ],
+  "memory_bytes": 8589934592,
+  "memory_limit_bytes": 8589934592,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\de21cb137c3cec6d\\measurement.json"
+}

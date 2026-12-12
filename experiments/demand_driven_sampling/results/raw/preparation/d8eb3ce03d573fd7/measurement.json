@@ -1,0 +1,21 @@
+{
+  "norb": 6,
+  "nelec": [
+    2,
+    2
+  ],
+  "qubits": 12,
+  "valid_space": 225,
+  "statevector_bytes": 3600,
+  "estimated_working_bytes": 536899712,
+  "preparation_seconds": 1.4365442000007533,
+  "sampling": [
+    {
+      "seed": 7,
+      "seconds": 0.12943770000038057,
+      "shots": 100000
+    }
+  ],
+  "basis": "sto-3g",
+  "geometry": "Li 0 0 0; H 0 0 1.595"
+}

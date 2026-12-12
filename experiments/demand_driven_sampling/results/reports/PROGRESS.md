@@ -19,6 +19,7 @@
 - Existing validated checkpoints were not modified; working sample caches and
   raw subprocess artifacts are under this experiment's `results/raw/`.
 
-Remaining initial validation: broader molecular preparation and a dedicated
-three-repeat profile on newly selected subspaces. LiH, BeH2, H2O, NH3 and N2
-remain pending as documented in `WORKLOAD_STATUS.md`.
+- Prepared and integrated LiH, BeH2, H2O, NH3 and N2 at STO-3G with seed 7;
+  all four DDS variants ran and raw success/failure traces were retained.
+- Dedicated H12 CPU profiling completed at dimensions 1,406, 4,347 and 13,680
+  across 1/2/4/8/16 processors with three repetitions each.

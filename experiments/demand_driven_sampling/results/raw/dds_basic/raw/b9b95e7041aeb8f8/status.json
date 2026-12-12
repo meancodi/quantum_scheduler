@@ -1,0 +1,17 @@
+{
+  "status": "failed",
+  "task": {
+    "operation": "solve",
+    "name": "lih_sto",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_basic\\cache\\lih_sto_7",
+    "seed": 7,
+    "shots": 6000,
+    "batch": 9,
+    "threads": 1,
+    "memory_limit_bytes": 8589934592,
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_basic\\raw\\b9b95e7041aeb8f8\\measurement.json"
+  },
+  "wall_seconds": 1.319467899999836,
+  "aggregate_peak_rss_bytes": 197558272,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_basic\\raw\\b9b95e7041aeb8f8"
+}

@@ -97,7 +97,7 @@
     {
       "event": "termination",
       "reason": "no_feasible_expansion",
-      "elapsed_seconds": 0.02812530000028346
+      "elapsed_seconds": 0.020716799999718205
     }
   ],
   "resources": {
@@ -108,7 +108,7 @@
     "allocated_processor_seconds": 0.012087499999779538,
     "allocated_processor_hours": 3.3576388888276497e-06,
     "peak_memory_bytes": 196452352,
-    "modeled_completion_seconds": 0.2584439999998176,
+    "modeled_completion_seconds": 0.24952860000052168,
     "classical_solves": 1,
     "best_energy": -1.1372838344885023,
     "termination_reason": "no_feasible_expansion"

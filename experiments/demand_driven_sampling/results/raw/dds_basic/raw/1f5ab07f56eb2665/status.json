@@ -1,0 +1,65 @@
+{
+  "status": "completed",
+  "task": {
+    "operation": "solve",
+    "name": "n2_sto",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_basic\\cache\\n2_sto_7",
+    "seed": 7,
+    "shots": 27000,
+    "batch": 95,
+    "threads": 1,
+    "memory_limit_bytes": 8589934592,
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_basic\\raw\\1f5ab07f56eb2665\\measurement.json"
+  },
+  "wall_seconds": 1.4156161999999313,
+  "aggregate_peak_rss_bytes": 197160960,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\dds_basic\\raw\\1f5ab07f56eb2665",
+  "measurement": {
+    "energy": -107.65001101699235,
+    "classical_seconds": 0.030706699999427656,
+    "postprocessing_seconds": 0.09012410000013915,
+    "cpu_seconds": 0.03125,
+    "processor_seconds": 0.030706699999427656,
+    "utilization_percent": 101.76932070389351,
+    "shots": 27000,
+    "unique": 95,
+    "invalid": 0,
+    "duplicate_ratio": 0.9964814814814815,
+    "selected": 95,
+    "determinant_dimension": 840,
+    "coverage": 0.006597222222222222,
+    "unseen_mass": 0.000925925925925926,
+    "entropy": 0.5289464805148375,
+    "represented_mass": 1.0,
+    "occupations": [
+      [
+        1.0000000000000002,
+        1.0000000000000002,
+        0.9960859162358047,
+        0.9945064105184396,
+        0.9666227717056232,
+        0.9661699410859642,
+        0.9933839929276065,
+        0.036801447619961264,
+        0.03714009984953842,
+        0.009289420057063923
+      ],
+      [
+        1.0000000000000002,
+        1.0000000000000002,
+        0.996029755743165,
+        0.994495549126436,
+        0.9664721502169867,
+        0.9660553401714622,
+        0.9934378116420514,
+        0.03686032305641475,
+        0.037305457868911575,
+        0.009343612174573544
+      ]
+    ],
+    "convergence": true,
+    "residual": null,
+    "recovered": 0,
+    "convergence_note": "Captured PySCF kernel convergence; earlier measurements may have null"
+  }
+}

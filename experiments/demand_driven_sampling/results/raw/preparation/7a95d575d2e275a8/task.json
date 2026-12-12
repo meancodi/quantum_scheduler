@@ -1,0 +1,15 @@
+{
+  "operation": "prepare",
+  "name": "beh2_sto",
+  "geometry": "Be 0 0 0; H 0 1.326 0; H 0 -1.326 0",
+  "basis": "sto-3g",
+  "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\cache\\beh2_sto",
+  "threads": 2,
+  "shots": 100000,
+  "seeds": [
+    7
+  ],
+  "memory_bytes": 8589934592,
+  "memory_limit_bytes": 8589934592,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\7a95d575d2e275a8\\measurement.json"
+}

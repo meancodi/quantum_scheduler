@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "task": {
+    "operation": "prepare",
+    "name": "lih_sto",
+    "geometry": "Li 0 0 0; H 0 0 1.595",
+    "basis": "sto-3g",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\cache\\lih_sto",
+    "threads": 2,
+    "shots": 100000,
+    "seeds": [
+      7
+    ],
+    "memory_bytes": 8589934592,
+    "memory_limit_bytes": 8589934592,
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\d8eb3ce03d573fd7\\measurement.json"
+  },
+  "wall_seconds": 2.7594097000001057,
+  "aggregate_peak_rss_bytes": 240918528,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\d8eb3ce03d573fd7",
+  "exit_code": 0,
+  "measurement": {
+    "norb": 6,
+    "nelec": [
+      2,
+      2
+    ],
+    "qubits": 12,
+    "valid_space": 225,
+    "statevector_bytes": 3600,
+    "estimated_working_bytes": 536899712,
+    "preparation_seconds": 1.4365442000007533,
+    "sampling": [
+      {
+        "seed": 7,
+        "seconds": 0.12943770000038057,
+        "shots": 100000
+      }
+    ],
+    "basis": "sto-3g",
+    "geometry": "Li 0 0 0; H 0 0 1.595"
+  }
+}

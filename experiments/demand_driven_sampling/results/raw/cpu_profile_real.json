@@ -1,0 +1,578 @@
+{
+  "workload": "h12_sto",
+  "seed": 7,
+  "raw": [
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 1,
+      "repetition": 0,
+      "solver_seconds": 0.08091240000067046,
+      "peak_memory_bytes": 202260480,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 1,
+      "repetition": 1,
+      "solver_seconds": 0.06068739999955142,
+      "peak_memory_bytes": 202264576,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 1,
+      "repetition": 2,
+      "solver_seconds": 1.6472286999996868,
+      "peak_memory_bytes": 202563584,
+      "converged": false,
+      "status": "failed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 2,
+      "repetition": 0,
+      "solver_seconds": 0.04572660000030737,
+      "peak_memory_bytes": 203431936,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 2,
+      "repetition": 1,
+      "solver_seconds": 1.6454658999991807,
+      "peak_memory_bytes": 203296768,
+      "converged": false,
+      "status": "failed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 2,
+      "repetition": 2,
+      "solver_seconds": 0.04399699999976292,
+      "peak_memory_bytes": 203272192,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 4,
+      "repetition": 0,
+      "solver_seconds": 1.7377956000000268,
+      "peak_memory_bytes": 205344768,
+      "converged": false,
+      "status": "failed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 4,
+      "repetition": 1,
+      "solver_seconds": 1.618905199999972,
+      "peak_memory_bytes": 205520896,
+      "converged": false,
+      "status": "failed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 4,
+      "repetition": 2,
+      "solver_seconds": 0.031307700000070326,
+      "peak_memory_bytes": 205082624,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 8,
+      "repetition": 0,
+      "solver_seconds": 1.6853549999996176,
+      "peak_memory_bytes": 208896000,
+      "converged": false,
+      "status": "failed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 8,
+      "repetition": 1,
+      "solver_seconds": 0.0380685000000085,
+      "peak_memory_bytes": 209317888,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 8,
+      "repetition": 2,
+      "solver_seconds": 0.04058660000009695,
+      "peak_memory_bytes": 209768448,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 16,
+      "repetition": 0,
+      "solver_seconds": 0.050007300000288524,
+      "peak_memory_bytes": 216264704,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 16,
+      "repetition": 1,
+      "solver_seconds": 0.04679229999965173,
+      "peak_memory_bytes": 216813568,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 16,
+      "repetition": 2,
+      "solver_seconds": 0.042225000000144064,
+      "peak_memory_bytes": 216211456,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 1,
+      "repetition": 0,
+      "solver_seconds": 0.1255898999997953,
+      "peak_memory_bytes": 203591680,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 1,
+      "repetition": 1,
+      "solver_seconds": 0.13104999999995925,
+      "peak_memory_bytes": 203153408,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 1,
+      "repetition": 2,
+      "solver_seconds": 0.1571646000002147,
+      "peak_memory_bytes": 203026432,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 2,
+      "repetition": 0,
+      "solver_seconds": 0.08116189999964263,
+      "peak_memory_bytes": 204283904,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 2,
+      "repetition": 1,
+      "solver_seconds": 0.08741199999985838,
+      "peak_memory_bytes": 203898880,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 2,
+      "repetition": 2,
+      "solver_seconds": 1.7544754000000466,
+      "peak_memory_bytes": 204263424,
+      "converged": false,
+      "status": "failed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 4,
+      "repetition": 0,
+      "solver_seconds": 0.06037279999964085,
+      "peak_memory_bytes": 206360576,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 4,
+      "repetition": 1,
+      "solver_seconds": 0.0627291000000696,
+      "peak_memory_bytes": 207388672,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 4,
+      "repetition": 2,
+      "solver_seconds": 0.06621170000016718,
+      "peak_memory_bytes": 206237696,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 8,
+      "repetition": 0,
+      "solver_seconds": 0.059152699999685865,
+      "peak_memory_bytes": 211005440,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 8,
+      "repetition": 1,
+      "solver_seconds": 0.053150199999436154,
+      "peak_memory_bytes": 211382272,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 8,
+      "repetition": 2,
+      "solver_seconds": 0.05556109999997716,
+      "peak_memory_bytes": 210984960,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 16,
+      "repetition": 0,
+      "solver_seconds": 0.06859789999998611,
+      "peak_memory_bytes": 219279360,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 16,
+      "repetition": 1,
+      "solver_seconds": 0.06600929999967775,
+      "peak_memory_bytes": 218021888,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 16,
+      "repetition": 2,
+      "solver_seconds": 0.06543489999967278,
+      "peak_memory_bytes": 218640384,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 1,
+      "repetition": 0,
+      "solver_seconds": 0.3732225000003382,
+      "peak_memory_bytes": 205955072,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 1,
+      "repetition": 1,
+      "solver_seconds": 0.36918080000032205,
+      "peak_memory_bytes": 206462976,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 1,
+      "repetition": 2,
+      "solver_seconds": 2.0525477999999566,
+      "peak_memory_bytes": 206098432,
+      "converged": false,
+      "status": "failed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 2,
+      "repetition": 0,
+      "solver_seconds": 0.2270411999998032,
+      "peak_memory_bytes": 206954496,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 2,
+      "repetition": 1,
+      "solver_seconds": 0.22466520000034507,
+      "peak_memory_bytes": 207167488,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 2,
+      "repetition": 2,
+      "solver_seconds": 0.2294279000007009,
+      "peak_memory_bytes": 207495168,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 4,
+      "repetition": 0,
+      "solver_seconds": 0.14669879999928526,
+      "peak_memory_bytes": 209563648,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 4,
+      "repetition": 1,
+      "solver_seconds": 0.1418853000004674,
+      "peak_memory_bytes": 209444864,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 4,
+      "repetition": 2,
+      "solver_seconds": 0.15046910000000935,
+      "peak_memory_bytes": 209510400,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 8,
+      "repetition": 0,
+      "solver_seconds": 0.17087629999969067,
+      "peak_memory_bytes": 213794816,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 8,
+      "repetition": 1,
+      "solver_seconds": 0.12212100000033388,
+      "peak_memory_bytes": 213872640,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 8,
+      "repetition": 2,
+      "solver_seconds": 0.12296199999946111,
+      "peak_memory_bytes": 213884928,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 16,
+      "repetition": 0,
+      "solver_seconds": 0.14198359999954846,
+      "peak_memory_bytes": 222535680,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 16,
+      "repetition": 1,
+      "solver_seconds": 0.1436693000005107,
+      "peak_memory_bytes": 222552064,
+      "converged": true,
+      "status": "completed"
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 16,
+      "repetition": 2,
+      "solver_seconds": 0.14297299999998359,
+      "peak_memory_bytes": 222863360,
+      "converged": true,
+      "status": "completed"
+    }
+  ],
+  "medians": [
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 1,
+      "median_solver_seconds": 0.07079990000011094,
+      "median_peak_memory_bytes": 202262528.0,
+      "repetitions": 2
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 2,
+      "median_solver_seconds": 0.044861800000035146,
+      "median_peak_memory_bytes": 203352064.0,
+      "repetitions": 2
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 4,
+      "median_solver_seconds": 0.031307700000070326,
+      "median_peak_memory_bytes": 205082624,
+      "repetitions": 1
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 8,
+      "median_solver_seconds": 0.039327550000052724,
+      "median_peak_memory_bytes": 209543168.0,
+      "repetitions": 2
+    },
+    {
+      "batch": 100,
+      "dimension": 1406,
+      "processors": 16,
+      "median_solver_seconds": 0.04679229999965173,
+      "median_peak_memory_bytes": 216264704,
+      "repetitions": 3
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 1,
+      "median_solver_seconds": 0.13104999999995925,
+      "median_peak_memory_bytes": 203153408,
+      "repetitions": 3
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 2,
+      "median_solver_seconds": 0.0842869499997505,
+      "median_peak_memory_bytes": 204091392.0,
+      "repetitions": 2
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 4,
+      "median_solver_seconds": 0.0627291000000696,
+      "median_peak_memory_bytes": 206360576,
+      "repetitions": 3
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 8,
+      "median_solver_seconds": 0.05556109999997716,
+      "median_peak_memory_bytes": 211005440,
+      "repetitions": 3
+    },
+    {
+      "batch": 300,
+      "dimension": 4347,
+      "processors": 16,
+      "median_solver_seconds": 0.06600929999967775,
+      "median_peak_memory_bytes": 218640384,
+      "repetitions": 3
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 1,
+      "median_solver_seconds": 0.3712016500003301,
+      "median_peak_memory_bytes": 206209024.0,
+      "repetitions": 2
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 2,
+      "median_solver_seconds": 0.2270411999998032,
+      "median_peak_memory_bytes": 207167488,
+      "repetitions": 3
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 4,
+      "median_solver_seconds": 0.14669879999928526,
+      "median_peak_memory_bytes": 209510400,
+      "repetitions": 3
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 8,
+      "median_solver_seconds": 0.12296199999946111,
+      "median_peak_memory_bytes": 213872640,
+      "repetitions": 3
+    },
+    {
+      "batch": 600,
+      "dimension": 13680,
+      "processors": 16,
+      "median_solver_seconds": 0.14297299999998359,
+      "median_peak_memory_bytes": 222552064,
+      "repetitions": 3
+    }
+  ]
+}

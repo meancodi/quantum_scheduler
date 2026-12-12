@@ -1,0 +1,197 @@
+{
+  "name": "n2_sto",
+  "variant": "dds_full",
+  "seed": 7,
+  "history": [
+    {
+      "iteration": 1,
+      "cumulative_shots": 73614,
+      "unique_valid": 113,
+      "requested_batch": 100,
+      "selected_count": 100,
+      "determinant_dimension": 928,
+      "configuration_surplus": 13,
+      "pool_utilization": 0.8849557522123894,
+      "discovery_rate": 0.00023333333333333333,
+      "energy": -107.6508669172832,
+      "best_energy": -107.6508669172832,
+      "gain_mha": null,
+      "converged": true,
+      "processors": 1,
+      "solver_seconds": 0.03481229999943025,
+      "processor_seconds": 0.03481229999943025,
+      "cumulative_solver_seconds": 0.03481229999943025,
+      "cumulative_processor_seconds": 0.03481229999943025,
+      "peak_memory_bytes": 200097792,
+      "expansion_efficiency": null,
+      "resource_efficiency": null,
+      "decision_reason": "initial_classical_solve"
+    },
+    {
+      "iteration": 2,
+      "cumulative_shots": 73614,
+      "unique_valid": 113,
+      "requested_batch": 150,
+      "selected_count": 113,
+      "determinant_dimension": 1332,
+      "configuration_surplus": 0,
+      "pool_utilization": 1.0,
+      "discovery_rate": 0.00023333333333333333,
+      "energy": -107.65140897647208,
+      "best_energy": -107.65140897647208,
+      "gain_mha": 0.5420591888878334,
+      "converged": true,
+      "processors": 2,
+      "solver_seconds": 0.029882300000281248,
+      "processor_seconds": 0.059764600000562496,
+      "cumulative_solver_seconds": 0.0646945999997115,
+      "cumulative_processor_seconds": 0.09457689999999275,
+      "peak_memory_bytes": 200744960,
+      "expansion_efficiency": 1.3417306655639441e-06,
+      "resource_efficiency": 0.009069904071686778,
+      "decision_reason": "normal_subspace_expansion"
+    }
+  ],
+  "events": [
+    {
+      "event": "sampling",
+      "reason": "initial_sampling",
+      "requested_shots": 1000,
+      "new_valid_unique": 29,
+      "total_valid_unique": 29,
+      "total_shots": 1000,
+      "valid_samples": 1000,
+      "discovery_rate": 0.029,
+      "duplicate_ratio": 0.971
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 4173,
+      "new_valid_unique": 28,
+      "total_valid_unique": 57,
+      "total_shots": 5173,
+      "valid_samples": 5173,
+      "discovery_rate": 0.006709801102324467,
+      "duplicate_ratio": 0.9889812487918036
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 8441,
+      "new_valid_unique": 20,
+      "total_valid_unique": 77,
+      "total_shots": 13614,
+      "valid_samples": 13614,
+      "discovery_rate": 0.002369387513327805,
+      "duplicate_ratio": 0.9943440575877773
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 18,
+      "total_valid_unique": 95,
+      "total_shots": 23614,
+      "valid_samples": 23614,
+      "discovery_rate": 0.0018,
+      "duplicate_ratio": 0.9959769628186669
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 96,
+      "total_shots": 33614,
+      "valid_samples": 33614,
+      "discovery_rate": 0.0001,
+      "duplicate_ratio": 0.9971440471232225
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 10,
+      "total_valid_unique": 106,
+      "total_shots": 43614,
+      "valid_samples": 43614,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.9975695877470537
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 3,
+      "total_valid_unique": 109,
+      "total_shots": 53614,
+      "valid_samples": 53614,
+      "discovery_rate": 0.0003,
+      "duplicate_ratio": 0.9979669489312493
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 2,
+      "total_valid_unique": 111,
+      "total_shots": 63614,
+      "valid_samples": 63614,
+      "discovery_rate": 0.0002,
+      "duplicate_ratio": 0.998255101078379
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 10000,
+      "new_valid_unique": 2,
+      "total_valid_unique": 113,
+      "total_shots": 73614,
+      "valid_samples": 73614,
+      "discovery_rate": 0.0002,
+      "duplicate_ratio": 0.998464965903225
+    },
+    {
+      "event": "probe_skipped",
+      "probe": "existing_pool",
+      "reason": "no_new_feasible_subspace"
+    },
+    {
+      "event": "sampling",
+      "reason": "diagnostic_fresh_sampling",
+      "requested_shots": 10000,
+      "new_valid_unique": 4,
+      "total_valid_unique": 117,
+      "total_shots": 83614,
+      "valid_samples": 83614,
+      "discovery_rate": 0.0004,
+      "duplicate_ratio": 0.998600712799292
+    },
+    {
+      "event": "probe_skipped",
+      "probe": "fresh_pool",
+      "reason": "no_new_feasible_subspace"
+    },
+    {
+      "event": "termination",
+      "reason": "no_feasible_expansion",
+      "elapsed_seconds": 3.33508189999975
+    }
+  ],
+  "resources": {
+    "requested_shots": 83614,
+    "quantum_submissions": 10,
+    "modeled_quantum_seconds": 1.03614,
+    "measured_solver_seconds": 0.0646945999997115,
+    "allocated_processor_seconds": 0.09457689999999275,
+    "allocated_processor_hours": 2.6271361111109097e-05,
+    "peak_memory_bytes": 200744960,
+    "modeled_completion_seconds": 4.288707199999248,
+    "classical_solves": 2,
+    "best_energy": -107.65140897647208,
+    "termination_reason": "no_feasible_expansion"
+  },
+  "termination_reason": "no_feasible_expansion",
+  "reference_location": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\cache\\n2_sto\\evaluation.json"
+}

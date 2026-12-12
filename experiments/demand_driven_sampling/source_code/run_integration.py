@@ -41,8 +41,15 @@ def load_profile():
     return CPUProfileTable(table)
 
 
+def cache_for(name):
+    prepared = OUT / "raw" / "preparation" / "cache" / name
+    if (prepared / "runtime.npz").exists():
+        return prepared
+    return VALIDATED / "checkpoints" / name
+
+
 def run_one(name, variant, seed=7):
-    cache = VALIDATED / "checkpoints" / name
+    cache = cache_for(name)
     stream = np.load(cache / f"samples_{seed}.npy")
     runtime = np.load(cache / "runtime.npz")
     n = int(runtime["norb"]); na, nb = map(int, runtime["nelec"])
@@ -74,7 +81,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     completed = []
     for name in args.names:
-        if not (VALIDATED / "checkpoints" / name / f"samples_{args.seed}.npy").exists():
+        cache = cache_for(name)
+        if not (cache / f"samples_{args.seed}.npy").exists():
             print(json.dumps({"name": name, "status": "skipped", "reason": "validated checkpoint unavailable"}))
             continue
         for variant in variants():
@@ -83,7 +91,17 @@ def main():
                               "shots": row["resources"]["requested_shots"],
                               "termination": row["termination_reason"]})
             print(json.dumps(completed[-1]), flush=True)
-    (OUT / "reports" / "integration_summary.json").write_text(json.dumps(completed, indent=2))
+    # Keep a resumable aggregate across separate molecule invocations.
+    aggregate = []
+    for path in sorted((OUT / "reports").glob("*_dds_*.json")):
+        try:
+            row = json.loads(path.read_text())
+            aggregate.append({"name": row["name"], "variant": row["variant"], "seed": row["seed"],
+                              "solves": len(row["history"]), "shots": row["resources"]["requested_shots"],
+                              "termination": row["termination_reason"]})
+        except (OSError, KeyError, json.JSONDecodeError):
+            pass
+    (OUT / "reports" / "integration_summary.json").write_text(json.dumps(aggregate, indent=2))
 
 
 if __name__ == "__main__":

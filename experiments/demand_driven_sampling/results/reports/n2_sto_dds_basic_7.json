@@ -1,0 +1,371 @@
+{
+  "name": "n2_sto",
+  "variant": "dds_basic",
+  "seed": 7,
+  "history": [
+    {
+      "iteration": 1,
+      "cumulative_shots": 27000,
+      "unique_valid": 95,
+      "requested_batch": 100,
+      "selected_count": 95,
+      "determinant_dimension": 840,
+      "configuration_surplus": 0,
+      "pool_utilization": 1.0,
+      "discovery_rate": 0.0,
+      "energy": -107.65001101699235,
+      "best_energy": -107.65001101699235,
+      "gain_mha": null,
+      "converged": true,
+      "processors": 1,
+      "solver_seconds": 0.030706699999427656,
+      "processor_seconds": 0.030706699999427656,
+      "cumulative_solver_seconds": 0.030706699999427656,
+      "cumulative_processor_seconds": 0.030706699999427656,
+      "peak_memory_bytes": 197160960,
+      "expansion_efficiency": null,
+      "resource_efficiency": null,
+      "decision_reason": "initial_classical_solve"
+    }
+  ],
+  "events": [
+    {
+      "event": "sampling",
+      "reason": "initial_sampling",
+      "requested_shots": 1000,
+      "new_valid_unique": 29,
+      "total_valid_unique": 29,
+      "total_shots": 1000,
+      "valid_samples": 1000,
+      "discovery_rate": 0.029,
+      "duplicate_ratio": 0.971
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 15,
+      "total_valid_unique": 44,
+      "total_shots": 2000,
+      "valid_samples": 2000,
+      "discovery_rate": 0.015,
+      "duplicate_ratio": 0.978
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 6,
+      "total_valid_unique": 50,
+      "total_shots": 3000,
+      "valid_samples": 3000,
+      "discovery_rate": 0.006,
+      "duplicate_ratio": 0.9833333333333333
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 4,
+      "total_valid_unique": 54,
+      "total_shots": 4000,
+      "valid_samples": 4000,
+      "discovery_rate": 0.004,
+      "duplicate_ratio": 0.9865
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 2,
+      "total_valid_unique": 56,
+      "total_shots": 5000,
+      "valid_samples": 5000,
+      "discovery_rate": 0.002,
+      "duplicate_ratio": 0.9888
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 4,
+      "total_valid_unique": 60,
+      "total_shots": 6000,
+      "valid_samples": 6000,
+      "discovery_rate": 0.004,
+      "duplicate_ratio": 0.99
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 3,
+      "total_valid_unique": 63,
+      "total_shots": 7000,
+      "valid_samples": 7000,
+      "discovery_rate": 0.003,
+      "duplicate_ratio": 0.991
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 3,
+      "total_valid_unique": 66,
+      "total_shots": 8000,
+      "valid_samples": 8000,
+      "discovery_rate": 0.003,
+      "duplicate_ratio": 0.99175
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 4,
+      "total_valid_unique": 70,
+      "total_shots": 9000,
+      "valid_samples": 9000,
+      "discovery_rate": 0.004,
+      "duplicate_ratio": 0.9922222222222222
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 71,
+      "total_shots": 10000,
+      "valid_samples": 10000,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.9929
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 72,
+      "total_shots": 11000,
+      "valid_samples": 11000,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.9934545454545455
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 2,
+      "total_valid_unique": 74,
+      "total_shots": 12000,
+      "valid_samples": 12000,
+      "discovery_rate": 0.002,
+      "duplicate_ratio": 0.9938333333333333
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 3,
+      "total_valid_unique": 77,
+      "total_shots": 13000,
+      "valid_samples": 13000,
+      "discovery_rate": 0.003,
+      "duplicate_ratio": 0.9940769230769231
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 2,
+      "total_valid_unique": 79,
+      "total_shots": 14000,
+      "valid_samples": 14000,
+      "discovery_rate": 0.002,
+      "duplicate_ratio": 0.9943571428571428
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 3,
+      "total_valid_unique": 82,
+      "total_shots": 15000,
+      "valid_samples": 15000,
+      "discovery_rate": 0.003,
+      "duplicate_ratio": 0.9945333333333334
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 83,
+      "total_shots": 16000,
+      "valid_samples": 16000,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.9948125
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 84,
+      "total_shots": 17000,
+      "valid_samples": 17000,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.9950588235294118
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 3,
+      "total_valid_unique": 87,
+      "total_shots": 18000,
+      "valid_samples": 18000,
+      "discovery_rate": 0.003,
+      "duplicate_ratio": 0.9951666666666666
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 88,
+      "total_shots": 19000,
+      "valid_samples": 19000,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.9953684210526316
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 2,
+      "total_valid_unique": 90,
+      "total_shots": 20000,
+      "valid_samples": 20000,
+      "discovery_rate": 0.002,
+      "duplicate_ratio": 0.9955
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 2,
+      "total_valid_unique": 92,
+      "total_shots": 21000,
+      "valid_samples": 21000,
+      "discovery_rate": 0.002,
+      "duplicate_ratio": 0.9956190476190476
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 2,
+      "total_valid_unique": 94,
+      "total_shots": 22000,
+      "valid_samples": 22000,
+      "discovery_rate": 0.002,
+      "duplicate_ratio": 0.9957272727272727
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 94,
+      "total_shots": 23000,
+      "valid_samples": 23000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9959130434782608
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 1,
+      "total_valid_unique": 95,
+      "total_shots": 24000,
+      "valid_samples": 24000,
+      "discovery_rate": 0.001,
+      "duplicate_ratio": 0.9960416666666667
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 95,
+      "total_shots": 25000,
+      "valid_samples": 25000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9962
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 95,
+      "total_shots": 26000,
+      "valid_samples": 26000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9963461538461539
+    },
+    {
+      "event": "sampling",
+      "reason": "insufficient_sample_pool",
+      "requested_shots": 1000,
+      "new_valid_unique": 0,
+      "total_valid_unique": 95,
+      "total_shots": 27000,
+      "valid_samples": 27000,
+      "discovery_rate": 0.0,
+      "duplicate_ratio": 0.9964814814814815
+    },
+    {
+      "event": "probe_skipped",
+      "probe": "existing_pool",
+      "reason": "no_new_feasible_subspace"
+    },
+    {
+      "event": "sampling",
+      "reason": "diagnostic_fresh_sampling",
+      "requested_shots": 10000,
+      "new_valid_unique": 3,
+      "total_valid_unique": 98,
+      "total_shots": 37000,
+      "valid_samples": 37000,
+      "discovery_rate": 0.0003,
+      "duplicate_ratio": 0.9973513513513513
+    },
+    {
+      "event": "probe_skipped",
+      "probe": "fresh_pool",
+      "reason": "no_new_feasible_subspace"
+    },
+    {
+      "event": "termination",
+      "reason": "no_feasible_expansion",
+      "elapsed_seconds": 1.4900728000002346
+    }
+  ],
+  "resources": {
+    "requested_shots": 37000,
+    "quantum_submissions": 28,
+    "modeled_quantum_seconds": 0.9300000000000002,
+    "measured_solver_seconds": 0.030706699999427656,
+    "allocated_processor_seconds": 0.030706699999427656,
+    "allocated_processor_hours": 8.529638888729904e-06,
+    "peak_memory_bytes": 197160960,
+    "modeled_completion_seconds": 2.3786381999995503,
+    "classical_solves": 1,
+    "best_energy": -107.65001101699235,
+    "termination_reason": "no_feasible_expansion"
+  },
+  "termination_reason": "no_feasible_expansion",
+  "reference_location": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\cache\\n2_sto\\evaluation.json"
+}

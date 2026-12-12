@@ -1,21 +1,144 @@
 [
   {
+    "name": "beh2_sto",
+    "variant": "dds_basic",
+    "seed": 7,
+    "solves": 2,
+    "shots": 15000,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "beh2_sto",
+    "variant": "dds_batch",
+    "seed": 7,
+    "solves": 1,
+    "shots": 41000,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "beh2_sto",
+    "variant": "dds_full",
+    "seed": 7,
+    "solves": 1,
+    "shots": 31000,
+    "termination": "solver_failure"
+  },
+  {
+    "name": "beh2_sto",
+    "variant": "dds_sampling",
+    "seed": 7,
+    "solves": 1,
+    "shots": 41000,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "h12_sto",
+    "variant": "dds_basic",
+    "seed": 7,
+    "solves": 5,
+    "shots": 39000,
+    "termination": "solver_failure"
+  },
+  {
+    "name": "h12_sto",
+    "variant": "dds_batch",
+    "seed": 7,
+    "solves": 6,
+    "shots": 100000,
+    "termination": "shot_budget_exhausted"
+  },
+  {
+    "name": "h12_sto",
+    "variant": "dds_full",
+    "seed": 7,
+    "solves": 6,
+    "shots": 100000,
+    "termination": "shot_budget_exhausted"
+  },
+  {
+    "name": "h12_sto",
+    "variant": "dds_sampling",
+    "seed": 7,
+    "solves": 2,
+    "shots": 4162,
+    "termination": "solver_failure"
+  },
+  {
+    "name": "h2_sto",
+    "variant": "dds_basic",
+    "seed": 7,
+    "solves": 1,
+    "shots": 14000,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "h2_sto",
+    "variant": "dds_batch",
+    "seed": 7,
+    "solves": 1,
+    "shots": 18000,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "h2_sto",
+    "variant": "dds_full",
+    "seed": 7,
+    "solves": 1,
+    "shots": 18000,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "h2_sto",
+    "variant": "dds_sampling",
+    "seed": 7,
+    "solves": 1,
+    "shots": 18000,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "h2o_sto",
+    "variant": "dds_basic",
+    "seed": 7,
+    "solves": 2,
+    "shots": 37000,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "h2o_sto",
+    "variant": "dds_batch",
+    "seed": 7,
+    "solves": 1,
+    "shots": 41000,
+    "termination": "solver_failure"
+  },
+  {
+    "name": "h2o_sto",
+    "variant": "dds_full",
+    "seed": 7,
+    "solves": 1,
+    "shots": 41000,
+    "termination": "solver_failure"
+  },
+  {
+    "name": "h2o_sto",
+    "variant": "dds_sampling",
+    "seed": 7,
+    "solves": 1,
+    "shots": 51000,
+    "termination": "no_feasible_expansion"
+  },
+  {
     "name": "h8_sto",
     "variant": "dds_basic",
+    "seed": 7,
     "solves": 4,
     "shots": 85000,
     "termination": "solver_failure"
   },
   {
     "name": "h8_sto",
-    "variant": "dds_sampling",
-    "solves": 4,
-    "shots": 100000,
-    "termination": "shot_budget_exhausted"
-  },
-  {
-    "name": "h8_sto",
     "variant": "dds_batch",
+    "seed": 7,
     "solves": 4,
     "shots": 100000,
     "termination": "shot_budget_exhausted"
@@ -23,8 +146,113 @@
   {
     "name": "h8_sto",
     "variant": "dds_full",
+    "seed": 7,
     "solves": 4,
     "shots": 100000,
     "termination": "shot_budget_exhausted"
+  },
+  {
+    "name": "h8_sto",
+    "variant": "dds_sampling",
+    "seed": 7,
+    "solves": 4,
+    "shots": 100000,
+    "termination": "shot_budget_exhausted"
+  },
+  {
+    "name": "lih_sto",
+    "variant": "dds_basic",
+    "seed": 7,
+    "solves": 1,
+    "shots": 6000,
+    "termination": "solver_failure"
+  },
+  {
+    "name": "lih_sto",
+    "variant": "dds_batch",
+    "seed": 7,
+    "solves": 1,
+    "shots": 41000,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "lih_sto",
+    "variant": "dds_full",
+    "seed": 7,
+    "solves": 1,
+    "shots": 41000,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "lih_sto",
+    "variant": "dds_sampling",
+    "seed": 7,
+    "solves": 1,
+    "shots": 41000,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "n2_sto",
+    "variant": "dds_basic",
+    "seed": 7,
+    "solves": 1,
+    "shots": 37000,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "n2_sto",
+    "variant": "dds_batch",
+    "seed": 7,
+    "solves": 2,
+    "shots": 83614,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "n2_sto",
+    "variant": "dds_full",
+    "seed": 7,
+    "solves": 2,
+    "shots": 83614,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "n2_sto",
+    "variant": "dds_sampling",
+    "seed": 7,
+    "solves": 2,
+    "shots": 73614,
+    "termination": "solver_failure"
+  },
+  {
+    "name": "nh3_sto",
+    "variant": "dds_basic",
+    "seed": 7,
+    "solves": 2,
+    "shots": 45000,
+    "termination": "solver_failure"
+  },
+  {
+    "name": "nh3_sto",
+    "variant": "dds_batch",
+    "seed": 7,
+    "solves": 2,
+    "shots": 57895,
+    "termination": "no_feasible_expansion"
+  },
+  {
+    "name": "nh3_sto",
+    "variant": "dds_full",
+    "seed": 7,
+    "solves": 1,
+    "shots": 47895,
+    "termination": "solver_failure"
+  },
+  {
+    "name": "nh3_sto",
+    "variant": "dds_sampling",
+    "seed": 7,
+    "solves": 2,
+    "shots": 57895,
+    "termination": "no_feasible_expansion"
   }
 ]

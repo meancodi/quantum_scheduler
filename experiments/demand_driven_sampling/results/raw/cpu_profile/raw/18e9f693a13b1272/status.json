@@ -1,0 +1,18 @@
+{
+  "status": "failed",
+  "task": {
+    "operation": "solve",
+    "name": "h12_sto",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\cpu_profile\\cache\\h12_sto_7",
+    "seed": 7,
+    "shots": 100000,
+    "batch": 300,
+    "threads": 2,
+    "memory_limit_bytes": 8589934592,
+    "profile_tag": "dim_300_cpu_2_rep_2",
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\cpu_profile\\raw\\18e9f693a13b1272\\measurement.json"
+  },
+  "wall_seconds": 1.7544754000000466,
+  "aggregate_peak_rss_bytes": 204263424,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\cpu_profile\\raw\\18e9f693a13b1272"
+}

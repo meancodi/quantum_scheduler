@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "task": {
+    "operation": "prepare",
+    "name": "beh2_sto",
+    "geometry": "Be 0 0 0; H 0 1.326 0; H 0 -1.326 0",
+    "basis": "sto-3g",
+    "cache": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\cache\\beh2_sto",
+    "threads": 2,
+    "shots": 100000,
+    "seeds": [
+      7
+    ],
+    "memory_bytes": 8589934592,
+    "memory_limit_bytes": 8589934592,
+    "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\7a95d575d2e275a8\\measurement.json"
+  },
+  "wall_seconds": 1.7580650999998397,
+  "aggregate_peak_rss_bytes": 250384384,
+  "output": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation\\7a95d575d2e275a8",
+  "exit_code": 0,
+  "measurement": {
+    "norb": 7,
+    "nelec": [
+      3,
+      3
+    ],
+    "qubits": 14,
+    "valid_space": 1225,
+    "statevector_bytes": 19600,
+    "estimated_working_bytes": 537027712,
+    "preparation_seconds": 0.4196431999998822,
+    "sampling": [
+      {
+        "seed": 7,
+        "seconds": 0.13048129999970115,
+        "shots": 100000
+      }
+    ],
+    "basis": "sto-3g",
+    "geometry": "Be 0 0 0; H 0 1.326 0; H 0 -1.326 0"
+  }
+}
