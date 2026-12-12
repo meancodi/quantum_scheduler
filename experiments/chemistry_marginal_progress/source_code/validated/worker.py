@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 import numpy as np
 import ffsim
-from pyscf import gto, scf, cc, ao2mo, fci, lib
+from pyscf import gto, scf, cc, ao2mo, fci, lib, mcscf
 from qiskit_addon_sqd.fermion import solve_sci, batch_to_ci_strings
 
 
@@ -22,39 +22,99 @@ def prepare(task):
     mol = gto.M(atom=task['geometry'], basis=task['basis'], verbose=0)
     mf = scf.RHF(mol).run()
     if not mf.converged: raise RuntimeError('SCF not converged')
-    n = mf.mo_coeff.shape[1]; ne = mol.nelec
+    full_n = mf.mo_coeff.shape[1]; full_ne = tuple(map(int, mol.nelec))
+    active_requested = task.get('active_orbitals')
+    if active_requested is None or int(active_requested) >= full_n:
+        n = full_n; ne = full_ne
+        active_indices = list(range(full_n)); frozen = []
+        h1 = mf.mo_coeff.T @ mf.get_hcore() @ mf.mo_coeff
+        h2 = ao2mo.restore(1, ao2mo.kernel(mol, mf.mo_coeff), n)
+        offset = mol.energy_nuc()
+        active_mode = 'full_space'
+    else:
+        nocc = full_ne[0]
+        n = int(active_requested)
+        if n < 2 or n % 2:
+            raise ValueError('active_orbitals must be an even number >= 2')
+        active_occ = min(nocc, n // 2)
+        start_orb = max(0, nocc - active_occ)
+        if start_orb + n > full_n:
+            start_orb = full_n - n
+        active_indices = list(range(start_orb, start_orb + n))
+        active_occ = sum(index < nocc for index in active_indices)
+        if active_occ <= 0:
+            raise ValueError('active space contains no occupied frontier orbitals')
+        ne = (active_occ, active_occ)
+        frozen = list(range(start_orb)) + list(range(start_orb + n, full_n))
+        mc = mcscf.CASCI(mf, n, ne)
+        h1, offset = mc.get_h1eff()
+        h2 = ao2mo.restore(1, mc.get_h2eff(), n)
+        active_mode = 'frozen_core_frontier'
     dim = math.comb(n, ne[0]) * math.comb(n, ne[1])
     estimate = 16 * dim * 8 + 512 * 1024**2
     if estimate > task['memory_bytes']: raise MemoryError(f'sector simulation preflight: {estimate} bytes for {dim} determinants')
     coupled = cc.CCSD(mf).run()
     if not coupled.converged: raise RuntimeError('CCSD amplitude preparation failed')
-    h1 = mf.mo_coeff.T @ mf.get_hcore() @ mf.mo_coeff
-    h2 = ao2mo.restore(1, ao2mo.kernel(mol, mf.mo_coeff), n)
     # Full factorization: do not truncate to two UCJ factors as in the pilot.
-    op = ffsim.UCJOpSpinBalanced.from_t_amplitudes(coupled.t2, t1=coupled.t1)
+    if active_mode == 'full_space':
+        t1, t2 = coupled.t1, coupled.t2
+    else:
+        occupied = [i for i in active_indices if i < full_ne[0]]
+        virtual = [i for i in active_indices if i >= full_ne[0]]
+        occupied_global = [i for i in occupied]
+        virtual_global = [i - full_ne[0] for i in virtual]
+        t1 = coupled.t1[np.ix_(occupied_global, virtual_global)]
+        t2 = coupled.t2[np.ix_(occupied_global, occupied_global, virtual_global, virtual_global)]
+    op = ffsim.UCJOpSpinBalanced.from_t_amplitudes(t2, t1=t1)
     vector = ffsim.apply_unitary(ffsim.hartree_fock_state(n, ne), op, n, ne)
-    np.savez(folder/'runtime.npz', h1=h1, h2=h2, offset=mol.energy_nuc(), norb=n, nelec=ne)
+    np.savez(folder/'runtime.npz', h1=h1, h2=h2, offset=offset, norb=n, nelec=ne)
     sampling = []
+    progress_path = folder / 'sampling_progress.json'
+    progress = {}
+    if progress_path.exists():
+        try:
+            progress = json.loads(progress_path.read_text())
+        except json.JSONDecodeError:
+            progress = {}
     for seed in task.get('seeds', [7, 11, 19, 23, 31]):
+        sample_path = folder / f'samples_{seed}.npy'
+        prior = progress.get(str(seed))
+        if prior and sample_path.exists():
+            existing = np.load(sample_path, mmap_mode='r')
+            if existing.shape == (int(task.get('shots', 100000)), 2 * n):
+                sampling.append(prior)
+                continue
         tick = time.perf_counter()
         strings = ffsim.sample_state_vector(vector, norb=n, nelec=ne, shots=task.get('shots',100000), seed=seed)
         bits = np.array([[c == '1' for c in s] for s in strings], dtype=bool)
         assert np.all(bits[:, :n].sum(1) == ne[1]) and np.all(bits[:, n:].sum(1) == ne[0])
-        np.save(folder/f'samples_{seed}.npy', bits)
-        sampling.append(dict(seed=seed, seconds=time.perf_counter()-tick, shots=len(bits)))
+        np.save(sample_path, bits)
+        row = dict(seed=seed, seconds=time.perf_counter()-tick, shots=len(bits))
+        sampling.append(row)
+        progress[str(seed)] = row
+        progress_path.write_text(json.dumps(progress, indent=2))
     prep_seconds = time.perf_counter()-start
     # References are saved in a separate evaluation-only artifact.
     if dim <= 1000000:
         solver = fci.direct_spin1.FCI(); solver.conv_tol = 1e-10
-        energy, _ = solver.kernel(h1, h2, n, ne, ecore=mol.energy_nuc())
+        energy, _ = solver.kernel(h1, h2, n, ne, ecore=offset)
         if not solver.converged: raise RuntimeError('FCI reference unconverged')
-        reference = dict(energy=float(energy), method='FCI', exact_within_basis=True)
+        reference = dict(energy=float(energy), method='FCI', exact_within_basis=True,
+                         space=active_mode)
     else:
-        reference = dict(energy=float(coupled.e_tot + coupled.ccsd_t()), method='CCSD(T)', exact_within_basis=False)
+        reference = dict(energy=float(coupled.e_tot + coupled.ccsd_t()),
+                         method='CCSD(T)', exact_within_basis=False,
+                         approximate=True, space='full_molecule_reference_for_active_space')
     (folder/'evaluation.json').write_text(json.dumps(reference))
+    occupied_orbitals = [i for i in range(full_n) if i < full_ne[0]]
+    gap = float(mf.mo_energy[full_ne[0]] - mf.mo_energy[full_ne[0] - 1]) if full_ne[0] < full_n else None
     return dict(norb=n, nelec=list(ne), qubits=2*n, valid_space=dim, statevector_bytes=16*dim,
                 estimated_working_bytes=estimate, preparation_seconds=prep_seconds, sampling=sampling,
-                basis=task['basis'], geometry=task['geometry'])
+                basis=task['basis'], geometry=task['geometry'], active_mode=active_mode,
+                total_electrons=list(full_ne), total_orbitals=full_n,
+                active_electrons=list(ne), active_orbitals=n,
+                active_indices=active_indices, frozen_orbitals=frozen,
+                hartree_fock_orbital_gap=gap, memory_limit_bytes=task['memory_bytes'])
 
 
 def solve(task):

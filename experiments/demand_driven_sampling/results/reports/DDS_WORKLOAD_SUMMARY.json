@@ -1,0 +1,1104 @@
+[
+  {
+    "name": "h2_sto",
+    "split": "development",
+    "basis": "sto-3g",
+    "geometry": "H 0 0 0.00000000; H 0 0 0.74000000",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 553299968,
+    "preparation_wall_seconds": 7.761435599999459,
+    "active_mode": "full_space",
+    "total_orbitals": 2,
+    "active_orbitals": 2,
+    "total_electrons": [
+      1,
+      1
+    ],
+    "active_electrons": [
+      1,
+      1
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 4,
+    "reference_energy": -1.1372838344885023,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 1.2496973517457808,
+    "preparation_seconds": 6.3851778999996895,
+    "sample_generation_seconds": 6.166809199999989,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\h2_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\706f317b2f822fb4"
+  },
+  {
+    "name": "lih_sto",
+    "split": "development",
+    "basis": "sto-3g",
+    "geometry": "Li 0 0 0; H 0 0 1.595",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 652746752,
+    "preparation_wall_seconds": 10.164470300000175,
+    "active_mode": "full_space",
+    "total_orbitals": 6,
+    "active_orbitals": 6,
+    "total_electrons": [
+      2,
+      2
+    ],
+    "active_electrons": [
+      2,
+      2
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 225,
+    "reference_energy": -7.882401932290228,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.3639572308960645,
+    "preparation_seconds": 8.82116219999989,
+    "sample_generation_seconds": 8.414703799999188,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\lih_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\25eb7099ee2e8c6c"
+  },
+  {
+    "name": "lih_stretched_sto",
+    "split": "development",
+    "basis": "sto-3g",
+    "geometry": "Li 0 0 0; H 0 0 2.3925",
+    "notes": "1.5x LiH equilibrium bond",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 666521600,
+    "preparation_wall_seconds": 10.152697199999238,
+    "active_mode": "full_space",
+    "total_orbitals": 6,
+    "active_orbitals": 6,
+    "total_electrons": [
+      2,
+      2
+    ],
+    "active_electrons": [
+      2,
+      2
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 225,
+    "reference_energy": -7.831170216250664,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.28456037854430877,
+    "preparation_seconds": 8.769689600001584,
+    "sample_generation_seconds": 8.396322999999029,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\lih_stretched_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\b5b58c9e7d29ce69"
+  },
+  {
+    "name": "beh2_sto",
+    "split": "development",
+    "basis": "sto-3g",
+    "geometry": "Be 0 0 0; H 0 1.326 0; H 0 -1.326 0",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 669073408,
+    "preparation_wall_seconds": 10.69240340000033,
+    "active_mode": "full_space",
+    "total_orbitals": 7,
+    "active_orbitals": 7,
+    "total_electrons": [
+      3,
+      3
+    ],
+    "active_electrons": [
+      3,
+      3
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 1225,
+    "reference_energy": -15.59518235666161,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.634167034360002,
+    "preparation_seconds": 9.284607999999935,
+    "sample_generation_seconds": 8.981143899998642,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\beh2_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\e3355941b1ce6731"
+  },
+  {
+    "name": "h2o_sto",
+    "split": "development",
+    "basis": "sto-3g",
+    "geometry": "O 0 0 0; H 0.758 0.584 0; H -0.758 0.584 0",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 690364416,
+    "preparation_wall_seconds": 10.756625299998632,
+    "active_mode": "full_space",
+    "total_orbitals": 7,
+    "active_orbitals": 7,
+    "total_electrons": [
+      5,
+      5
+    ],
+    "active_electrons": [
+      5,
+      5
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 441,
+    "reference_energy": -75.01219343942182,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.9965977566808185,
+    "preparation_seconds": 9.345376700000998,
+    "sample_generation_seconds": 9.009174199998597,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\h2o_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\c91b8ce0673fedf7"
+  },
+  {
+    "name": "co_sto",
+    "split": "development",
+    "basis": "sto-3g",
+    "geometry": "C 0 0 0; O 0 0 1.128",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 756047872,
+    "preparation_wall_seconds": 12.811218599999847,
+    "active_mode": "full_space",
+    "total_orbitals": 10,
+    "active_orbitals": 10,
+    "total_electrons": [
+      7,
+      7
+    ],
+    "active_electrons": [
+      7,
+      7
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 14400,
+    "reference_energy": -111.36332031516316,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.7599683410794926,
+    "preparation_seconds": 11.350703000000067,
+    "sample_generation_seconds": 10.890665899998567,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\co_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\68aed582f706878d"
+  },
+  {
+    "name": "co_stretched_sto",
+    "split": "development",
+    "basis": "sto-3g",
+    "geometry": "C 0 0 0; O 0 0 1.692",
+    "notes": "1.5x CO equilibrium bond",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 764669952,
+    "preparation_wall_seconds": 12.690571699999055,
+    "active_mode": "full_space",
+    "total_orbitals": 10,
+    "active_orbitals": 10,
+    "total_electrons": [
+      7,
+      7
+    ],
+    "active_electrons": [
+      7,
+      7
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 14400,
+    "reference_energy": -111.18918493314312,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.4807011262154425,
+    "preparation_seconds": 11.269339200000104,
+    "sample_generation_seconds": 10.653205399999933,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\co_stretched_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\51f577afcd57a920"
+  },
+  {
+    "name": "h8_sto",
+    "split": "development",
+    "basis": "sto-3g",
+    "geometry": "H 0 0 0.00000000; H 0 0 1.00000000; H 0 0 2.00000000; H 0 0 3.00000000; H 0 0 4.00000000; H 0 0 5.00000000; H 0 0 6.00000000; H 0 0 7.00000000",
+    "notes": "validated hydrogen-chain geometry",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 709701632,
+    "preparation_wall_seconds": 11.172420400000192,
+    "active_mode": "full_space",
+    "total_orbitals": 8,
+    "active_orbitals": 8,
+    "total_electrons": [
+      4,
+      4
+    ],
+    "active_electrons": [
+      4,
+      4
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 4900,
+    "reference_energy": -4.307571601998975,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.4703861101217624,
+    "preparation_seconds": 9.8084345999996,
+    "sample_generation_seconds": 9.372815299999274,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\h8_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\930a735756b72904"
+  },
+  {
+    "name": "hf_sto",
+    "split": "held_out",
+    "basis": "sto-3g",
+    "geometry": "H 0 0 0; F 0 0 0.917",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 706322432,
+    "preparation_wall_seconds": 10.144028799999433,
+    "active_mode": "full_space",
+    "total_orbitals": 6,
+    "active_orbitals": 6,
+    "total_electrons": [
+      5,
+      5
+    ],
+    "active_electrons": [
+      5,
+      5
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 36,
+    "reference_energy": -98.59662417998751,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 1.0931926242169878,
+    "preparation_seconds": 8.755763600000137,
+    "sample_generation_seconds": 8.466701099998318,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\hf_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\01ed28b4a111b2e6"
+  },
+  {
+    "name": "hf_stretched_sto",
+    "split": "held_out",
+    "basis": "sto-3g",
+    "geometry": "H 0 0 0; F 0 0 1.3755",
+    "notes": "1.5x HF equilibrium bond",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 675164160,
+    "preparation_wall_seconds": 10.346636799999033,
+    "active_mode": "full_space",
+    "total_orbitals": 6,
+    "active_orbitals": 6,
+    "total_electrons": [
+      5,
+      5
+    ],
+    "active_electrons": [
+      5,
+      5
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 36,
+    "reference_energy": -98.54284901186867,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.7303791454194204,
+    "preparation_seconds": 8.96217280000019,
+    "sample_generation_seconds": 8.615071300000636,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\hf_stretched_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\2a1bb1d715693c48"
+  },
+  {
+    "name": "nh3_sto",
+    "split": "held_out",
+    "basis": "sto-3g",
+    "geometry": "N 0 0 0.116; H 0 0.939 -0.272; H 0.813 -0.470 -0.272; H -0.813 -0.470 -0.272",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 692809728,
+    "preparation_wall_seconds": 11.255205199999182,
+    "active_mode": "full_space",
+    "total_orbitals": 8,
+    "active_orbitals": 8,
+    "total_electrons": [
+      5,
+      5
+    ],
+    "active_electrons": [
+      5,
+      5
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 3136,
+    "reference_energy": -55.52029408161104,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.9901009462364228,
+    "preparation_seconds": 9.876486700000896,
+    "sample_generation_seconds": 9.504372600000352,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\nh3_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\aa6ddfe799750b29"
+  },
+  {
+    "name": "ch4_sto",
+    "split": "held_out",
+    "basis": "sto-3g",
+    "geometry": "C 0 0 0; H 0.629118 0.629118 0.629118; H 0.629118 -0.629118 -0.629118; H -0.629118 0.629118 -0.629118; H -0.629118 -0.629118 0.629118",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 764661760,
+    "preparation_wall_seconds": 11.949592899998606,
+    "active_mode": "full_space",
+    "total_orbitals": 9,
+    "active_orbitals": 9,
+    "total_electrons": [
+      5,
+      5
+    ],
+    "active_electrons": [
+      5,
+      5
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 15876,
+    "reference_energy": -39.80599835127086,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 1.2311859258874684,
+    "preparation_seconds": 10.531472599999688,
+    "sample_generation_seconds": 10.154582999999548,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\ch4_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\fd5b5ef9fddabcc5"
+  },
+  {
+    "name": "n2_sto",
+    "split": "held_out",
+    "basis": "sto-3g",
+    "geometry": "N 0 0 -0.5488; N 0 0 0.5488",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 776990720,
+    "preparation_wall_seconds": 12.154193500000474,
+    "active_mode": "full_space",
+    "total_orbitals": 10,
+    "active_orbitals": 10,
+    "total_electrons": [
+      7,
+      7
+    ],
+    "active_electrons": [
+      7,
+      7
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 14400,
+    "reference_energy": -107.65277152143801,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.8207428481889896,
+    "preparation_seconds": 10.7236613999994,
+    "sample_generation_seconds": 10.368466500001887,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\n2_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\0817782087296672"
+  },
+  {
+    "name": "n2_stretched_sto",
+    "split": "held_out",
+    "basis": "sto-3g",
+    "geometry": "N 0 0 -0.8232; N 0 0 0.8232",
+    "notes": "1.5x N2 equilibrium bond",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 784056320,
+    "preparation_wall_seconds": 12.815585000000283,
+    "active_mode": "full_space",
+    "total_orbitals": 10,
+    "active_orbitals": 10,
+    "total_electrons": [
+      7,
+      7
+    ],
+    "active_electrons": [
+      7,
+      7
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 14400,
+    "reference_energy": -107.52567186924057,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.4382219347404549,
+    "preparation_seconds": 11.330488200001128,
+    "sample_generation_seconds": 10.87305170000036,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\n2_stretched_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\340f16e5d3a02f7c"
+  },
+  {
+    "name": "co2_sto",
+    "split": "held_out",
+    "basis": "sto-3g",
+    "geometry": "O 0 0 -1.160; C 0 0 0; O 0 0 1.160",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 886988800,
+    "preparation_wall_seconds": 52.540741299999354,
+    "active_mode": "frozen_core_frontier",
+    "total_orbitals": 15,
+    "active_orbitals": 14,
+    "total_electrons": [
+      11,
+      11
+    ],
+    "active_electrons": [
+      10,
+      10
+    ],
+    "frozen_orbitals": [
+      0
+    ],
+    "determinant_dimension": 1002001,
+    "reference_energy": -185.27645023349453,
+    "reference_method": "CCSD(T)",
+    "reference_exact": false,
+    "hartree_fock_orbital_gap": 0.72375673285056,
+    "preparation_seconds": 51.15707719999955,
+    "sample_generation_seconds": 12.981315299999551,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\co2_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\7fa8b98cc11058bd"
+  },
+  {
+    "name": "c2h2_sto",
+    "split": "held_out",
+    "basis": "sto-3g",
+    "geometry": "C 0 0 -0.6015; C 0 0 0.6015; H 0 0 -1.6615; H 0 0 1.6615",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 835788800,
+    "preparation_wall_seconds": 39.534729799999695,
+    "active_mode": "full_space",
+    "total_orbitals": 12,
+    "active_orbitals": 12,
+    "total_electrons": [
+      7,
+      7
+    ],
+    "active_electrons": [
+      7,
+      7
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 627264,
+    "reference_energy": -76.0247448061778,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.744082207117908,
+    "preparation_seconds": 35.89988839999933,
+    "sample_generation_seconds": 11.524395899999945,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\c2h2_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\670d240d54e837ab"
+  },
+  {
+    "name": "c2h4_sto",
+    "split": "held_out",
+    "basis": "sto-3g",
+    "geometry": "C -0.6695 0 0; C 0.6695 0 0; H -1.2320 0.9400 0; H -1.2320 -0.9400 0; H 1.2320 0.9400 0; H 1.2320 -0.9400 0",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 1042350080,
+    "preparation_wall_seconds": 116.4368175999989,
+    "active_mode": "full_space",
+    "total_orbitals": 14,
+    "active_orbitals": 14,
+    "total_electrons": [
+      8,
+      8
+    ],
+    "active_electrons": [
+      8,
+      8
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 9018009,
+    "reference_energy": -77.23554552120972,
+    "reference_method": "CCSD(T)",
+    "reference_exact": false,
+    "hartree_fock_orbital_gap": 0.6408345995983274,
+    "preparation_seconds": 115.02553850000004,
+    "sample_generation_seconds": 13.745241000000533,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\c2h4_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\780bda4d99ef79a5"
+  },
+  {
+    "name": "h12_sto",
+    "split": "held_out",
+    "basis": "sto-3g",
+    "geometry": "H 0 0 0.00000000; H 0 0 1.00000000; H 0 0 2.00000000; H 0 0 3.00000000; H 0 0 4.00000000; H 0 0 5.00000000; H 0 0 6.00000000; H 0 0 7.00000000; H 0 0 8.00000000; H 0 0 9.00000000; H 0 0 10.00000000; H 0 0 11.00000000",
+    "notes": "validated hydrogen-chain geometry",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 870199296,
+    "preparation_wall_seconds": 43.35560989999976,
+    "active_mode": "full_space",
+    "total_orbitals": 12,
+    "active_orbitals": 12,
+    "total_electrons": [
+      6,
+      6
+    ],
+    "active_electrons": [
+      6,
+      6
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 853776,
+    "reference_energy": -6.452815855391442,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.3770046896589527,
+    "preparation_seconds": 37.83130560000063,
+    "sample_generation_seconds": 11.931695600002058,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\h12_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\2bbfe25d774bac03"
+  },
+  {
+    "name": "h14_sto",
+    "split": "held_out",
+    "basis": "sto-3g",
+    "geometry": "H 0 0 0.00000000; H 0 0 1.00000000; H 0 0 2.00000000; H 0 0 3.00000000; H 0 0 4.00000000; H 0 0 5.00000000; H 0 0 6.00000000; H 0 0 7.00000000; H 0 0 8.00000000; H 0 0 9.00000000; H 0 0 10.00000000; H 0 0 11.00000000; H 0 0 12.00000000; H 0 0 13.00000000",
+    "notes": "validated hydrogen-chain geometry",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 1205866496,
+    "preparation_wall_seconds": 160.4738512999993,
+    "active_mode": "full_space",
+    "total_orbitals": 14,
+    "active_orbitals": 14,
+    "total_electrons": [
+      7,
+      7
+    ],
+    "active_electrons": [
+      7,
+      7
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 11778624,
+    "reference_energy": -7.525492692128298,
+    "reference_method": "CCSD(T)",
+    "reference_exact": false,
+    "hartree_fock_orbital_gap": 0.3470022563495786,
+    "preparation_seconds": 159.00742050000008,
+    "sample_generation_seconds": 15.321168300000863,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\h14_sto",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\33214970e212af73"
+  },
+  {
+    "name": "h2o_631",
+    "split": "development",
+    "basis": "6-31g",
+    "geometry": "O 0 0 0; H 0.758 0.584 0; H -0.758 0.584 0",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 880967680,
+    "preparation_wall_seconds": 55.856808999998975,
+    "active_mode": "full_space",
+    "total_orbitals": 13,
+    "active_orbitals": 13,
+    "total_electrons": [
+      5,
+      5
+    ],
+    "active_electrons": [
+      5,
+      5
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 1656369,
+    "reference_energy": -76.12036374969269,
+    "reference_method": "CCSD(T)",
+    "reference_exact": false,
+    "hartree_fock_orbital_gap": 0.7051976762175047,
+    "preparation_seconds": 54.28296500000033,
+    "sample_generation_seconds": 13.858230799996818,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\h2o_631",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\e9d4c4ef76496f1c"
+  },
+  {
+    "name": "hf_631",
+    "split": "held_out",
+    "basis": "6-31g",
+    "geometry": "H 0 0 0; F 0 0 0.917",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 783929344,
+    "preparation_wall_seconds": 16.751244499999302,
+    "active_mode": "full_space",
+    "total_orbitals": 11,
+    "active_orbitals": 11,
+    "total_electrons": [
+      5,
+      5
+    ],
+    "active_electrons": [
+      5,
+      5
+    ],
+    "frozen_orbitals": [],
+    "determinant_dimension": 213444,
+    "reference_energy": -100.11569791661658,
+    "reference_method": "FCI",
+    "reference_exact": true,
+    "hartree_fock_orbital_gap": 0.8407244235076266,
+    "preparation_seconds": 14.491216100001111,
+    "sample_generation_seconds": 12.190945500000453,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\hf_631",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\c5949a5afcdcd16d"
+  },
+  {
+    "name": "nh3_631",
+    "split": "held_out",
+    "basis": "6-31g",
+    "geometry": "N 0 0 0.116; H 0 0.939 -0.272; H 0.813 -0.470 -0.272; H -0.813 -0.470 -0.272",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 849743872,
+    "preparation_wall_seconds": 71.99612789999992,
+    "active_mode": "frozen_core_frontier",
+    "total_orbitals": 15,
+    "active_orbitals": 14,
+    "total_electrons": [
+      5,
+      5
+    ],
+    "active_electrons": [
+      5,
+      5
+    ],
+    "frozen_orbitals": [
+      14
+    ],
+    "determinant_dimension": 4008004,
+    "reference_energy": -56.292094735239246,
+    "reference_method": "CCSD(T)",
+    "reference_exact": false,
+    "hartree_fock_orbital_gap": 0.6301346748864567,
+    "preparation_seconds": 70.62134439999863,
+    "sample_generation_seconds": 13.339000900001338,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\nh3_631",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\e7f8655e868ec0b0"
+  },
+  {
+    "name": "ch4_631",
+    "split": "held_out",
+    "basis": "6-31g",
+    "geometry": "C 0 0 0; H 0.629118 0.629118 0.629118; H 0.629118 -0.629118 -0.629118; H -0.629118 0.629118 -0.629118; H -0.629118 -0.629118 0.629118",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 950206464,
+    "preparation_wall_seconds": 77.8427075999989,
+    "active_mode": "frozen_core_frontier",
+    "total_orbitals": 17,
+    "active_orbitals": 14,
+    "total_electrons": [
+      5,
+      5
+    ],
+    "active_electrons": [
+      5,
+      5
+    ],
+    "frozen_orbitals": [
+      14,
+      15,
+      16
+    ],
+    "determinant_dimension": 4008004,
+    "reference_energy": -40.30097048378839,
+    "reference_method": "CCSD(T)",
+    "reference_exact": false,
+    "hartree_fock_orbital_gap": 0.7978019193923469,
+    "preparation_seconds": 76.08854950000023,
+    "sample_generation_seconds": 14.242802000000665,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\ch4_631",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\184fa71c7221c10b"
+  },
+  {
+    "name": "n2_631",
+    "split": "held_out",
+    "basis": "6-31g",
+    "geometry": "N 0 0 -0.5488; N 0 0 0.5488",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 1169793024,
+    "preparation_wall_seconds": 173.95298379999986,
+    "active_mode": "frozen_core_frontier",
+    "total_orbitals": 18,
+    "active_orbitals": 14,
+    "total_electrons": [
+      7,
+      7
+    ],
+    "active_electrons": [
+      7,
+      7
+    ],
+    "frozen_orbitals": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "determinant_dimension": 11778624,
+    "reference_energy": -109.10308417221286,
+    "reference_method": "CCSD(T)",
+    "reference_exact": false,
+    "hartree_fock_orbital_gap": 0.7733130490842282,
+    "preparation_seconds": 172.18315709999843,
+    "sample_generation_seconds": 14.595663899999636,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\n2_631",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\5412942925af3629"
+  },
+  {
+    "name": "co2_631",
+    "split": "held_out",
+    "basis": "6-31g",
+    "geometry": "O 0 0 -1.160; C 0 0 0; O 0 0 1.160",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 1175371776,
+    "preparation_wall_seconds": 177.66768120000052,
+    "active_mode": "frozen_core_frontier",
+    "total_orbitals": 27,
+    "active_orbitals": 14,
+    "total_electrons": [
+      11,
+      11
+    ],
+    "active_electrons": [
+      7,
+      7
+    ],
+    "frozen_orbitals": [
+      0,
+      1,
+      2,
+      3,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "determinant_dimension": 11778624,
+    "reference_energy": -187.8674677936308,
+    "reference_method": "CCSD(T)",
+    "reference_exact": false,
+    "hartree_fock_orbital_gap": 0.7192294214609732,
+    "preparation_seconds": 175.9564078000003,
+    "sample_generation_seconds": 14.949315600000773,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\co2_631",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\147e25bade16ff01"
+  },
+  {
+    "name": "c2h2_631",
+    "split": "held_out",
+    "basis": "6-31g",
+    "geometry": "C 0 0 -0.6015; C 0 0 0.6015; H 0 0 -1.6615; H 0 0 1.6615",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 1160888320,
+    "preparation_wall_seconds": 179.25131500000134,
+    "active_mode": "frozen_core_frontier",
+    "total_orbitals": 22,
+    "active_orbitals": 14,
+    "total_electrons": [
+      7,
+      7
+    ],
+    "active_electrons": [
+      7,
+      7
+    ],
+    "frozen_orbitals": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "determinant_dimension": 11778624,
+    "reference_energy": -76.99800152231782,
+    "reference_method": "CCSD(T)",
+    "reference_exact": false,
+    "hartree_fock_orbital_gap": 0.617244082716822,
+    "preparation_seconds": 177.46821270000146,
+    "sample_generation_seconds": 14.761895999999979,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\c2h2_631",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\858efbf992ebcc1f"
+  },
+  {
+    "name": "c2h4_631",
+    "split": "held_out",
+    "basis": "6-31g",
+    "geometry": "C -0.6695 0 0; C 0.6695 0 0; H -1.2320 0.9400 0; H -1.2320 -0.9400 0; H 1.2320 0.9400 0; H 1.2320 -0.9400 0",
+    "notes": "",
+    "status": "completed",
+    "error": null,
+    "preparation_peak_memory_bytes": 1124495360,
+    "preparation_wall_seconds": 178.03121610000017,
+    "active_mode": "frozen_core_frontier",
+    "total_orbitals": 26,
+    "active_orbitals": 14,
+    "total_electrons": [
+      8,
+      8
+    ],
+    "active_electrons": [
+      7,
+      7
+    ],
+    "frozen_orbitals": [
+      0,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "determinant_dimension": 11778624,
+    "reference_energy": -78.21902786957426,
+    "reference_method": "CCSD(T)",
+    "reference_exact": false,
+    "hartree_fock_orbital_gap": 0.5445738273896121,
+    "preparation_seconds": 176.28369609999936,
+    "sample_generation_seconds": 14.821931699998458,
+    "sample_counts": {
+      "7": 1000000,
+      "11": 1000000,
+      "19": 1000000,
+      "23": 1000000,
+      "31": 1000000
+    },
+    "checkpoint": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\checkpoints\\c2h4_631",
+    "raw_status": "D:\\quantum_scheduler\\experiments\\demand_driven_sampling\\results\\raw\\preparation_suite\\raw\\543752e6c49c2091"
+  }
+]

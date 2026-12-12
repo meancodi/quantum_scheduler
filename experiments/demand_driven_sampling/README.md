@@ -17,3 +17,16 @@ Run a real cached H2 smoke integration:
 ```powershell
 venv\Scripts\python.exe -m experiments.demand_driven_sampling.source_code.run_integration --names h2_sto
 ```
+
+Prepare the 27-workload molecular catalog without executing DDS strategies:
+
+```powershell
+venv\Scripts\python.exe -m experiments.demand_driven_sampling.source_code.prepare_workload_suite
+venv\Scripts\python.exe -m experiments.demand_driven_sampling.source_code.validate_workload_suite
+```
+
+The preparation suite uses the validated physical-state worker, five one-million-shot
+seeds, separate evaluation references, and frozen-core frontier active spaces for
+large basis combinations. Results are in `results/reports/DDS_WORKLOAD_SUMMARY.md`
+and `DDS_WORKLOAD_VALIDATION.md`; raw checkpoints are under
+`results/raw/preparation_suite/checkpoints`.
