@@ -10,6 +10,7 @@ try:
     from ..shared.sampling import DiscoveryHistory, SamplePool, SampleProvider
     from ..shared.state import RunState, SolveResult, observe_solve
     from ..shared.subspace import Subspace, find_feasible_subspace
+    from ..baselines import CPUAdaptiveFixedSamplingRunner
 except ImportError:
     from experiments.demand_driven_sampling.source_code.shared.config import DDSConfig
     from experiments.demand_driven_sampling.source_code.shared.decisions import next_batch_size, next_sampling_chunk
@@ -18,6 +19,7 @@ except ImportError:
     from experiments.demand_driven_sampling.source_code.shared.sampling import DiscoveryHistory, SamplePool, SampleProvider
     from experiments.demand_driven_sampling.source_code.shared.state import RunState, SolveResult, observe_solve
     from experiments.demand_driven_sampling.source_code.shared.subspace import Subspace, find_feasible_subspace
+    from experiments.demand_driven_sampling.source_code.baselines import CPUAdaptiveFixedSamplingRunner
 
 
 class FakeWorker:
@@ -125,6 +127,19 @@ class DDSRegressionTests(unittest.TestCase):
         row = runner.existing_pool_expansion()
         self.assertIsNotNone(row)
         self.assertGreater(row["selected_count"], previous.selected_count)
+
+    def test_cpu_adaptive_clips_growth_to_available_configurations(self):
+        worker = FakeWorker()
+        provider = SampleProvider([(i,) for i in range(140)])
+        runner = CPUAdaptiveFixedSamplingRunner(
+            provider, worker, 140,
+            replace(DDSConfig(), max_shots=140, max_iterations=2),
+            is_valid=lambda x: True,
+        )
+        state = runner.run()
+        self.assertEqual(state.solve_count, 2)
+        self.assertEqual(state.history[-1]["selected_count"], 140)
+        self.assertEqual(state.termination_reason, "configuration_space_exhausted")
 
     def test_nonconverged_does_not_update_best_or_reset_stagnation(self):
         pool = SamplePool(lambda x: True); pool.ingest([(0,)], 1)

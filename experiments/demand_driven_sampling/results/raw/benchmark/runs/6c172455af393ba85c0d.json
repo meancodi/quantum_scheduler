@@ -1,0 +1,202 @@
+{
+  "identity": {
+    "workload": "c2h4_sto",
+    "seed": 19,
+    "strategy": "stage_balanced_allocation",
+    "scenario": "primary_10us",
+    "policy_hash": "d61b218ffd273389af8f9d900a4f1edbfce37682e18a5cbd2822626d834183d1",
+    "worker_source_hash": "4798a1e89e47cc7c640fa5cfb042e48f506297ec93680f43c27e63a96ecaf0be",
+    "manifest_hash": "2bf7b9a784c79704ed7211cd2d555786c1670ef60bf0b250acc1c0f50b17ebb2"
+  },
+  "execution_status": "completed",
+  "numerical_execution": "fresh_numerical_subprocesses",
+  "history": [
+    {
+      "iteration": 1,
+      "cumulative_shots": 100000,
+      "unique_valid": 466,
+      "requested_batch": 10000,
+      "selected_count": 466,
+      "actual_selected_batch": 466,
+      "determinant_dimension": 22785,
+      "subspace_signature": "77d39b1595d00a756687778bd62fd95afb27f7910585d8bbc7543479b1c44049",
+      "configuration_surplus": 0,
+      "pool_utilization": 1.0,
+      "discovery_rate": 0.00466,
+      "energy": -77.23193470224072,
+      "best_energy": -77.23193470224072,
+      "gain_mha": null,
+      "converged": true,
+      "processors": 8,
+      "solver_seconds": 0.44947680000041146,
+      "worker_wall_seconds": 1.7466999999996915,
+      "solver_processor_seconds": 3.5958144000032917,
+      "worker_processor_seconds": 13.973599999997532,
+      "processor_seconds": 13.973599999997532,
+      "cumulative_solver_seconds": 0.44947680000041146,
+      "cumulative_worker_wall_seconds": 1.7466999999996915,
+      "cumulative_solver_processor_seconds": 3.5958144000032917,
+      "cumulative_worker_processor_seconds": 13.973599999997532,
+      "cumulative_resource_snapshot": {
+        "solver_seconds": 0.44947680000041146,
+        "worker_wall_seconds": 1.7466999999996915,
+        "solver_processor_seconds": 3.5958144000032917,
+        "worker_processor_seconds": 13.973599999997532,
+        "peak_memory_bytes": 429608960,
+        "quantum_submissions": 1,
+        "selection_seconds": 0.001037400001223432,
+        "controller_seconds": 0.0,
+        "sample_ingestion_seconds": 0.20992520000072545,
+        "modeled_quantum_seconds": 1.02,
+        "other_nonoverlapping_seconds": 0.0,
+        "modeled_completion_seconds": 2.9776626000016404,
+        "worker_processor_hours": 0.00388155555555487
+      },
+      "peak_memory_bytes": 429608960,
+      "expansion_efficiency": null,
+      "resource_efficiency": null,
+      "decision_reason": "fixed_allocation_solve",
+      "status": "completed",
+      "error": null,
+      "baseline_processors_requested": 8,
+      "quantum_time_per_shot": 1e-05,
+      "submission_overhead_seconds": 0.02,
+      "approximate_reference_discrepancy_ha": 0.0036108189689940673,
+      "current_energy": -77.23193470224072
+    }
+  ],
+  "events": [
+    {
+      "event": "sampling",
+      "reason": "fixed_allocation_sampling",
+      "requested_shots": 100000,
+      "new_valid_unique": 466,
+      "total_valid_unique": 466,
+      "total_shots": 100000,
+      "valid_samples": 100000,
+      "discovery_rate": 0.00466,
+      "duplicate_ratio": 0.99534
+    },
+    {
+      "event": "termination",
+      "reason": "completed"
+    }
+  ],
+  "resources": {
+    "requested_shots": 100000,
+    "quantum_submissions": 1,
+    "modeled_quantum_seconds": 1.02,
+    "measured_solver_seconds": 0.44947680000041146,
+    "total_worker_wall_seconds": 1.7466999999996915,
+    "selection_seconds": 0.001037400001223432,
+    "controller_seconds": 0.0,
+    "sample_ingestion_seconds": 0.20992520000072545,
+    "other_execution_seconds": 0.20992520000072545,
+    "unclassified_other_execution_seconds": 0.0,
+    "solver_processor_seconds": 3.5958144000032917,
+    "worker_processor_seconds": 13.973599999997532,
+    "solver_processor_hours": 0.0009988373333342476,
+    "worker_processor_hours": 0.00388155555555487,
+    "allocated_processor_seconds": 13.973599999997532,
+    "allocated_processor_hours": 0.00388155555555487,
+    "peak_memory_bytes": 429608960,
+    "modeled_completion_seconds": 2.9776626000016404,
+    "classical_solves": 1,
+    "best_energy": -77.23193470224072,
+    "termination_reason": "completed",
+    "measured_execution_seconds": 1.975376899998082,
+    "timing_status": "measured_worker_and_controller"
+  },
+  "termination_reason": "completed",
+  "reference_evaluation": {
+    "reference_energy": -77.23554552120972,
+    "reference_method": "CCSD(T)",
+    "reference_exact": false,
+    "error_field": "approximate_reference_discrepancy_ha",
+    "thresholds": {
+      "0.0016": {
+        "status": "censored",
+        "iteration": null,
+        "cumulative_resource_snapshot": null
+      },
+      "0.005": {
+        "status": "successful",
+        "iteration": 1,
+        "cumulative_resource_snapshot": {
+          "solver_seconds": 0.44947680000041146,
+          "worker_wall_seconds": 1.7466999999996915,
+          "solver_processor_seconds": 3.5958144000032917,
+          "worker_processor_seconds": 13.973599999997532,
+          "peak_memory_bytes": 429608960,
+          "quantum_submissions": 1,
+          "selection_seconds": 0.001037400001223432,
+          "controller_seconds": 0.0,
+          "sample_ingestion_seconds": 0.20992520000072545,
+          "modeled_quantum_seconds": 1.02,
+          "other_nonoverlapping_seconds": 0.0,
+          "modeled_completion_seconds": 2.9776626000016404,
+          "worker_processor_hours": 0.00388155555555487
+        }
+      },
+      "0.01": {
+        "status": "successful",
+        "iteration": 1,
+        "cumulative_resource_snapshot": {
+          "solver_seconds": 0.44947680000041146,
+          "worker_wall_seconds": 1.7466999999996915,
+          "solver_processor_seconds": 3.5958144000032917,
+          "worker_processor_seconds": 13.973599999997532,
+          "peak_memory_bytes": 429608960,
+          "quantum_submissions": 1,
+          "selection_seconds": 0.001037400001223432,
+          "controller_seconds": 0.0,
+          "sample_ingestion_seconds": 0.20992520000072545,
+          "modeled_quantum_seconds": 1.02,
+          "other_nonoverlapping_seconds": 0.0,
+          "modeled_completion_seconds": 2.9776626000016404,
+          "worker_processor_hours": 0.00388155555555487
+        }
+      },
+      "0.025": {
+        "status": "successful",
+        "iteration": 1,
+        "cumulative_resource_snapshot": {
+          "solver_seconds": 0.44947680000041146,
+          "worker_wall_seconds": 1.7466999999996915,
+          "solver_processor_seconds": 3.5958144000032917,
+          "worker_processor_seconds": 13.973599999997532,
+          "peak_memory_bytes": 429608960,
+          "quantum_submissions": 1,
+          "selection_seconds": 0.001037400001223432,
+          "controller_seconds": 0.0,
+          "sample_ingestion_seconds": 0.20992520000072545,
+          "modeled_quantum_seconds": 1.02,
+          "other_nonoverlapping_seconds": 0.0,
+          "modeled_completion_seconds": 2.9776626000016404,
+          "worker_processor_hours": 0.00388155555555487
+        }
+      },
+      "0.05": {
+        "status": "successful",
+        "iteration": 1,
+        "cumulative_resource_snapshot": {
+          "solver_seconds": 0.44947680000041146,
+          "worker_wall_seconds": 1.7466999999996915,
+          "solver_processor_seconds": 3.5958144000032917,
+          "worker_processor_seconds": 13.973599999997532,
+          "peak_memory_bytes": 429608960,
+          "quantum_submissions": 1,
+          "selection_seconds": 0.001037400001223432,
+          "controller_seconds": 0.0,
+          "sample_ingestion_seconds": 0.20992520000072545,
+          "modeled_quantum_seconds": 1.02,
+          "other_nonoverlapping_seconds": 0.0,
+          "modeled_completion_seconds": 2.9776626000016404,
+          "worker_processor_hours": 0.00388155555555487
+        }
+      }
+    },
+    "final_converged_error_ha": 0.0036108189689940673
+  },
+  "elapsed_wall_seconds": 1.975376899998082
+}

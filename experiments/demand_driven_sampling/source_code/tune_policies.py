@@ -91,12 +91,40 @@ def estimate_worker_seconds(row, processors, profile, active_orbitals):
     measured_wall = row.get("worker_wall_seconds")
     measured_solver = row.get("solver_seconds")
     predicted_solver = estimate_cpu_seconds(row, processors, profile, active_orbitals)
-    if measured_wall is None or measured_solver in (None, 0) or predicted_solver is None:
+    if measured_wall is None or measured_solver is None or predicted_solver is None:
         return None, "unavailable"
-    if processors == 1:
+    measured_processors = row.get("processors")
+    if ((measured_processors is None and int(processors) == 1)
+            or (measured_processors is not None
+                and int(measured_processors) == int(processors))):
         return float(measured_wall), "measured_worker_wall"
-    base = float(measured_wall) / float(measured_solver)
-    return base * predicted_solver, "predicted_cpu_scaling_from_profile"
+    fixed_overhead = max(0.0, float(measured_wall) - float(measured_solver))
+    predicted_worker_wall = fixed_overhead + float(predicted_solver)
+    return predicted_worker_wall, "predicted_worker_wall_from_fixed_overhead"
+
+
+def estimate_full_classical_seconds(row, processors, profile, active_orbitals):
+    """Return non-overlapping classical execution cost and timing labels."""
+    worker_seconds, worker_label = estimate_worker_seconds(
+        row, processors, profile, active_orbitals
+    )
+    if worker_seconds is None:
+        return None, ["unavailable_worker_wall"]
+    labels = [worker_label]
+    extras = 0.0
+    for field, label in (
+        ("selection_seconds", "measured_selection"),
+        ("sample_ingestion_seconds", "measured_sample_ingestion"),
+        ("controller_seconds", "measured_controller"),
+        ("other_execution_seconds", "measured_other_execution"),
+    ):
+        value = row.get(field)
+        if value is None:
+            labels.append("estimated_missing_" + field)
+        else:
+            extras += float(value)
+            labels.append(label)
+    return worker_seconds + extras, labels
 
 
 def score_allocation(rows, profile, meta, shots, batch, processors,
@@ -130,16 +158,12 @@ def score_allocation(rows, profile, meta, shots, batch, processors,
     processor_hours = []
     timing_labels = set()
     for row in records:
-        seconds, label = estimate_worker_seconds(
+        seconds, labels = estimate_full_classical_seconds(
             row, processors, profile, meta[row["name"]]["active_orbitals"]
         )
         if seconds is not None:
-            selection = row.get("selection_seconds")
-            selection_label = "measured_selection" if selection is not None else "estimated_unavailable_selection_zero"
-            selection = float(selection or 0.0)
-            ingestion = float(row.get("sample_ingestion_seconds") or 0.0)
-            timing_labels.update((label, selection_label, "estimated_missing_sample_ingestion"))
-            times.append(shots * quantum_time_per_shot + 0.02 + seconds + selection + ingestion)
+            timing_labels.update(labels)
+            times.append(shots * quantum_time_per_shot + 0.02 + seconds)
             processor_hours.append(processors * seconds / 3600.0)
     return {
         "shots": shots, "batch": batch, "processors": processors,
@@ -193,11 +217,11 @@ def choose_stage(rows, profile, meta, fixed):
                         if float(r["reference_error_ha"]) <= EXACT_THRESHOLDS[0]]
             if not eligible:
                 continue
-            classical_values = [estimate_cpu_seconds(
+            classical_estimates = [estimate_full_classical_seconds(
                 r, score["processors"], profile,
                 meta[r["name"]]["active_orbitals"]
             ) for r in eligible]
-            classical_values = [v for v in classical_values if v is not None]
+            classical_values = [v for v, _ in classical_estimates if v is not None]
             if not classical_values:
                 continue
             classical = statistics.mean(classical_values)
@@ -207,6 +231,8 @@ def choose_stage(rows, profile, meta, fixed):
                 "processors": score["processors"],
                 "eligible_records": len(eligible), "quantum_time": quantum,
                 "classical_time": classical,
+                "timing_labels": sorted({label for _, labels in classical_estimates
+                                          for label in labels}),
                 "imbalance": abs(math.log(max(quantum, 1e-9)) -
                                   math.log(max(classical, 1e-9))),
                 "completion_time": quantum + classical,
@@ -257,6 +283,8 @@ def run_dds_full(name, seed, alpha, profile, profile_hash):
                        is_valid=is_valid)
     state = runner.run()
     evaluation = json.loads((cache / "evaluation.json").read_text())
+    reference_method = evaluation.get("method")
+    reference_exact = bool(evaluation.get("exact_within_basis", False))
     valid_energies = [r["energy"] for r in state.history if r.get("converged") and r.get("energy") is not None]
     best_error = min((abs(e - float(evaluation["energy"])) for e in valid_energies), default=None)
     first_success = None
@@ -275,6 +303,11 @@ def run_dds_full(name, seed, alpha, profile, profile_hash):
         "history": state.history, "events": runner.events,
         "termination_reason": state.termination_reason,
         "best_energy_error_ha": best_error,
+        "reference_method": reference_method,
+        "reference_exact": reference_exact,
+        "approximate_reference_discrepancy_ha": (
+            best_error if not reference_exact else None
+        ),
         "first_successful_1_6_mha": first_success,
         "resources": calculate_resources(
             state, runner.pool.total_shots, 10e-6, .02,
@@ -308,42 +341,145 @@ def tune_dds(profile, profile_hash):
 
 
 def choose_alpha(rows):
-    summary = []
+    unique_by_alpha = {}
     for alpha in ALPHAS:
-        # Raw trace files may contain resumed/retried copies.  Preserve every
-        # attempt in the raw artifact, but score one latest valid trace per
-        # workload-seed-alpha pair so repeated resumes cannot change policy
-        # selection by weighting a pair multiple times.
         unique = {}
         for row in rows:
             if row["alpha"] == alpha:
                 unique[(row["workload"], row["seed"], row["alpha"])] = row
-        subset = list(unique.values())
-        errors = [r["best_energy_error_ha"] for r in subset if r["best_energy_error_ha"] is not None]
+        unique_by_alpha[alpha] = unique
+    expected_exact_pairs = {
+        (name, seed) for name in EXACT_DEVELOPMENT for seed in (7, 11)
+    }
+    paired_success = {
+        alpha: {
+            (row["workload"], row["seed"])
+            for row in unique_by_alpha[alpha].values()
+            if row["workload"] in EXACT_DEVELOPMENT
+            and row.get("best_energy_error_ha") is not None
+            and float(row["best_energy_error_ha"]) <= EXACT_THRESHOLDS[0]
+            and row.get("first_successful_1_6_mha", {}).get("snapshot")
+        }
+        for alpha in ALPHAS
+    }
+    common_pairs = set.intersection(*(paired_success[a] for a in ALPHAS))
+    summary = []
+    for alpha in ALPHAS:
+        subset = list(unique_by_alpha[alpha].values())
+        exact_subset = [r for r in subset if r["workload"] in EXACT_DEVELOPMENT]
+        approximate_subset = [r for r in subset if r["workload"] not in EXACT_DEVELOPMENT]
+        exact_errors = {
+            (r["workload"], r["seed"]): r.get("best_energy_error_ha")
+            for r in exact_subset
+        }
+        paired_rows = [
+            unique_by_alpha[alpha][pair] for pair in common_pairs
+            if pair in unique_by_alpha[alpha]
+        ]
+        paired_completion = [
+            _first_success_completion(r) for r in paired_rows
+        ]
+        paired_completion = [v for v in paired_completion if v is not None]
+        paired_processor_hours = [
+            _first_success_processor_hours(r) for r in paired_rows
+        ]
+        paired_processor_hours = [v for v in paired_processor_hours if v is not None]
+        individual_completion = [
+            _first_success_completion(r) for r in exact_subset
+            if r.get("best_energy_error_ha") is not None
+            and float(r["best_energy_error_ha"]) <= EXACT_THRESHOLDS[0]
+        ]
+        individual_completion = [v for v in individual_completion if v is not None]
+        individual_processor_hours = [
+            _first_success_processor_hours(r) for r in exact_subset
+            if r.get("best_energy_error_ha") is not None
+            and float(r["best_energy_error_ha"]) <= EXACT_THRESHOLDS[0]
+        ]
+        individual_processor_hours = [v for v in individual_processor_hours if v is not None]
+        approximate_discrepancies = [
+            r.get("best_energy_error_ha") for r in approximate_subset
+            if r.get("best_energy_error_ha") is not None
+        ]
         summary.append({
             "alpha": alpha, "runs": len(subset),
-            "success_rate_1_6_mha": sum(e <= .0016 for e in errors) / len(subset) if subset else 0.0,
-            "success_rate_5_mha": sum(e <= .005 for e in errors) / len(subset) if subset else 0.0,
-            "mean_first_successful_completion_seconds": statistics.mean(
-                r["first_successful_1_6_mha"]["snapshot"]["modeled_quantum_seconds"]
-                + r["first_successful_1_6_mha"]["snapshot"].get("worker_wall_seconds", 0.0)
-                + r["first_successful_1_6_mha"]["snapshot"].get("selection_seconds", 0.0)
-                + r["first_successful_1_6_mha"]["snapshot"].get("controller_seconds", 0.0)
-                + r["first_successful_1_6_mha"]["snapshot"].get("sample_ingestion_seconds", 0.0)
-                for r in subset if r.get("first_successful_1_6_mha")
-            ) if any(r.get("first_successful_1_6_mha") for r in subset) else None,
-            "mean_allocated_processor_hours": statistics.mean(
-                r["first_successful_1_6_mha"]["snapshot"].get("worker_processor_seconds", 0.0) / 3600.0
-                for r in subset if r.get("first_successful_1_6_mha")
-            ) if any(r.get("first_successful_1_6_mha") for r in subset) else None,
+            "exact_expected_pairs": len(expected_exact_pairs),
+            "exact_evaluated_pairs": len({
+                (r["workload"], r["seed"]) for r in exact_subset
+            }),
+            "exact_success_rate_1_6_mha": sum(
+                e is not None and e <= .0016 for e in exact_errors.values()
+            ) / len(expected_exact_pairs),
+            "exact_success_rate_5_mha": sum(
+                e is not None and e <= .005 for e in exact_errors.values()
+            ) / len(expected_exact_pairs),
+            "paired_accuracy_matched_pairs": len(common_pairs),
+            "paired_accuracy_matched_completion_seconds": (
+                statistics.mean(paired_completion) if paired_completion else None
+            ),
+            "paired_allocated_processor_hours": (
+                statistics.mean(paired_processor_hours)
+                if paired_processor_hours else None
+            ),
+            "mean_first_successful_completion_seconds": (
+                statistics.mean(individual_completion)
+                if individual_completion else None
+            ),
+            "mean_allocated_processor_hours": (
+                statistics.mean(individual_processor_hours)
+                if individual_processor_hours else None
+            ),
+            "ranking_timing_basis": (
+                "paired_accuracy_matched"
+                if paired_completion and paired_processor_hours
+                else "exact_successful_pairs_unpaired_fallback"
+            ),
+            "approximate_runs": len(approximate_subset),
+            "approximate_reference_discrepancy_mean_ha": (
+                statistics.mean(approximate_discrepancies)
+                if approximate_discrepancies else None
+            ),
+            "approximate_reference_discrepancy_max_ha": (
+                max(approximate_discrepancies)
+                if approximate_discrepancies else None
+            ),
             "failures": sum(r["termination_reason"] == "solver_failure" for r in subset),
         })
     selected = min(summary, key=lambda s: (
-        -s["success_rate_1_6_mha"], -s["success_rate_5_mha"],
-        s["mean_first_successful_completion_seconds"] or float("inf"),
-        s["mean_allocated_processor_hours"] or float("inf"),
+        -s["exact_success_rate_1_6_mha"],
+        -s["exact_success_rate_5_mha"],
+        (s["paired_accuracy_matched_completion_seconds"]
+         if s["paired_accuracy_matched_completion_seconds"] is not None
+         else s["mean_first_successful_completion_seconds"])
+        or float("inf"),
+        (s["paired_allocated_processor_hours"]
+         if s["paired_allocated_processor_hours"] is not None
+         else s["mean_allocated_processor_hours"])
+        or float("inf"),
     ))
-    return {"selected": selected, "sensitivity": summary}
+    return {
+        "selected": selected, "sensitivity": summary,
+        "expected_exact_pairs": sorted(expected_exact_pairs),
+        "paired_accuracy_matched_pairs": sorted(common_pairs),
+        "approximate_workloads": sorted(set(DEV_NAMES) - set(EXACT_DEVELOPMENT)),
+    }
+
+
+def _first_success_completion(row):
+    snapshot = (row.get("first_successful_1_6_mha") or {}).get("snapshot")
+    if not snapshot:
+        return None
+    return sum(float(snapshot.get(field, 0.0) or 0.0) for field in (
+        "modeled_quantum_seconds", "worker_wall_seconds", "selection_seconds",
+        "controller_seconds", "sample_ingestion_seconds",
+        "other_execution_seconds",
+    ))
+
+
+def _first_success_processor_hours(row):
+    snapshot = (row.get("first_successful_1_6_mha") or {}).get("snapshot")
+    if not snapshot or snapshot.get("worker_processor_seconds") is None:
+        return None
+    return float(snapshot["worker_processor_seconds"]) / 3600.0
 
 
 def write_outputs(fixed, stage, alpha, profile_hash, dds_rows, meta):
@@ -420,7 +556,10 @@ def write_outputs(fixed, stage, alpha, profile_hash, dds_rows, meta):
     (OUT / "reports" / "POLICY_TUNING_COMPARISON.md").write_text(comparison)
     fig, ax = plt.subplots(figsize=(6, 4))
     xs = [s["alpha"] for s in alpha["sensitivity"]]
-    ys = [1000 * s["mean_first_successful_completion_seconds"] for s in alpha["sensitivity"]]
+    ys = [1000 * (s["paired_accuracy_matched_completion_seconds"]
+                  if s["paired_accuracy_matched_completion_seconds"] is not None
+                  else s["mean_first_successful_completion_seconds"] or 0.0)
+          for s in alpha["sensitivity"]]
     ax.plot(xs, ys, marker="o")
     ax.set(xlabel="DDS surplus factor (alpha)", ylabel="Mean completion time (ms)")
     ax.grid(True, alpha=.3); fig.tight_layout()

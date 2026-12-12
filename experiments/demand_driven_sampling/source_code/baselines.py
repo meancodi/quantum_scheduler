@@ -212,8 +212,12 @@ class CPUAdaptiveFixedSamplingRunner(BaselineRunner):
             if row is None or not row["converged"]:
                 return self.finish("solver_failure")
             previous = candidate
-            next_batch = math.ceil(batch * 1.5)
-            if next_batch <= batch or next_batch > self.pool.unique_valid:
+            current_count = candidate.selected_count
+            next_batch = min(
+                self.pool.unique_valid,
+                max(current_count + 1, math.ceil(current_count * 1.5))
+            )
+            if next_batch <= current_count:
                 return self.finish("configuration_space_exhausted")
             batch = next_batch
         return self.finish("iteration_budget_exhausted")

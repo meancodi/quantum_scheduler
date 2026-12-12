@@ -19,12 +19,23 @@ WORKLOADS = (
     "h2_sto", "lih_sto", "lih_stretched_sto", "beh2_sto", "h2o_sto",
     "co_sto", "co_stretched_sto", "h8_sto", "h10_sto",
 )
-SCENARIOS = {
-    "fixed": FixedAllocation(100_000, 10_000, 1),
-    "stage_1us": FixedAllocation(100_000, 2_000, 1),
-    "stage_10us": FixedAllocation(100_000, 2_000, 1),
-    "stage_100us": FixedAllocation(100_000, 2_000, 1),
-}
+def frozen_scenarios():
+    policy = json.loads((OUT / "raw" / "frozen_policy.json").read_text())
+    fixed = policy["fixed_allocation"]
+    scenarios = {
+        "fixed": FixedAllocation(
+            int(fixed["shots"]), int(fixed["batch"]), int(fixed["processors"])
+        )
+    }
+    for label, key in (("stage_1us", "1e-06"),
+                       ("stage_10us", "1e-05"),
+                       ("stage_100us", "0.0001")):
+        selected = policy["stage_balanced_scenarios"][key]["selected"]
+        scenarios[label] = FixedAllocation(
+            int(selected["shots"]), int(selected["batch"]),
+            int(selected["processors"])
+        )
+    return scenarios
 
 
 def run_one(name, seed, label, allocation, profile):
@@ -35,7 +46,10 @@ def run_one(name, seed, label, allocation, profile):
     na, nb = map(int, runtime["nelec"])
     theoretical = math.comb(n, na) * math.comb(n, nb)
     is_valid = lambda sample: sum(sample[:n]) == nb and sum(sample[n:]) == na
-    config = replace(DDSConfig(), max_shots=allocation.shots if allocation else 100_000)
+    cpu_shots = json.loads((OUT / "raw" / "frozen_policy.json").read_text())[
+        "cpu_adaptive_fixed_sampling"
+    ]["shots"]
+    config = replace(DDSConfig(), max_shots=allocation.shots if allocation else cpu_shots)
     worker = WorkerAdapter(cache, OUT / "raw" / "baseline_validation_v2" / label,
                            seed, config.memory_limit_bytes,
                            run_tag=f"baseline_validation_v2_{label}_{name}_{seed}")
@@ -70,7 +84,7 @@ def run_one(name, seed, label, allocation, profile):
 def main():
     profile = load_profile()
     rows = []
-    for label, allocation in list(SCENARIOS.items()) + [("cpu_adaptive", None)]:
+    for label, allocation in list(frozen_scenarios().items()) + [("cpu_adaptive", None)]:
         for name in WORKLOADS:
             for seed in (7, 11):
                 row = run_one(name, seed, label, allocation, profile)
@@ -78,7 +92,7 @@ def main():
                 print(json.dumps({"baseline": label, "workload": name, "seed": seed,
                                   "solves": row["numerical_solves"],
                                   "termination": row["termination_reason"]}), flush=True)
-    path = OUT / "raw" / "baseline_validation_v2.json"
+    path = OUT / "raw" / "baseline_validation_v3.json"
     path.write_text(json.dumps(rows, indent=2, allow_nan=False))
     print(json.dumps({"records": len(rows), "output": str(path),
                       "failures": sum(r["termination_reason"] == "solver_failure" for r in rows)}))
